@@ -1,0 +1,7 @@
+{
+  "tool": "built-in image_gen",
+  "intent": "remove footer tree; keep original whole houseplant ribbon",
+  "reference": "assets/foreground/transition-refined.png",
+  "saved_asset": "assets/foreground/transition-footer.png",
+  "prompt": "Use case: precise-object-edit. Edit the attached transparent plant separator for use just above a website footer. Remove ONLY the entire large tree on the right, including trunk, all branches, and high canopy above the horizontal plant ribbon, and the trunk below it. Keep the original full-width 3:1 canvas, transparent background, warm afternoon light, photographic style, glossy oval broad-leaf HOUSEPLANTS and small fern fronds. Preserve the original left and middle ribbon exactly. In the rightmost third, replace the removed tree with a continuation of the same LOW houseplant ribbon, roughly the same height as the middle, with whole natural leaf silhouettes. Keep the connected horizontal ribbon at y=430 on a 724px tall canvas, with most leaves between y=375 and y=485. The rest of the canvas must be empty transparent alpha. No tree at all, no trunk or tall branches, no grass, crops, moss, flowering garden bed, soil, pots, background rectangle, scene, frame or text. Do not crop, slice, mask, fade, flatten, relocate or reduce the width of the existing plant strip. This is the same original residential houseplant separator, just without the large tree."
+}

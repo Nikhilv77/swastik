@@ -1,0 +1,8 @@
+---
+interface Props { class?: string; }
+const { class: className } = Astro.props;
+---
+<a class:list={['brand', className]} href="#about" aria-label="Swastik Execution Partners — home">
+  <img src="/brand/swastik-wordmark.svg" width="960" height="221" alt="Swastik" decoding="async" />
+  <span>Execution Partners</span>
+</a>

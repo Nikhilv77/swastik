@@ -1,0 +1,393 @@
+{
+  "date": "2026-12-03",
+  "astro_check": "passed after removing unused metadata variable",
+  "production_build": "passed",
+  "local_http": "200; requested image and script assets returned 200",
+  "anchor_targets": "all internal links resolve",
+  "responsive_images": "24 delivery files verified",
+  "logo": "transparent SVG and PNG saved; original source preserved",
+  "legacy_runtime": "no Blender, Three.js or GSAP code/dependencies in active app",
+  "visual_browser_review": "incomplete: browser connection returned no page content and a uniform blank screenshot; desktop/mobile appearance and interactive behavior are not claimed as visually verified",
+  "scroll_behavior": "normal document flow; fixed image stage and crossfade code removed",
+  "navbar": "72px desktop / 64px plus safe-area inset on mobile",
+  "compact_opening": {
+    "type": "two separate images, stone threshold between hero and courtyard",
+    "desktop_sources": {
+      "hero": "1672x941 approved pool image",
+      "courtyard": "1817x866"
+    },
+    "mobile_sources": "1122x1402 each",
+    "native_size_exports": true,
+    "verified_scene_files": 16,
+    "desktop_section_min_height": "clamp(480px,39vw,688px)",
+    "mobile_section_min_heights": [
+      576,
+      480
+    ]
+  },
+  "mobile_refinement": {
+    "scope": "phone-only layout at max-width 760px; desktop styles retained",
+    "changes": [
+      "64px header plus safe-area inset",
+      "narrower reading measure and stronger text weight",
+      "lighter opening overlay",
+      "two-column services and process; single-column process below 360px",
+      "material and staircase images below their copy",
+      "44px minimum interactive targets",
+      "phone footer and dialog spacing"
+    ],
+    "http_audit": "passed: all navigation anchors, mobile service actions and linked styles/assets available",
+    "visual_device_verification": "unavailable: browser access host disconnected; no screenshot-level verification claimed"
+  },
+  "foreground_bridge": {
+    "live_page_contains_component": true,
+    "placement": "between the opening courtyard and services",
+    "transparent_variants": [
+      {
+        "width": 960,
+        "height": 320,
+        "src": "/images/transition-foreground-960.webp"
+      },
+      {
+        "width": 2172,
+        "height": 724,
+        "src": "/images/transition-foreground-2172.webp"
+      }
+    ],
+    "adds_page_height": false,
+    "intercepts_pointer_events": false,
+    "photos_overlap_under_organic_edge": true,
+    "animation": "none",
+    "checks": "Astro check, production build, live markup and asset HTTP checks passed",
+    "visual_browser_review": "not available through current browser connection"
+  },
+  "stone_bridge": {
+    "live_page": true,
+    "plants": false,
+    "transparent": true,
+    "delivery_files": [
+      {
+        "width": 960,
+        "height": 320,
+        "src": "/images/transition-stone-960.webp"
+      },
+      {
+        "width": 2172,
+        "height": 724,
+        "src": "/images/transition-stone-2172.webp"
+      }
+    ],
+    "adds_page_height": false,
+    "ordering": "hero → rock → courtyard → planting → services",
+    "shared_long_image_loaded": false,
+    "visual_browser_review": "unavailable through current browser connection"
+  },
+  "pool_and_seam_correction": {
+    "new_architecture_generated": false,
+    "hero_source": "approved original hero restored",
+    "desktop_photo_width": "76%",
+    "hero_anchor": "bottom",
+    "courtyard_anchor": "top",
+    "stone_vertical_scale": {
+      "desktop": 0.16,
+      "mobile": 0.3
+    },
+    "overlap_desktop_px": 4,
+    "geometry_checks": [
+      {
+        "width": 1280,
+        "heroVisibleSourceBottom": 941,
+        "poolForegroundRetained": true,
+        "courtyardVisibleSourceTop": 0,
+        "photoWidth": 973,
+        "courtyardVisibleSourceHeight": 866
+      },
+      {
+        "width": 1440,
+        "heroVisibleSourceBottom": 941,
+        "poolForegroundRetained": true,
+        "courtyardVisibleSourceTop": 0,
+        "photoWidth": 1094,
+        "courtyardVisibleSourceHeight": 866
+      },
+      {
+        "width": 1920,
+        "heroVisibleSourceBottom": 941,
+        "poolForegroundRetained": true,
+        "courtyardVisibleSourceTop": 0,
+        "photoWidth": 1459,
+        "courtyardVisibleSourceHeight": 857
+      },
+      {
+        "width": 320,
+        "heroVisibleSourceBottom": 1402,
+        "poolForegroundRetained": true,
+        "courtyardVisibleSourceTop": 0,
+        "photoWidth": 320,
+        "courtyardVisibleSourceHeight": 1402
+      },
+      {
+        "width": 375,
+        "heroVisibleSourceBottom": 1402,
+        "poolForegroundRetained": true,
+        "courtyardVisibleSourceTop": 0,
+        "photoWidth": 375,
+        "courtyardVisibleSourceHeight": 1402
+      },
+      {
+        "width": 430,
+        "heroVisibleSourceBottom": 1402,
+        "poolForegroundRetained": true,
+        "courtyardVisibleSourceTop": 0,
+        "photoWidth": 430,
+        "courtyardVisibleSourceHeight": 1252
+      }
+    ],
+    "browser_visual_review": "unavailable; geometry and delivery checks only"
+  },
+  "services_refinement": {
+    "desktop_section_min_height": "shared clamp(480px,39vw,688px) with sections 1 and 2",
+    "mobile_section_min_height": 480,
+    "desktop_photo_width": "76%, matching the opening scenes",
+    "source": "existing approved material gallery, 1672×941",
+    "delivery": "native-size AVIF quality 82 / WebP quality 94; no upscaling",
+    "overlay": "shared CSS gradient and left image mask",
+    "title": "two lines, matching section 2",
+    "labels": "repositioned onto the four material panels",
+    "planting": {
+      "overlap_px": 2,
+      "lift": "0.5vw + 2px",
+      "opaque_join_coverage_percent": 99.6
+    },
+    "http": "live updated markup and all four image variants returned 200",
+    "astro_check": "passed; 0 errors or warnings",
+    "production_build": "passed",
+    "visual_browser_review": "unavailable; source image, alpha alignment and delivery checked"
+  },
+  "workflow_refinement": {
+    "screenshot_scope": "workflow / process section, immediately after Services",
+    "height": "same shared compact height as opening and Services",
+    "desktop_photo": "right 76%; shared text-side gradient and mask",
+    "cards": "four non-overlapping columns with 9vw / 6vw / 3vw / 0 stagger",
+    "tablet": "two-column step grid beside copy below 1201px or on tall screens",
+    "mobile": "480px minimum, compact two-column steps; introductory sentence hidden to avoid repetition",
+    "separator": "thin stone at Services / Process join; unique SVG filter ID",
+    "delivery": "native 1672×941, AVIF 82 / WebP 94",
+    "verified": [
+      "live process image and separator markup",
+      "all four delivery assets HTTP 200",
+      "unique page IDs",
+      "CSS parse"
+    ],
+    "browser_visual_review": "unavailable: browser access host unavailable"
+  },
+  "service_card_refinement": {
+    "typography": "14–16px desktop; 16px mobile; weight 450; consistent two-line desktop labels",
+    "layout": "equal-width / equal-min-height plaques centered on their materials",
+    "surface": "subtle warm tint, 5px backdrop blur, fine ivory border",
+    "interaction": "existing service dialogs retained; explicit dialog semantics",
+    "checks": "Astro check, build, CSS parse and live four-card markup passed",
+    "visual_browser_review": "not performed; browser host unavailable"
+  },
+  "closing_sections_refinement": {
+    "scope": [
+      "Projects",
+      "Contact",
+      "Footer"
+    ],
+    "desktop_height": "shared clamp(480px,39vw,688px)",
+    "mobile_height": "480px minimum",
+    "desktop_photo": "right 76%; bottom anchored to retain pools",
+    "overlay": "shared CSS gradient and image mask",
+    "mobile": "landscape photo at bottom; live shaded text above",
+    "separators": {
+      "process_projects": "shallow natural stone, mirrored",
+      "projects_contact": "shallow natural stone",
+      "contact_footer": "full-width original houseplant design, less bulky on left"
+    },
+    "separator_implementation": "code-native SVG; zero added page height; noninteractive; hidden from assistive technology",
+    "native_sources": {
+      "projects": "1672×941",
+      "contact": "1670×941"
+    },
+    "delivery": "AVIF 82 / WebP 94; no upscaling; exact manifest sizes",
+    "footer": "compact desktop padding",
+    "checks": [
+      "Astro check passed",
+      "production build passed",
+      "live preview HTTP 200 after invalidating stale module",
+      "three separators present",
+      "unique IDs",
+      "CSS parse",
+      "16 exact-dimension image variants HTTP 200"
+    ],
+    "visual_browser_review": "unavailable through current browser host; no screenshot verification claimed"
+  },
+  "closing_separator_revision": {
+    "old_brass_and_water_removed": true,
+    "replacement": "existing transparent natural stone asset",
+    "variation": "mirrored edge before Projects",
+    "sizing": "same thin stone treatment as the approved earlier joins",
+    "adds_page_height": false,
+    "live_preview": "HTTP 200; both stone separators present; unique IDs",
+    "visual_browser_review": "unavailable through browser host"
+  },
+  "stone_text_side_mask": {
+    "scope": "all rock separators, including mirrored variant",
+    "visible_region": "fade starts at 12%; full opacity by 36%; previously 38% and 55%",
+    "purpose": "cover more of the seam near the text/image transition",
+    "checks": "CSS and live component checks passed"
+  },
+  "footer_plant_separator": {
+    "source": "assets/foreground/transition-footer.png",
+    "reference": "assets/foreground/transition-refined.png",
+    "tree_removed": true,
+    "earlier_plant_separator": "same tree-free asset",
+    "composition": "same full-width broad-leaf plant ribbon, no cropping masks",
+    "opaque_bounds": {
+      "top": 378,
+      "bottom": 488
+    },
+    "footer_padding": "max(56px,3.2vw) desktop / 48px mobile to clear whole leaves",
+    "checks": "Astro check and build passed; footer loads only tree-free asset; transparent variants HTTP 200; low ribbon bounds checked",
+    "visual_browser_review": "generated asset inspected; browser screenshot unavailable"
+  },
+  "plant_text_side_refinement": {
+    "approach": "targeted edit of original houseplant separator; garden/groundcover version retired",
+    "source": "assets/foreground/transition-footer.png",
+    "reference": "assets/foreground/transition.png",
+    "scope": "both plant separators",
+    "width": "original full page width (100%)",
+    "native_size": "2172×724",
+    "left_clump_height": {
+      "original": 233,
+      "refined": 109,
+      "reduction_percent": 53
+    },
+    "species": "original glossy broad-leaf houseplants and ferns",
+    "right_side": "tree removed from both plant separators",
+    "cropping": false,
+    "masks": false,
+    "vertical_compression": false,
+    "anchor_row": 430,
+    "checks": "live two refined instances, no garden asset, no plant mask/crop/width restriction, CSS parse, transparent variants HTTP 200",
+    "visual_browser_review": "refined asset visually inspected; browser screenshot unavailable",
+    "latest_adjustment": "courtyard/services separator now uses the same tree-free broad-leaf ribbon as footer"
+  },
+  "overlay_lightening": {
+    "scope": "six content sections only",
+    "implementation": "dedicated scene-overlay element above both image layers",
+    "layers": {
+      "underlay": 0,
+      "main_photo": 1,
+      "dark_gradient": 2
+    },
+    "strength": 1,
+    "left_opacity": 0.92,
+    "mid_opacity": 0.78,
+    "desktop_underlay_opacity": 0.4,
+    "mobile_underlay_opacity": 0.5,
+    "footer": "original fixed gradient retained",
+    "checks": "six explicit overlays in live markup, CSS parse, layer order and mobile selectors verified",
+    "visual_browser_review": "attempted; browser access host unavailable, so no visual verification claimed",
+    "mobile_left_opacity": 0.86,
+    "mobile_mid_opacity": 0.74,
+    "latest_adjustment": "stronger text-side darkness across all section variants; footer unchanged"
+  },
+  "architectural_continuity_refinement": {
+    "scope": [
+      "Workflow background",
+      "Contact background"
+    ],
+    "method": "targeted built-in image edits preserving room architecture and shared materials",
+    "removed": "tall foreground trees and branches crossing upper image boundaries",
+    "retained": "walnut slats, concrete walls, travertine stairs, glass, pool, low houseplants and golden-hour light",
+    "sources": {
+      "process": "assets/site-images/process-v2.png",
+      "contact": "assets/site-images/contact-v2.png"
+    },
+    "originals_preserved": true,
+    "contact_framing": "top anchored; picture width capped by native aspect ratio on desktop and mobile to retain roof and pool vertically",
+    "framing_checks": [
+      {
+        "viewport": 320,
+        "photoWidth": 320,
+        "photoHeight": 272,
+        "verticalSourcePreserved": true
+      },
+      {
+        "viewport": 375,
+        "photoWidth": 375,
+        "photoHeight": 272,
+        "verticalSourcePreserved": true
+      },
+      {
+        "viewport": 760,
+        "photoWidth": 625,
+        "photoHeight": 352,
+        "verticalSourcePreserved": true
+      },
+      {
+        "viewport": 1024,
+        "photoWidth": 778,
+        "photoHeight": 480,
+        "verticalSourcePreserved": true
+      },
+      {
+        "viewport": 1280,
+        "photoWidth": 886,
+        "photoHeight": 499,
+        "verticalSourcePreserved": true
+      },
+      {
+        "viewport": 1440,
+        "photoWidth": 997,
+        "photoHeight": 562,
+        "verticalSourcePreserved": true
+      },
+      {
+        "viewport": 1920,
+        "photoWidth": 1221,
+        "photoHeight": 688,
+        "verticalSourcePreserved": true
+      },
+      {
+        "viewport": 2560,
+        "photoWidth": 1221,
+        "photoHeight": 688,
+        "verticalSourcePreserved": true
+      }
+    ],
+    "overlays_and_footer": "existing shades and original footer photo retained",
+    "checks": "Astro check and production build; eight exact-dimension revised variants HTTP 200; responsive contact framing checked at 320–2560px",
+    "continuity_limit": "separate camera views; a literally continuous building still needs adjacent edges composed together",
+    "visual_browser_review": "generated source images inspected; browser screenshot unavailable"
+  },
+  "brand_intro": {
+    "design": "existing ivory Swastik script wordmark writes stroke by stroke, followed by Execution Partners",
+    "background": "solid black",
+    "timing_ms": {
+      "writing": 2380,
+      "hold_until": 2750,
+      "exit": 470
+    },
+    "repeat": "once per browser, persisted before playback in localStorage",
+    "storage_key": "swastik:intro:seen:v1",
+    "controls": [
+      "Escape",
+      "reduced-motion bypass",
+      "background inert while open",
+      "restore original inert states",
+      "back/forward cache dismissal"
+    ],
+    "failure_handling": "storage unavailable → skip; 4500ms inline safety timeout; no JS → hidden intro",
+    "tests": {
+      "gate": "first visit, repeat visit, reduced motion, blocked storage, timeout release passed",
+      "lifecycle": "previously verified auto finish, Escape, timeout, motion change/startup, returning visitors and inert restoration",
+      "astro_check": "passed; 0 errors/warnings",
+      "production_build": "passed",
+      "delivery": "live markup and CSS verified solid black, logo and subtitle only, and first-visit playback"
+    },
+    "visual_review": "SVG writing stages rendered and inspected; native browser host unavailable"
+  }
+}

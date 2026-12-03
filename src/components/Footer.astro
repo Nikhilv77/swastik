@@ -1,0 +1,26 @@
+---
+import Brand from './Brand.astro';
+import LandscapeBridge from './LandscapeBridge.astro';
+import { navigation } from '../data/site';
+---
+<LandscapeBridge kind="planting" id="contact-footer" placement="footer" />
+<footer class="site-footer">
+  <div class="footer-background" aria-hidden="true"></div>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <Brand />
+      <p>Thoughtful execution. Lasting spaces.</p>
+    </div>
+    <nav aria-label="Footer navigation">
+      <h2>Explore</h2>
+      {navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </nav>
+    <nav aria-label="Work with Swastik">
+      <h2>Work with us</h2>
+      <a href="#why-swastik">For architects</a>
+      <a href="#contact">Discuss a project</a>
+    </nav>
+    <p class="footer-statement">From design intent<br />to built reality.</p>
+  </div>
+  <p class="footer-legal">© {new Date().getFullYear()} Swastik. All rights reserved.</p>
+</footer>

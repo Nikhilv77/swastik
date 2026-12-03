@@ -1,0 +1,20 @@
+---
+import openingScenes from '../data/opening-scenes.json';
+interface Props { scene: 'hero' | 'courtyard'; priority?: boolean; }
+const { scene, priority = false } = Astro.props;
+const images = openingScenes[scene];
+const desktop = images.desktop.at(-1)!;
+const desktopAvif = images.desktop.map((image) => `${image.avif} ${image.width}w`).join(', ');
+const desktopWebp = images.desktop.map((image) => `${image.webp} ${image.width}w`).join(', ');
+const mobileAvif = images.mobile.map((image) => `${image.avif} ${image.width}w`).join(', ');
+const mobileWebp = images.mobile.map((image) => `${image.webp} ${image.width}w`).join(', ');
+---
+<div class:list={['scene', 'opening-scene', `scene-${scene}`]} aria-hidden="true">
+  {[true, false].map((underlay) => <picture class:list={{ 'scene-underlay': underlay }}>
+    <source media="(max-width: 760px)" type="image/avif" srcset={mobileAvif} sizes="100vw" />
+    <source media="(max-width: 760px)" type="image/webp" srcset={mobileWebp} sizes="100vw" />
+    <source type="image/avif" srcset={desktopAvif} sizes="100vw" />
+    <img src={desktop.webp} srcset={desktopWebp} sizes="100vw" width={desktop.width} height={desktop.height} alt="" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" />
+  </picture>)}
+  <div class="scene-overlay" data-scene-overlay aria-hidden="true"></div>
+</div>

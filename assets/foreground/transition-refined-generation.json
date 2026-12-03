@@ -1,0 +1,7 @@
+{
+  "tool": "built-in image_gen",
+  "intent": "edit original broad-leaf separator: only reduce left clump",
+  "reference": "assets/foreground/transition.png",
+  "saved_asset": "assets/foreground/transition-refined.png",
+  "prompt": "Use case: precise-object-edit. Edit the supplied ORIGINAL transparent architectural plant separator. Keep its exact full-width 3:1 composition, transparent background, warm lighting, olive green broad-leaf houseplant character, existing low fern ribbon, and the large tree with all branches on the RIGHT exactly as in the reference. Change ONLY the bulky clump in the LEFTMOST 35%: make that clump roughly half as tall and less bushy by arranging fewer, smaller whole glossy oval houseplant leaves and small fern fronds close to the existing horizontal foliage baseline around y=440 of a 724px canvas. Keep a continuous natural leaf ribbon across the entire width; don't move the baseline or shorten its width. This is the same premium residential houseplant separator, only less thick on the left. Every retained leaf must have a complete organic outline. No grass, moss, thyme, flowers, crops, agricultural plants, garden bed, soil, pots, or new species. Do not crop, mask, cut or fade the leaves. Do not vertically squash the plants. Do not change the middle or right half, tree size, position, bark, branches, color, scene, or overall scale. Preserve real transparent alpha around the plants."
+}

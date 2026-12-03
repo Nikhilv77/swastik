@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+  --color-background: #191b1b;
+  --color-ivory: #f4e9d5;
+  --color-peach: #efb398;
+  --color-muted: #e0d8ca;
+  --font-sans: 'Manrope Variable', sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --page-gutter: clamp(1.5rem, 7.5vw, 9rem);
+  --header-height: 4.5rem;
+  --compact-section-height: clamp(30rem, 39vw, 43rem);
+  /* All scene shading lives here, independently of the source photographs. */
+  --overlay-color: 14 16 17;
+  --overlay-strength: 1;
+  --overlay-opacity: .92;
+  --overlay-mid-opacity: .78;
+  --overlay-width: 77%;
+  --overlay-softness: 0px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --page-gutter: clamp(1.25rem, 6vw, 1.75rem);
+    --header-height: calc(4rem + env(safe-area-inset-top, 0px));
+    --overlay-opacity: .86;
+    --overlay-mid-opacity: .74;
+    --overlay-width: 100%;
+  }
+}

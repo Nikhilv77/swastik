@@ -1,0 +1,20 @@
+---
+import planting from '../data/footer-transition-image.json';
+import stone from '../data/stone-image.json';
+interface Props { kind?: 'planting' | 'stone'; id?: string; reverse?: boolean; placement?: 'section' | 'footer'; }
+const { kind = 'planting', id = kind, reverse = false, placement = 'section' } = Astro.props;
+const variants = kind === 'stone' ? stone : planting;
+const image = variants.at(-1)!;
+const srcset = variants.map((variant) => `${variant.src} ${variant.width}w`).join(', ');
+const filterId = `bridge-${id}-clean-alpha`;
+---
+<div class:list={['foreground-bridge', kind === 'stone' ? 'stone-bridge' : 'landscape-bridge', { 'stone-bridge-reversed': kind === 'stone' && reverse, 'footer-landscape-bridge': placement === 'footer' }]} style={`--foreground-filter: url(#${filterId})`} aria-hidden="true" data-foreground-bridge={kind} data-landscape-bridge={kind === 'planting' ? true : undefined}>
+  <svg class="bridge-filter" width="0" height="0" focusable="false">
+    <defs>
+      <filter id={filterId} color-interpolation-filters="sRGB">
+        <feComponentTransfer><feFuncA type="linear" slope="1.06" intercept="-0.06" /></feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+  <img src={image.src} srcset={srcset} sizes="100vw" width={image.width} height={image.height} alt="" loading="lazy" decoding="async" />
+</div>

@@ -1,0 +1,84 @@
+# Swastik
+
+A fresh, image-led Astro website based on the selected section concepts. The navbar, headings, service labels, process panels, buttons and footer links are real HTML. Architectural images contain no added text overlay or artificial dark fade.
+
+## Develop
+
+Use Node.js 24 and npm.
+
+```sh
+npm install
+npm run dev
+```
+
+Open http://127.0.0.1:4321. Run `npm run check` and `npm run build` before delivery. `npm run preview` serves the production build.
+
+## Design controls
+
+`src/styles/tokens.css` controls the palette, typography, margins and dark overlay. Change `--overlay-color`, `--overlay-opacity`, `--overlay-mid-opacity` and `--overlay-width` to tune the fade. `--overlay-softness` defaults to `0px`. Phone-specific overlay rules live in `src/styles/mobile.css`.
+
+The source images retain natural architectural shadows. Artificial shading is applied only by CSS. Set `--overlay-strength: 0` to disable the entire overlay without changing an image.
+
+Sections and their backgrounds scroll together in normal document flow, with no fixed image stage or crossfade animation. The fixed navbar is 72px tall on desktop and 64px plus any device safe-area inset on mobile, with a compact logo lockup. Without JavaScript, navbar links still work. The mobile navbar uses a native disclosure, supports Escape and contains keyboard focus while open.
+
+The hero and Why Swastik sections use two independent architectural photographs. A shallow transparent limestone/travertine foreground joins their edges, with no plants in this transition. Each section has its own CSS overlay. Phones load separate portrait compositions, rather than heavily cropping the desktop panoramas. The previous continuous-image implementation is archived under `assets/design-concepts/2026-12-03/retired-continuous-opening/`.
+
+Each opening section stays compact at approximately 39vw tall, bounded between 480px and 688px; content can grow to accommodate text. On phones the opening sections have 576px and 480px minimum heights. Desktop photographs occupy the right 76% of each section and blend into the text area with a CSS edge mask, preserving more of the image height. The hero is anchored to the bottom to retain the swimming pool; the courtyard is anchored to the top to retain its ceiling and canopy. The rock is reduced to a thin foreground lip, with only a 4px desktop overlap. Phone photographs fill the width, with a smaller rock treatment.
+
+High-quality AVIF and WebP exports stay within native source dimensions. `src/data/opening-scenes.json` records the exact sizes used by the picture elements and hero preload links. The restored approved desktop hero is 1672×941, the courtyard is 1817×866, and phone sources are 1122×1402. This is not native 4K imagery.
+
+Phone-specific styling lives in `src/styles/mobile.css`. Copy uses a narrower reading width and slightly stronger text weight. The opening overlays leave more of the architecture visible. Services and process use compact two-column lists on phones. The material gallery sits behind the lower service controls; workflow steps sit over a darkened stair photograph. Mobile links and buttons have at least 44px touch targets, the header respects device safe areas, and the footer and dialogs use phone-friendly spacing. Desktop composition is unaffected by these phone-only rules.
+
+Services shares the opening sections’ `--compact-section-height`, right-side 76% photograph, dark CSS overlay and text sizing. Its material gallery uses native 1672×941 exports at AVIF quality 82 / WebP quality 94, with labels aligned to the reframed panels. On phones the section has a 480px minimum height and a landscape material gallery behind the lower service controls.
+
+The courtyard-to-services join uses a refined version of the original broad-leaf houseplant separator. `LandscapeBridge.astro` spans the boundary without adding page height. Services overlaps by 2px; the whole transparent plant asset is aligned at source row 430/724. It fills the original 100% page width without masks or vertical compression. The bulky left clump was made smaller, and both plant separators now use the same tree-free houseplant ribbon. `src/styles/transition.css` controls the join. This is a static foreground layer with no fade or parallax animation. The decorative image is hidden from assistive technology and cannot intercept pointer input.
+
+## Files
+
+- `src/components/Navbar.astro`: desktop and mobile navigation.
+- `src/components/OpeningScene.astro`: independent hero and courtyard pictures, with mobile art direction.
+- `src/components/LandscapeBridge.astro`: stone foreground at the hero/courtyard boundary and tree foreground at the courtyard/services boundary.
+- `src/components/Brand.astro`: reusable logo and live Execution Partners subtitle.
+- `src/pages/index.astro`: six sections and the local interaction dialogs.
+- `src/data/site.ts`: navigation, services and process copy.
+- `src/styles/`: separate tokens, navigation, layout and section styling.
+- `src/scripts/site.ts`: active navigation, mobile menu and dialogs.
+- `public/brand/swastik-wordmark.svg`: transparent ivory wordmark with an embedded image mask.
+- `public/brand/swastik-wordmark.png`: transparent PNG version for reuse.
+- `assets/brand/`: logo master and original monochrome source.
+- `assets/site-images/`: full-resolution architectural sources with no artificial overlays.
+- `public/images/`: responsive AVIF and WebP delivery assets.
+- `assets/design-concepts/2026-12-03/`: original mockups and their revisions.
+- `assets/generation.json`: built-in imagegen prompts and original generation paths.
+- `assets/split-opening-generation.json` and `assets/split-opening-mobile-generation.json`: current opening image prompts and generation paths.
+- `assets/foreground/transition.png`: transparent tree and planting master; its built-in imagegen prompt is in `assets/foreground-generation.json`.
+- `assets/foreground/stone.png`: transparent rock threshold, with no plants.
+- `scripts/prepare-opening-scenes.mjs`: prepares four independent opening source images and their delivery manifest.
+- `scripts/prepare-transition.mjs`: prepares responsive tree and rock WebP delivery files and their size manifests.
+- `scripts/prepare-assets.mjs`: reproducible delivery-image and logo preparation (`npm run assets`).
+
+To prepare just the opening pictures and foreground joins, run `node scripts/prepare-assets.mjs opening transition`.
+
+## Current behavior
+
+Navbar links scroll to the actual page sections. Service buttons explain the corresponding offering. The project dialog identifies the house as an illustrative architectural concept. Discuss a project opens a brief that downloads locally; a real enquiry destination has not been connected. The site remains local and unpublished.
+
+## Previous project
+
+The previous source, Blender assets, Python environment, media, build and configuration snapshots were moved to `../swastik-archive/2026-12-03-before-image-rebuild`. The current project no longer depends on Blender, video rendering, Three.js or GSAP. `docs/legacy-archive.json` records what was preserved.
+
+Workflow uses the same shared compact section height and desktop image mask as Services. Four smaller cards follow the stair on wide screens; tablets use a two-column grid beside the copy and phones use a two-column grid below the heading. A thin stone foreground covers the Services / Process boundary.
+
+Projects and Contact share the compact section height, right-side image mask and live CSS overlay. Their bottom-anchored photographs preserve the pool foreground. Phones use 480px minimum sections with landscape images at the bottom. The later photo joins use the same shallow transparent natural rock as the opening; the Process / Projects edge is mirrored for variation. The same tree-free houseplant ribbon joins both the courtyard/services boundary and Contact/footer boundary, retaining whole leaf outlines without cropping masks. These add no page height or animation. All four generic scene images use native-size, high-quality exports recorded in `src/data/scene-images.json`.
+
+The rock fades now begin at 12% and reach full opacity at 36%, covering more of the text/image seam. The mirrored rock uses the matching reversed mask.
+
+Sections use an explicit overlay element at z-index 2, above the underlay at 0 and main photograph at 1. Strength is 1, with left/middle gradient alpha 0.92/0.78. A faint full-width photo underlay fills the previously solid area behind each section’s text while the main 76%-width image retains its framing. Mobile uses a subtler vertical underlay. Footer shading stays at its original fixed gradient and is independent of the section overlay strength.
+
+Workflow and Contact use `process-v2.png` and `contact-v2.png`: targeted edits removing foreground trees crossing top boundaries while retaining architecture, low planting and lighting. Originals remain saved. `prepare-assets.mjs` emits versioned filenames to avoid stale browser images. Contact’s picture width is capped by its native aspect ratio and anchored at the top, retaining roof and pool vertically on desktop and mobile. Separate views remain a sequence of rooms, rather than a geometrically continuous stitched building.
+
+## Brand intro
+
+`Intro.astro`, `intro.css` and `intro.ts` animate the saved Swastik wordmark on a solid black background. Execution Partners follows, then the intro exits after about 3.2 seconds. It plays once per browser using `swastik:intro:seen:v1` in localStorage. Escape dismisses it, reduced motion bypasses it, and an inline 4.5-second fallback releases the page if the main script fails.
+
+Open the normal site URL in a fresh incognito session to see the first-visit intro.

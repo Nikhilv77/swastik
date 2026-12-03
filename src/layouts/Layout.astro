@@ -1,0 +1,62 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/navigation.css';
+import '../styles/sections.css';
+import '../styles/mobile.css';
+import '../styles/transition.css';
+import '../styles/intro.css';
+import '../styles/text-reveal.css';
+import Intro from '../components/Intro.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import openingScenes from '../data/opening-scenes.json';
+const desktopOpening = openingScenes.hero.desktop.at(-1)!;
+const mobileOpening = openingScenes.hero.mobile.at(-1)!;
+const desktopSrcset = openingScenes.hero.desktop.map((image) => `${image.avif} ${image.width}w`).join(', ');
+const mobileSrcset = openingScenes.hero.mobile.map((image) => `${image.avif} ${image.width}w`).join(', ');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#191b1b" />
+    <script is:inline>
+      (() => {
+        try {
+          const key = 'swastik:intro:seen:v1';
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem(key)) return;
+          localStorage.setItem(key, '1');
+          document.documentElement.dataset.intro = 'pending';
+          window.setTimeout(() => {
+            window.dispatchEvent(new Event('swastik:intro-timeout'));
+            delete document.documentElement.dataset.intro;
+          }, 4500);
+        } catch { /* If storage is unavailable, show the site immediately. */ }
+      })();
+    </script>
+    <title>Swastik — Execution Partners</title>
+    <meta name="description" content="Execution partner for leading architects. From drawings to extraordinary spaces, with precision, transparency and on-site ownership." />
+    <meta property="og:title" content="Swastik — From drawings to extraordinary spaces" />
+    <meta property="og:description" content="Thoughtful execution. Lasting spaces." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" href={desktopOpening.avif} imagesrcset={desktopSrcset} imagesizes="100vw" />
+    <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" href={mobileOpening.avif} imagesrcset={mobileSrcset} imagesizes="100vw" />
+  </head>
+  <body>
+    <Intro />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Navbar />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/intro';
+      import '../scripts/site';
+      import '../scripts/text-reveal';
+    </script>
+  </body>
+</html>

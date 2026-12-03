@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-03",
+  "mode": "built-in image_gen",
+  "purpose": "Independent portrait hero and courtyard images for phone layouts.",
+  "assets": {
+    "hero": {
+      "source": "exec-85363269-033d-4557-b681-8adcac9d75fc.png",
+      "prompt": "Create a portrait mobile adaptation of this exact architectural pavilion, approximately 4:5 aspect ratio, high native detail. Preserve the concrete cantilever roof, circular skylight and tree, glass living room with cream seating, walnut, warm golden sunset and narrow reflecting pool at bottom. Recompose to keep roof opening, tree and living area visible within a phone-width portrait image. Keep upper left quiet natural sky for website text; architectural subject on right-center. This is a SINGLE section image, do not add another level, floor or lower courtyard. Crisp natural architectural photography, detailed fine materials. No text, UI, logo, added dark overlay, gradient, vignette or blur."
+    },
+    "courtyard": {
+      "source": "exec-57f04b2a-5e13-4661-b123-2df64ce98c91.png",
+      "prompt": "Create a portrait mobile adaptation of this exact courtyard interior, approximately 4:5 aspect ratio, high native detail. Preserve the sculptural courtyard tree, curved concrete wall, glazed living room, warm walnut joinery and ivory seating. Recompose for a narrow phone screen with a naturally quiet shaded concrete area in upper left for live website copy, and tree/interior scene at center-right and lower half. ONE courtyard image only: no upper pool, no new floor, no tall multi-section master. Same warm afternoon sunlight and crisp natural stone, bark, wood and upholstery detail. No text, logos, UI, added dark gradient, overlay, vignette or blur."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "tool": "built-in image_gen",
+  "intent": "remove trees crossing architectural top edges while preserving original rooms",
+  "sources": {
+    "process": "assets/site-images/process.png",
+    "contact": "assets/site-images/contact.png"
+  },
+  "outputs": {
+    "process": "assets/site-images/process-v2.png",
+    "contact": "assets/site-images/contact-v2.png"
+  },
+  "prompts": {
+    "process": "Use case: precise-object-edit. Input image is the edit target: the existing Swastik stair hall, one room of a warm contemporary concrete-and-walnut courtyard house. Remove ONLY the tall foreground tree on the left: trunk, all branches, canopy and overhead leaves crossing the top edge. Reconstruct the existing vertical walnut slat wall naturally behind it, preserving exact slat spacing, warm side light and realistic soft shadows from distant off-camera foliage. Keep the low residential broad-leaf planting, ferns, boulder and planter below waist height; none of that low planting reaches the top of the frame. Preserve the staircase EXACTLY: location, scale, every floating travertine tread and warm integrated strip light. Preserve the concrete side wall, upper landing, soffit at upper right, glass, interior furniture, floor reflections, existing camera angle, perspective, canvas aspect ratio, and golden-hour color palette. The stair hall must still read as the exact same house and photograph, with the tall tree removed and a clean uninterrupted architectural upper edge. No replacement tall plants, no crops, no new room design, no text, no logo, no artificial overlay, no fade, no haze. Keep the whole stair within the original framing. Output a clean architectural background photograph.",
+    "contact": "Use case: precise-object-edit. Input image is the edit target: the existing Swastik courtyard house with a reflecting swimming pool. Remove ONLY the large foreground tree rising from the left planting bed and its entire overhead canopy, branches, trunk, and foliage that cross the top image edge or obscure the roofline. Reconstruct the same light travertine/concrete wall behind the removed trunk, matching existing panel joints, texture and warm late-afternoon light. Preserve the low broad-leaf houseplants, ferns and small white flowers in the bed; preserve distant trees seen through the glass. Preserve the house EXACTLY: same slab roof and walnut ceiling, wall positions, glass mullions, living-room furniture, lit shelving, right staircase, mountains, entire visible pool foreground and reflections. Keep the original camera angle, scale, perspective and wide framing. Make the architectural top edge clean and the roofline fully legible, with no new foreground branches touching it. It must be recognizably the same concrete-and-walnut courtyard house as the stair-hall scene, with the same golden-hour lighting and materials. Do not redesign anything else. No replacement tall plant, no crops, no new building, no text, no watermark, no artificial dark overlay, fade or haze. Output a clean architectural background photograph."
+  }
+}

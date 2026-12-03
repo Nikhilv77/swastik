@@ -1,0 +1,11 @@
+{
+  "tool": "built-in image_gen",
+  "intent": "new naturally low groundcover; replace bulky plant separators without cropping",
+  "prompt": "Use case: photorealistic-natural. Asset type: transparent foreground ground-cover strip for joining two architectural website photographs. Generate a very wide 3:1 canvas with a genuinely transparent background, approximately 2160 by 720. A single exceptionally low, delicate ribbon of living ground-cover runs horizontally across the entire width at y=440 (61% down the canvas). IMPORTANT SCALE: the left 40% contains naturally tiny creeping thyme, fine moss and a few small whole grass blades, only 25 to 40 pixels tall in total. Across the right half it gradually becomes a little fuller with small-leaf ferns and fine ornamental grasses, 50 to 80 pixels tall maximum. Fine organic silhouette, entire leaves and grass tips intact. No dense hedge, no broad glossy tropical leaves, no bushes, no tree or trunk, no large stones. A very narrow dark mossy root ribbon at y=440 connects the planting across the width and will conceal a photograph seam; roots extend only about 8 pixels below that baseline. All foliage is naturally small and slender, never flattened or sliced. Leave the rest of the canvas empty transparent padding both above and below the thin strip. Warm late-afternoon side light, restrained natural olive and sage greens, architectural photography detail, subtle realistic shadows only on the plant itself. No backdrop, ground plane, rectangle, lettering, logos, border, glow, mist, artificial fade or overlay. The whole plant strip must be completely isolated with clean alpha, no cropped leaves, no straight horizontal cutoff. This is a modest landscaping detail, not the main subject of a website.",
+  "saved_asset": "assets/foreground/groundcover-v2.png",
+  "native_dimensions": {
+    "width": 2172,
+    "height": 724
+  },
+  "integration": "both plant separators; no clipping or masks"
+}

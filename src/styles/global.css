@@ -1,0 +1,25 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
+body { margin: 0; background: var(--color-background); color: var(--color-ivory); font-family: var(--font-sans); font-weight: 400; -webkit-font-smoothing: antialiased; }
+body.menu-open, body:has(dialog[open]) { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button, summary, a { -webkit-tap-highlight-color: transparent; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+button { border: 0; }
+em { color: var(--color-peach); font-family: var(--font-editorial); font-weight: 400; }
+::selection { background: var(--color-peach); color: #171a1a; }
+:focus-visible { outline: 2px solid var(--color-peach); outline-offset: 6px; border-radius: 2px; }
+[hidden] { display: none !important; }
+.skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 100; padding: .8rem 1rem; background: var(--color-ivory); color: #161819; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .65rem 1.55rem; border: 1px solid rgb(244 233 213 / .8); border-radius: 99px; background: transparent; color: var(--color-ivory); font-size: .9375rem; line-height: 1.35; transition: background 200ms, color 200ms, border-color 200ms; }
+.button:hover { background: var(--color-ivory); color: #191b1b; border-color: var(--color-ivory); }
+.text-link { display: inline-block; width: fit-content; padding-bottom: .2rem; border-bottom: 1px solid rgb(244 233 213 / .7); background: none; font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.55; transition: color 200ms, border-color 200ms; }
+.text-link:hover { color: var(--color-peach); border-color: var(--color-peach); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

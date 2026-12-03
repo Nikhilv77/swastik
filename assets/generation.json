@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03",
+  "notes": "Website image assets contain no artificial dark gradient. All page overlays are controlled in src/styles/tokens.css and sections.css. Logo source is a monochrome luminance mask rendered in warm ivory by SVG.",
+  "assets": [
+    {
+      "name": "hero",
+      "prompt": "Edit this website mockup into a clean photographic architectural asset. Remove all text, logo, navigation, buttons and UI. Also REMOVE the artificial dark overlay on the left: restore the naturally lit blue-grey sunset sky, peach horizon, hills, foliage and reflecting pool beneath it. The entire image should be one evenly photographed architectural scene with natural lighting across its full width. No added gradient, no dark vignette, no artificial blur, no shading intended for text placement. Keep the same warm cantilevered concrete house, circular skylight and tree, glass room, sofa, curved pool, exact camera and wide 16:9 crop. Preserve natural architectural shadows but remove graphic darkening from sky and left margin. Absolutely no words or UI.",
+      "source": "exec-a0709872-2c32-44b0-a89c-f1368e2e0026.png",
+      "mode": "built-in image_gen",
+      "artificial_overlay": false
+    },
+    {
+      "name": "why",
+      "prompt": "Edit this mockup into a clean architectural photo. Remove all text, links and UI. REMOVE the added dark gradient across the left. Restore the curved raw concrete wall beneath the overlay with natural warm grazing light and realistic concrete texture, matching the exposed right-hand wall. The whole scene should be naturally photographed, no artificial dark overlay, vignette, background blur or gradient. Keep the pool overhang at top, courtyard tree, ivory sofas, glass walls, walnut joinery and warm sunlight in the exact same wide 16:9 composition. Left concrete wall can be naturally shaded but fully detailed and visible, no graphic charcoal field. No words anywhere.",
+      "source": "exec-e4c31e8a-d781-407b-b3e1-625a1fc37985.png",
+      "mode": "built-in image_gen",
+      "artificial_overlay": false
+    },
+    {
+      "name": "services",
+      "prompt": "Turn this mockup into a clean architectural background photo. Remove ALL text and UI, including labels on the four material slabs. REMOVE the artificial dark gradient on the left, restoring naturally lit walnut, glass and concrete behind the copy. No added shading, vignette, dark overlay, digital blur or gradient anywhere. Preserve the exact same four unlabelled stone, marble, bronze and walnut panels, their positions, warm afternoon sunlight, natural structural shadows, terrace, trees and staircase in this wide 16:9 crop. All materials across the full image should be naturally visible and detailed. No words, logos or UI.",
+      "source": "exec-3f78bb8f-0035-4c9a-a1c8-8dd8e755a7a4.png",
+      "mode": "built-in image_gen",
+      "artificial_overlay": false
+    },
+    {
+      "name": "process",
+      "prompt": "Turn this mockup into a clean architectural photo. Remove ALL text and ALL four glass plaques and borders, reconstruct the staircase and wall behind them. Remove the artificial dark fade on the left, revealing the natural walnut slats, concrete planter and foliage under it. No added overlay, vignette, blur or gradient. Preserve same camera, warm broad floating illuminated staircase, tree, walnut wall, natural sunlight and structural shadows, glass living room, terrace and wide 16:9 crop. Full image naturally lit, details visible across the width. No labels or UI anywhere.",
+      "source": "exec-fee2e442-b455-4791-b769-3231842b2d67.png",
+      "mode": "built-in image_gen",
+      "artificial_overlay": false
+    },
+    {
+      "name": "projects",
+      "prompt": "Turn this website mockup into a clean photographic architectural asset. Remove all text, links and UI. Remove the artificial dark overlay at the left, naturally restoring the illuminated concrete wall, tree and terrace beneath the copy. Preserve exact scene, ivory sofas, stone coffee table, walnut cabinetry, timber roof, glazing, staircase on far right, reflecting pool foreground, golden natural sunlight and wide 16:9 framing. No artificial shading, blur, vignette or gradient. Preserve natural material shadows only. No words anywhere.",
+      "source": "exec-491180c1-3dc2-4461-837b-a6d00ed89394.png",
+      "mode": "built-in image_gen",
+      "artificial_overlay": false
+    },
+    {
+      "name": "contact",
+      "prompt": "Turn this website mockup into a clean architectural photo without any graphics. Remove all headlines, paragraphs, button, script logo and subtitle. Remove the dark overlay on left, revealing natural concrete, tree, foliage and water in normal sunset illumination across the whole image. Same house, exact same framing, pool reflections, ivory living room, timber ceiling, glass, warm dusk lighting and hills. No added overlay, artificial gradient, vignette, or blur. Keep natural structural shadows. No text or UI.",
+      "source": "exec-20e19538-286a-4c38-91fa-519d3cf40748.png",
+      "mode": "built-in image_gen",
+      "artificial_overlay": false
+    },
+    {
+      "name": "logo_flat",
+      "prompt": "Create a pristine flat logo artwork matching ONLY the top-left handwritten script wordmark in this reference. Single connected handwritten wordmark with the exact same spelling, smooth graceful strokes and long entry and exit flourishes. Render lettering in pure white on a perfectly uniform solid pure black background. NO TRANSPARENCY. No texture, no grain, no distressed edges, no haloes, no speckles, no shadow, no glow, no subtitle, no architecture, no other words or graphics. One sharp flat white script wordmark, centered on black, wide horizontal format, suitable for a luminance mask in a website. Precise smooth edge quality.",
+      "source": "exec-8e90c39d-4c46-4fda-8b4b-efb0eda805f3.png",
+      "mode": "built-in image_gen",
+      "artificial_overlay": false
+    }
+  ]
+}

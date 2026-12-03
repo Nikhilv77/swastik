@@ -1,0 +1,62 @@
+{
+  "hero": {
+    "desktop": [
+      {
+        "width": 960,
+        "height": 540,
+        "avif": "/images/hero-wide-960.avif",
+        "webp": "/images/hero-wide-960.webp"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "avif": "/images/hero-wide-1672.avif",
+        "webp": "/images/hero-wide-1672.webp"
+      }
+    ],
+    "mobile": [
+      {
+        "width": 640,
+        "height": 800,
+        "avif": "/images/hero-mobile-640.avif",
+        "webp": "/images/hero-mobile-640.webp"
+      },
+      {
+        "width": 1122,
+        "height": 1402,
+        "avif": "/images/hero-mobile-1122.avif",
+        "webp": "/images/hero-mobile-1122.webp"
+      }
+    ]
+  },
+  "courtyard": {
+    "desktop": [
+      {
+        "width": 960,
+        "height": 458,
+        "avif": "/images/courtyard-wide-960.avif",
+        "webp": "/images/courtyard-wide-960.webp"
+      },
+      {
+        "width": 1817,
+        "height": 866,
+        "avif": "/images/courtyard-wide-1817.avif",
+        "webp": "/images/courtyard-wide-1817.webp"
+      }
+    ],
+    "mobile": [
+      {
+        "width": 640,
+        "height": 800,
+        "avif": "/images/courtyard-mobile-640.avif",
+        "webp": "/images/courtyard-mobile-640.webp"
+      },
+      {
+        "width": 1122,
+        "height": 1402,
+        "avif": "/images/courtyard-mobile-1122.avif",
+        "webp": "/images/courtyard-mobile-1122.webp"
+      }
+    ]
+  }
+}

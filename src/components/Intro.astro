@@ -1,0 +1,30 @@
+---
+const strokes = [
+  { path: 'M305 67C270 43 219 62 209 81C181 111 256 116 275 140C311 188 229 206 175 190', width: 42, start: 0, duration: .44 },
+  { path: 'M330 108C311 153 299 201 332 174L379 121C367 178 366 201 404 172C424 150 425 129 431 117', width: 32, start: .32, duration: .36 },
+  { path: 'M520 113C475 76 425 143 447 176C465 203 500 156 517 119L506 156C492 192 522 186 546 172', width: 35, start: .6, duration: .33 },
+  { path: 'M625 99C590 87 548 89 562 115C575 137 608 151 587 175C575 191 548 183 539 174', width: 34, start: .86, duration: .3 },
+  { path: 'M675 40L631 139C601 200 635 195 692 151', width: 34, start: 1.08, duration: .32 },
+  { path: 'M580 105L686 94', width: 27, start: 1.24, duration: .18 },
+  { path: 'M710 104L691 146C670 190 694 189 728 161', width: 32, start: 1.37, duration: .25 },
+  { path: 'M726 67L726 68', width: 29, start: 1.54, duration: .1 },
+  { path: 'M807 10L730 178', width: 36, start: 1.6, duration: .25 },
+  { path: 'M755 127L839 89', width: 34, start: 1.78, duration: .18 },
+  { path: 'M756 129C828 189 906 225 956 177', width: 36, start: 1.9, duration: .32 },
+  { path: 'M1 209C75 123 151 210 231 187', width: 42, start: 2.08, duration: .3 },
+];
+---
+<section class="brand-intro" data-brand-intro role="dialog" aria-modal="true" aria-label="Welcome to Swastik" tabindex="-1">
+  <div class="intro-signature">
+    <svg class="intro-wordmark" data-intro-wordmark viewBox="0 0 960 221" role="img" aria-label="Swastik">
+      <defs>
+        <mask id="intro-handwriting" maskUnits="userSpaceOnUse" x="0" y="0" width="960" height="221">
+          {strokes.map(({ path, width, start, duration }) => <path class="intro-pen" d={path} pathLength="1" fill="none" stroke="white" stroke-width={width} stroke-linecap="round" stroke-linejoin="round" style={`--pen-delay: ${start}s; --pen-duration: ${duration}s`} />)}
+        </mask>
+      </defs>
+      <image href="/brand/swastik-wordmark.svg" width="960" height="221" mask="url(#intro-handwriting)" />
+      <image class="intro-finished-wordmark" href="/brand/swastik-wordmark.svg" width="960" height="221" />
+    </svg>
+    <p class="intro-lockup">Execution Partners</p>
+  </div>
+</section>

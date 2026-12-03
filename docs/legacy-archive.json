@@ -1,0 +1,28 @@
+{
+  "archived_on": "2026-12-03",
+  "archive": "../swastik-archive/2026-12-03-before-image-rebuild",
+  "moved": [
+    "src",
+    "public",
+    "scripts",
+    "docs",
+    ".venv-media",
+    ".astro",
+    "dist",
+    "README.md",
+    "assets/blender",
+    "assets/source"
+  ],
+  "configuration_snapshots": [
+    "package.json",
+    "package-lock.json",
+    "astro.config.mjs",
+    "tsconfig.json",
+    ".gitignore",
+    ".nvmrc"
+  ],
+  "preserved": [
+    "assets/design-concepts",
+    "node_modules"
+  ]
+}

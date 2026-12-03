@@ -1,0 +1,24 @@
+{
+  "desktop": [
+    {
+      "width": 960,
+      "height": 720,
+      "avif": "/images/opening-960.avif",
+      "webp": "/images/opening-960.webp"
+    },
+    {
+      "width": 1448,
+      "height": 1086,
+      "avif": "/images/opening-1448.avif",
+      "webp": "/images/opening-1448.webp"
+    }
+  ],
+  "mobile": [
+    {
+      "width": 725,
+      "height": 2170,
+      "avif": "/images/opening-mobile-725.avif",
+      "webp": "/images/opening-mobile-725.webp"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+.foreground-bridge {
+  position: relative;
+  z-index: 6;
+  height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.foreground-bridge > img {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  transform: translateY(-60%);
+  filter: var(--foreground-filter) drop-shadow(0 4px 6px rgb(0 0 0 / .16));
+}
+
+.landscape-bridge > img {
+  /* Original full-width houseplant composition, with a smaller left clump. */
+  transform: translateY(calc(-59.392265% - .125rem));
+}
+.footer-landscape-bridge + .site-footer { margin-top: -.125rem; padding-top: max(3.5rem, 3.2vw); }
+.stone-bridge > img {
+  transform: translateY(-60%) scaleY(.16);
+  transform-origin: 50% 60%;
+  filter: var(--foreground-filter) drop-shadow(0 1px 1px rgb(0 0 0 / .12));
+  mask-image: linear-gradient(90deg, transparent 12%, #000 36%);
+}
+.stone-bridge-reversed > img {
+  transform: translateY(-60%) scale(-1, .16);
+  /* The image is mirrored, so reverse the mask to keep the text side clear. */
+  mask-image: linear-gradient(270deg, transparent 12%, #000 36%);
+}
+
+.bridge-filter { position: absolute; }
+
+/* A small overlap keeps the photo edge directly behind the dense planting. */
+.services-section { margin-top: -.125rem; }
+
+/* The stone has its own shallow, irregular edge. */
+.stone-bridge + .architectural-section {
+  --bridge-overlap: clamp(.5rem, 1.2vw, 1.5rem);
+  margin-top: calc(-1 * var(--bridge-overlap));
+  clip-path: polygon(
+    0 calc(var(--bridge-overlap) * .5),
+    12% calc(var(--bridge-overlap) * .15),
+    25% calc(var(--bridge-overlap) * .7),
+    40% calc(var(--bridge-overlap) * .25),
+    58% calc(var(--bridge-overlap) * .8),
+    74% calc(var(--bridge-overlap) * .1),
+    88% calc(var(--bridge-overlap) * .65),
+    100% calc(var(--bridge-overlap) * .3),
+    100% 100%, 0 100%
+  );
+}
+
+.stone-bridge + .architectural-section { --bridge-overlap: .25rem; }
+
+@media (max-width: 760px) {
+  .footer-landscape-bridge + .site-footer { padding-top: 3rem; }
+  .stone-bridge + .architectural-section { --bridge-overlap: .1875rem; }
+  .stone-bridge > img {
+    transform: translateY(-60%) scaleY(.3);
+    filter: var(--foreground-filter) drop-shadow(0 1px 1px rgb(0 0 0 / .1));
+  }
+  .stone-bridge-reversed > img { transform: translateY(-60%) scale(-1, .3); }
+}

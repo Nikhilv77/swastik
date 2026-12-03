@@ -1,0 +1,58 @@
+{
+  "services": [
+    {
+      "width": 960,
+      "height": 540,
+      "avif": "/images/services-960.avif",
+      "webp": "/images/services-960.webp"
+    },
+    {
+      "width": 1672,
+      "height": 941,
+      "avif": "/images/services-1672.avif",
+      "webp": "/images/services-1672.webp"
+    }
+  ],
+  "process": [
+    {
+      "width": 960,
+      "height": 540,
+      "avif": "/images/process-v2-960.avif",
+      "webp": "/images/process-v2-960.webp"
+    },
+    {
+      "width": 1672,
+      "height": 941,
+      "avif": "/images/process-v2-1672.avif",
+      "webp": "/images/process-v2-1672.webp"
+    }
+  ],
+  "projects": [
+    {
+      "width": 960,
+      "height": 540,
+      "avif": "/images/projects-960.avif",
+      "webp": "/images/projects-960.webp"
+    },
+    {
+      "width": 1672,
+      "height": 941,
+      "avif": "/images/projects-1672.avif",
+      "webp": "/images/projects-1672.webp"
+    }
+  ],
+  "contact": [
+    {
+      "width": 960,
+      "height": 541,
+      "avif": "/images/contact-v2-960.avif",
+      "webp": "/images/contact-v2-960.webp"
+    },
+    {
+      "width": 1670,
+      "height": 941,
+      "avif": "/images/contact-v2-1670.avif",
+      "webp": "/images/contact-v2-1670.webp"
+    }
+  ]
+}

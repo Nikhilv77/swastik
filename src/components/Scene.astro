@@ -1,0 +1,21 @@
+---
+import sceneImages from '../data/scene-images.json';
+interface Props {
+  name: keyof typeof sceneImages;
+  priority?: boolean;
+  alt?: string;
+}
+const { name, priority = false, alt = '' } = Astro.props;
+const variants = sceneImages[name];
+const source = variants.at(-1)!;
+const avifSrcset = variants.map((image) => `${image.avif} ${image.width}w`).join(', ');
+const webpSrcset = variants.map((image) => `${image.webp} ${image.width}w`).join(', ');
+const sizes = '(max-width: 760px) 100vw, 76vw';
+---
+<div class="scene" style={`--scene-aspect-ratio: ${source.width / source.height}`} aria-hidden={alt ? undefined : 'true'}>
+  {[true, false].map((underlay) => <picture class:list={{ 'scene-underlay': underlay }}>
+    <source type="image/avif" srcset={avifSrcset} sizes={sizes} />
+    <img src={source.webp} srcset={webpSrcset} sizes={sizes} width={source.width} height={source.height} alt={underlay ? '' : alt} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" />
+  </picture>)}
+  <div class="scene-overlay" data-scene-overlay aria-hidden="true"></div>
+</div>
