@@ -22,6 +22,7 @@
   :root {
     --page-gutter: clamp(1.25rem, 6vw, 1.75rem);
     --header-height: calc(4rem + env(safe-area-inset-top, 0px));
+    --mobile-section-padding: clamp(2.5rem, 8vw, 3rem);
     --overlay-opacity: .86;
     --overlay-mid-opacity: .74;
     --overlay-width: 100%;

@@ -35,9 +35,6 @@
 
 .bridge-filter { position: absolute; }
 
-/* A small overlap keeps the photo edge directly behind the dense planting. */
-.services-section { margin-top: -.125rem; }
-
 /* The stone has its own shallow, irregular edge. */
 .stone-bridge + .architectural-section {
   --bridge-overlap: clamp(.5rem, 1.2vw, 1.5rem);
@@ -58,7 +55,7 @@
 .stone-bridge + .architectural-section { --bridge-overlap: .25rem; }
 
 @media (max-width: 760px) {
-  .footer-landscape-bridge + .site-footer { padding-top: 3rem; }
+  .footer-landscape-bridge + .site-footer { padding-top: var(--mobile-section-padding); }
   .stone-bridge + .architectural-section { --bridge-overlap: .1875rem; }
   .stone-bridge > img {
     transform: translateY(-60%) scaleY(.3);

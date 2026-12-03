@@ -1,20 +1,26 @@
 @media (prefers-reduced-motion: no-preference) {
-  .section-copy[data-text-reveal='waiting']:not(:focus-within) > :is(h1, h2, p) {
+  .section-copy[data-text-reveal='waiting']:not(:focus-within) > :is(h1, h2, p),
+  .values-list[data-text-reveal='waiting'] > li {
     opacity: 0;
   }
 
   .section-copy[data-text-reveal='visible'] > :is(h1, h2) > span,
-  .section-copy[data-text-reveal='visible'] > p {
+  .section-copy[data-text-reveal='visible'] > p,
+  .values-list[data-text-reveal='visible'] > li {
     animation: section-text-reveal 640ms cubic-bezier(.2, .7, .25, 1) both;
   }
 
   .section-copy[data-text-reveal='visible'] > :is(h1, h2) > span:nth-child(2) { animation-delay: 90ms; }
   .section-copy[data-text-reveal='visible'] > :is(h1, h2) > span:nth-child(3) { animation-delay: 180ms; }
   .section-copy[data-text-reveal='visible'] > p { animation-delay: 220ms; }
+  .values-list[data-text-reveal='visible'] > li:nth-child(2) { animation-delay: 60ms; }
+  .values-list[data-text-reveal='visible'] > li:nth-child(3) { animation-delay: 120ms; }
+  .values-list[data-text-reveal='visible'] > li:nth-child(4) { animation-delay: 180ms; }
 
   /* Hold the reveal until the intro releases the page. */
   html[data-intro] .section-copy[data-text-reveal='visible'] > :is(h1, h2) > span,
-  html[data-intro] .section-copy[data-text-reveal='visible'] > p {
+  html[data-intro] .section-copy[data-text-reveal='visible'] > p,
+  html[data-intro] .values-list[data-text-reveal='visible'] > li {
     animation-play-state: paused;
   }
 

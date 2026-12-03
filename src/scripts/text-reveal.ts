@@ -9,7 +9,7 @@ if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-moti
     }
   }, { rootMargin: '0px 0px -6% 0px' });
 
-  document.querySelectorAll<HTMLElement>('[data-section] > .section-copy').forEach((copy) => {
+  document.querySelectorAll<HTMLElement>('[data-section] > :is(.section-copy, .values-list)').forEach((copy) => {
     copy.dataset.textReveal = 'waiting';
     observer.observe(copy);
   });

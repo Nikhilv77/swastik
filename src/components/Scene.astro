@@ -10,7 +10,8 @@ const variants = sceneImages[name];
 const source = variants.at(-1)!;
 const avifSrcset = variants.map((image) => `${image.avif} ${image.width}w`).join(', ');
 const webpSrcset = variants.map((image) => `${image.webp} ${image.width}w`).join(', ');
-const sizes = '(max-width: 760px) 100vw, 76vw';
+// The full-height mobile crop uses only part of each landscape image.
+const sizes = '(max-width: 760px) 54rem, 76vw';
 ---
 <div class="scene" style={`--scene-aspect-ratio: ${source.width / source.height}`} aria-hidden={alt ? undefined : 'true'}>
   {[true, false].map((underlay) => <picture class:list={{ 'scene-underlay': underlay }}>

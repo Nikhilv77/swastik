@@ -1,4 +1,4 @@
-import { services } from '../data/site';
+import { featuredProjectView, projectViews } from '../data/site';
 
 const header = document.querySelector<HTMLElement>('[data-header]');
 const mobileMenu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
@@ -55,13 +55,13 @@ const activateSection = (id: string) => {
 const updateScroll = () => {
   framePending = false;
   header?.classList.toggle('is-scrolled', window.scrollY > 35);
-  const readingLine = window.innerHeight * .47;
+  const readingLine = (header?.offsetHeight ?? 0) + 24;
   let current = sections[0];
   for (const section of sections) {
     if (section.getBoundingClientRect().top <= readingLine) current = section;
     else break;
   }
-  if (current) activateSection(current.id);
+  if (current) activateSection(current.dataset.navSection ?? current.id);
 };
 window.addEventListener('scroll', () => {
   if (!framePending) { framePending = true; requestAnimationFrame(updateScroll); }
@@ -83,20 +83,51 @@ document.querySelectorAll('dialog').forEach((element) => {
   });
 });
 document.querySelectorAll('[data-open-brief]').forEach((button) => button.addEventListener('click', () => show('brief-dialog')));
-document.querySelector('[data-open-project]')?.addEventListener('click', () => show('project-dialog'));
-document.querySelector('[data-project-brief]')?.addEventListener('click', () => { dialog('project-dialog').close(); show('brief-dialog'); });
-document.querySelector('[data-service-brief]')?.addEventListener('click', () => { dialog('service-dialog').close(); show('brief-dialog'); });
-
-document.querySelectorAll<HTMLElement>('[data-service]').forEach((button) => {
+const projectPhoto = document.querySelector<HTMLImageElement>('[data-project-photo]');
+const projectLabel = document.querySelector<HTMLElement>('[data-project-view]');
+document.querySelectorAll<HTMLButtonElement>('[data-open-project]').forEach((button) => {
   button.addEventListener('click', () => {
-    const selected = button.dataset.service;
-    const items = document.querySelectorAll<HTMLElement>('.service-information');
-    const title = document.getElementById('service-dialog-title');
-    items.forEach((item, index) => { item.hidden = selected !== 'all' && index !== Number(selected); });
-    if (title) title.textContent = selected === 'all' ? 'One coordinated team.' : services[Number(selected)]?.title ?? 'Our services';
-    show('service-dialog');
+    const id = button.dataset.openProject;
+    const view = id === 'featured' ? featuredProjectView : projectViews[Number(id)];
+    if (!view || !projectPhoto || !projectLabel) return;
+    const image = view.photo;
+    projectPhoto.width = image.width;
+    projectPhoto.height = image.height;
+    projectPhoto.alt = view.alt;
+    projectPhoto.src = image.webp;
+    projectLabel.textContent = view.title;
+    show('project-dialog');
   });
 });
+document.querySelector('[data-project-brief]')?.addEventListener('click', () => { dialog('project-dialog').close(); show('brief-dialog'); });
+
+const gallery = document.querySelector('[data-gallery]');
+const track = gallery?.querySelector<HTMLElement>('.project-list');
+const controls = gallery?.querySelector<HTMLElement>('[data-gallery-controls]');
+const previous = gallery?.querySelector<HTMLButtonElement>('[data-gallery-previous]');
+const next = gallery?.querySelector<HTMLButtonElement>('[data-gallery-next]');
+
+if (track && controls && previous && next) {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    controls.hidden = max <= 1;
+    previous.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= max - 1;
+  };
+  const advance = (direction: number) => {
+    const [first, second] = track.children;
+    if (!first || !second) return;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    track.scrollBy({ left: step * direction, behavior: motion.matches ? 'instant' : 'smooth' });
+  };
+
+  previous.addEventListener('click', () => advance(-1));
+  next.addEventListener('click', () => advance(1));
+  track.addEventListener('scroll', sync, { passive: true });
+  new ResizeObserver(sync).observe(track);
+  sync();
+}
 
 document.getElementById('brief-form')?.addEventListener('submit', (event) => {
   event.preventDefault();
