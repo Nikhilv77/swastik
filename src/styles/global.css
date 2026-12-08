@@ -16,7 +16,7 @@ em { color: var(--color-peach); font-family: var(--font-editorial); font-weight:
 .skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 100; padding: .8rem 1rem; background: var(--color-ivory); color: #161819; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .65rem 1.55rem; border: 1px solid rgb(244 233 213 / .8); border-radius: 99px; background: transparent; color: var(--color-ivory); font-size: .9375rem; line-height: 1.35; transition: background 200ms, color 200ms, border-color 200ms; }
-.button:hover { background: var(--color-ivory); color: #191b1b; border-color: var(--color-ivory); }
+.button:hover, .button-filled { background: var(--color-ivory); color: var(--color-background); border-color: var(--color-ivory); }
 .text-link { display: inline-block; width: fit-content; padding-bottom: .2rem; border-bottom: 1px solid rgb(244 233 213 / .7); background: none; font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.55; transition: color 200ms, border-color 200ms; }
 .text-link:hover { color: var(--color-peach); border-color: var(--color-peach); }
 @media (prefers-reduced-motion: reduce) {

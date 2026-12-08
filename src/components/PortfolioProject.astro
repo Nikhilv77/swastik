@@ -1,0 +1,43 @@
+---
+import { routes } from '../data/routes';
+import { projectCoverSrcset, projectStageLabels, type PortfolioProject } from '../server/projects';
+
+interface Props { project: PortfolioProject; preview?: boolean; }
+const { project, preview = false } = Astro.props;
+---
+<article class="portfolio-project">
+  <header class="portfolio-heading">
+    <p class="project-stage">{preview && 'Draft preview · '}{projectStageLabels[project.projectStage]}</p>
+    <h1>{project.title}</h1>
+    <p class="project-summary">{project.summary}</p>
+  </header>
+  {project.cover && <figure class="project-cover">
+    <img src={project.cover.url} srcset={projectCoverSrcset(project.cover)}
+      sizes="(max-width: 760px) 88vw, max(85vw, calc(100vw - 18rem))"
+      alt={project.cover.alternativeText ?? ''} width={project.cover.width} height={project.cover.height} fetchpriority="high" />
+    {project.coverCaption && <figcaption>{project.coverCaption}</figcaption>}
+  </figure>}
+  {(project.scope || project.swastikRole) && <dl class="project-details">
+    {project.scope && <div><dt>Project scope</dt><dd>{project.scope}</dd></div>}
+    {project.swastikRole && <div><dt>Swastik’s role</dt><dd>{project.swastikRole}</dd></div>}
+  </dl>}
+  {!preview && <a class="text-link" href={routes.projects}>Back to projects</a>}
+</article>
+
+<style>
+  .portfolio-project { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); padding: calc(var(--header-height) + clamp(3rem, 6vw, 6rem)) var(--page-gutter) clamp(3rem, 7vw, 7rem); }
+  .portfolio-heading { display: grid; gap: 1rem; }
+  .project-stage { color: var(--color-peach); font-size: .95rem; }
+  h1 { font-size: clamp(2.7rem, 5.5vw, 5.75rem); font-weight: 300; line-height: 1.07; letter-spacing: -.045em; max-width: 22ch; text-wrap: balance; }
+  .project-summary { color: var(--color-muted); max-width: 58ch; line-height: 1.65; }
+  :is(h1, dd, .project-summary, figcaption) { overflow-wrap: anywhere; }
+  figure, dl, dd { margin: 0; }
+  .project-cover img { width: 100%; height: auto; max-height: 44rem; object-fit: cover; display: block; }
+  figcaption { color: var(--color-muted); margin-top: .65rem; font-size: .9rem; }
+  .project-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
+  .project-details > div { border-top: 1px solid rgb(244 233 213 / .15); padding-top: 1rem; }
+  dt { font-weight: 600; }
+  dd { color: var(--color-muted); margin-top: .5rem; white-space: pre-line; }
+  .text-link { justify-self: start; }
+  @media (max-width: 760px) { .project-details { grid-template-columns: 1fr; } }
+</style>

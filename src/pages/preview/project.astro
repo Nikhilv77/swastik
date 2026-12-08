@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PortfolioProject from '../../components/PortfolioProject.astro';
+import { findDraftProject, getCmsOrigin, verifyProjectPreview } from '../../server/projects';
+
+export const prerender = false;
+
+const headers = Astro.response.headers;
+headers.set('Cache-Control', 'private, no-store');
+headers.set('X-Robots-Tag', 'noindex, nofollow');
+headers.set('Referrer-Policy', 'no-referrer');
+
+const id = verifyProjectPreview(Astro.url.searchParams);
+const origin = getCmsOrigin();
+if (!origin || !id) return new Response('This preview link is unavailable or has expired.', { status: 403, headers });
+headers.set('Content-Security-Policy', `frame-ancestors ${origin}`);
+const project = await findDraftProject(id, origin).catch(error => {
+  console.error('Could not load a portfolio preview', error instanceof Error ? error.message : error);
+  return undefined;
+});
+if (project === undefined) return new Response('Project preview is temporarily unavailable.', { status: 503, headers });
+if (!project) return new Response('Project not found.', { status: 404, headers });
+---
+<Layout title={`Preview · ${project.title} — Swastik`}>
+  <PortfolioProject project={project} preview />
+</Layout>

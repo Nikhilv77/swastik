@@ -1,0 +1,51 @@
+---
+interface Props { stacked?: boolean; }
+const { stacked = false } = Astro.props;
+---
+<span class:list={['brand-lockup', { 'brand-lockup-stacked': stacked }]}>
+  <img class="brand-symbol" src="/brand/swastik-mark.webp" alt="" width="164" height="224" decoding="async" />
+  <span class="brand-type">
+    <span class="brand-name">Swastik</span>
+    <span class="brand-descriptor">Execution Partners</span>
+  </span>
+</span>
+
+<style>
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--brand-gap, .62rem);
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  .brand-lockup-stacked {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .brand-symbol {
+    flex: none;
+    width: auto;
+    height: var(--brand-symbol-height, 2.65rem);
+  }
+
+  .brand-type {
+    display: grid;
+    gap: var(--brand-type-gap, .3rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .brand-name {
+    font-size: var(--brand-name-size, 1rem);
+    font-weight: 450;
+    letter-spacing: .17em;
+  }
+
+  .brand-descriptor {
+    font-size: var(--brand-descriptor-size, .5625rem);
+    font-weight: 500;
+    letter-spacing: .16em;
+  }
+</style>

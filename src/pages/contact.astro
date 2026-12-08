@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectBriefForm from '../components/ProjectBriefForm.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import { routes } from '../data/routes';
+import { serviceAreas } from '../data/site';
+import sceneImages from '../data/scene-images.json';
+
+const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(serviceAreas);
+const phone = import.meta.env.PUBLIC_SWASTIK_PHONE?.trim();
+const email = import.meta.env.PUBLIC_SWASTIK_EMAIL?.trim();
+const instagram = import.meta.env.PUBLIC_SWASTIK_INSTAGRAM_HANDLE?.trim();
+const phoneNumber = phone?.replace(/[\s().-]/g, '');
+const photo = sceneImages.contact.at(-1)!;
+const photoAvif = sceneImages.contact.map(({ avif, width }) => `${avif} ${width}w`).join(', ');
+const photoWebp = sceneImages.contact.map(({ webp, width }) => `${webp} ${width}w`).join(', ');
+const photoSizes = 'auto, (max-width: 760px) 88vw, (max-width: 860px) 31rem, (max-width: 1600px) 36vw, 36rem';
+---
+<Layout title="Contact & Project Enquiries — Swastik" description={`Discuss your project with Swastik. We work across ${areas}.`} contactHref="#enquiry">
+  <section class="contact-enquiry" id="enquiry" aria-labelledby="contact-title">
+    <div class="contact-intro">
+      <h1 id="contact-title">Let’s discuss<br /><em>your project.</em></h1>
+      <p>Tell us where your project stands and what you’d like us to handle.</p>
+      <p class="contact-areas">Working across {areas}.</p>
+      <div class="contact-links">
+        {phoneNumber && /^\+?\d{7,15}$/.test(phoneNumber) && <a href={`tel:${phoneNumber}`}>{phone}</a>}
+        {email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && <a href={`mailto:${email}`}>{email}</a>}
+        <WhatsAppLink message="Hello Swastik, I’m reaching out from your Contact page to discuss a project." />
+        {instagram && /^[a-z0-9._]{1,30}$/i.test(instagram) && <a href={`https://www.instagram.com/${instagram}/`}>Instagram</a>}
+        <a href={routes.architects}>For Architects <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <ProjectBriefForm variant="contact" />
+    </div>
+
+    <picture class="contact-photo">
+      <source type="image/avif" srcset={photoAvif} sizes={photoSizes} />
+      <img src={photo.webp} srcset={photoWebp} sizes={photoSizes} width={photo.width} height={photo.height} alt="Architectural concept of a stone pavilion beside a reflecting pool" loading="lazy" decoding="async" />
+    </picture>
+  </section>
+</Layout>
+
+<style>
+  .contact-enquiry {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'intro form' 'photo form';
+    align-items: start;
+    gap: 1.8rem clamp(2rem, 6vw, 7rem);
+    max-width: 112rem;
+    margin-inline: auto;
+    padding: calc(var(--header-height) + clamp(2rem, 4.1vw, 4.75rem)) var(--page-gutter) clamp(3.5rem, 6vw, 6.5rem);
+  }
+  .contact-intro { grid-area: intro; }
+  .contact-intro h1 {
+    font-size: clamp(3.1rem, 5vw, 5.8rem);
+    font-weight: 400;
+    letter-spacing: -.07em;
+    line-height: .99;
+  }
+  .contact-intro h1 em { font-size: 1.12em; letter-spacing: -.045em; }
+  .contact-intro p {
+    max-width: 32ch;
+    margin-top: 1.25rem;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .contact-intro .contact-areas { max-width: none; margin-top: .65rem; font-size: .9375rem; }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.5rem;
+    margin-top: .55rem;
+  }
+  .contact-links a,
+  .contact-links > :global(.whatsapp-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    font-size: .9375rem;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: .28em;
+    text-decoration-color: rgb(244 233 213 / .45);
+  }
+  .contact-links a:hover, .contact-links a span { color: var(--color-peach); }
+  .contact-links :global(.whatsapp-link .preview-label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .contact-form { grid-area: form; min-width: 0; }
+  .contact-photo {
+    grid-area: photo;
+    display: block;
+    overflow: hidden;
+    border-radius: .55rem;
+    background: #242624;
+  }
+  .contact-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 58%;
+    filter: brightness(.86);
+  }
+  @media (max-width: 860px) {
+    .contact-enquiry {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      grid-template-areas: 'intro' 'form' 'photo';
+      max-width: 40rem;
+      row-gap: 2rem;
+    }
+    .contact-intro h1 { font-size: clamp(2.65rem, 9vw, 4.6rem); }
+    .contact-intro p { margin-top: 1rem; }
+    .contact-photo img { aspect-ratio: 2 / 1; }
+  }
+</style>

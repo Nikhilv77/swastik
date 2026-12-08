@@ -1,8 +1,9 @@
 ---
+import { routes } from '../data/routes';
+import BrandLockup from './BrandLockup.astro';
 interface Props { class?: string; }
 const { class: className } = Astro.props;
 ---
-<a class:list={['brand', className]} href="#about" aria-label="Swastik Execution Partners — home">
-  <img src="/brand/swastik-wordmark.svg" width="960" height="221" alt="Swastik" decoding="async" />
-  <span>Execution Partners</span>
+<a class:list={['brand', className]} href={Astro.url.pathname === routes.home ? '#about' : routes.home} aria-label="Swastik Execution Partners — home">
+  <BrandLockup />
 </a>

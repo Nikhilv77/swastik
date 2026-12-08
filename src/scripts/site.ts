@@ -1,4 +1,4 @@
-import { featuredProjectView, projectViews } from '../data/site';
+import { projectViews } from '../data/site';
 
 const header = document.querySelector<HTMLElement>('[data-header]');
 const mobileMenu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
@@ -23,7 +23,7 @@ document.addEventListener('click', (event) => {
   const target = event.target;
   if (!(target instanceof Element)) return;
   if (target.closest('.mobile-navigation-panel a')) closeMenu();
-  else if (mobileMenu?.open && !mobileMenu.contains(target)) closeMenu();
+  else if (mobileMenu?.open && !mobileMenu.contains(target)) closeMenu(target === header);
 });
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeMenu(true);
@@ -38,35 +38,15 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
-const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
-let activeSection = '';
 let framePending = false;
-
-const activateSection = (id: string) => {
-  if (id === activeSection) return;
-  activeSection = id;
-  for (const link of navLinks) {
-    if (link.hash === `#${id}`) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
-};
 
 const updateScroll = () => {
   framePending = false;
   header?.classList.toggle('is-scrolled', window.scrollY > 35);
-  const readingLine = (header?.offsetHeight ?? 0) + 24;
-  let current = sections[0];
-  for (const section of sections) {
-    if (section.getBoundingClientRect().top <= readingLine) current = section;
-    else break;
-  }
-  if (current) activateSection(current.dataset.navSection ?? current.id);
 };
 window.addEventListener('scroll', () => {
   if (!framePending) { framePending = true; requestAnimationFrame(updateScroll); }
 }, { passive: true });
-window.addEventListener('resize', updateScroll);
 window.addEventListener('pageshow', updateScroll);
 updateScroll();
 
@@ -83,17 +63,27 @@ document.querySelectorAll('dialog').forEach((element) => {
   });
 });
 document.querySelectorAll('[data-open-brief]').forEach((button) => button.addEventListener('click', () => show('brief-dialog')));
+const whatsappMessage = document.querySelector('[data-whatsapp-message]');
+if (whatsappMessage) {
+  document.querySelectorAll<HTMLButtonElement>('[data-whatsapp-preview]').forEach(button => {
+    button.addEventListener('click', () => {
+      whatsappMessage.textContent = button.dataset.whatsappPreview ?? '';
+      show('whatsapp-preview');
+    });
+  });
+}
 const projectPhoto = document.querySelector<HTMLImageElement>('[data-project-photo]');
+const projectSource = document.querySelector<HTMLSourceElement>('[data-project-source]');
 const projectLabel = document.querySelector<HTMLElement>('[data-project-view]');
 document.querySelectorAll<HTMLButtonElement>('[data-open-project]').forEach((button) => {
   button.addEventListener('click', () => {
-    const id = button.dataset.openProject;
-    const view = id === 'featured' ? featuredProjectView : projectViews[Number(id)];
-    if (!view || !projectPhoto || !projectLabel) return;
+    const view = projectViews[Number(button.dataset.openProject)];
+    if (!view || !projectPhoto || !projectSource || !projectLabel) return;
     const image = view.photo;
     projectPhoto.width = image.width;
     projectPhoto.height = image.height;
     projectPhoto.alt = view.alt;
+    projectSource.srcset = view.avifSrcset;
     projectPhoto.src = image.webp;
     projectLabel.textContent = view.title;
     show('project-dialog');
@@ -128,23 +118,3 @@ if (track && controls && previous && next) {
   new ResizeObserver(sync).observe(track);
   sync();
 }
-
-document.getElementById('brief-form')?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const form = event.currentTarget as HTMLFormElement;
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  const contents = [
-    'SWASTIK — PROJECT BRIEF', '',
-    `Project type: ${data.get('type')}`, `Location: ${data.get('location')}`, '',
-    'PROJECT VISION', String(data.get('vision') ?? ''), '',
-    'Prepared locally. Share this brief with your architect or execution partner.',
-  ].join('\n');
-  const url = URL.createObjectURL(new Blob([contents], { type: 'text/plain;charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = url; link.download = 'swastik-project-brief.txt';
-  document.body.append(link); link.click(); link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  const message = document.getElementById('brief-message');
-  if (message) message.textContent = 'Your brief has been downloaded. It’s ready to share.';
-});

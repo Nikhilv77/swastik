@@ -1,0 +1,105 @@
+---
+import { routes } from '../data/routes';
+import { projectViews } from '../data/site';
+
+interface Props {
+  localBrief?: boolean;
+  layout?: 'carousel' | 'grid';
+}
+const { localBrief = false, layout = 'carousel' } = Astro.props;
+const isGrid = layout === 'grid';
+---
+<div class="gallery" data-gallery={!isGrid ? '' : undefined}>
+  <ul class:list={['project-list', { 'project-view-grid': isGrid }]} id="courtyard-gallery" aria-label="Courtyard House views">
+    {projectViews.map(({ title, preview, photo, avifSrcset }, index) => {
+      const sizes = isGrid ? `auto, (max-width: 900px) 46vw, ${index === 0 ? '31vw' : '19vw'}` : 'auto, (max-width: 760px) 64vw, 21vw';
+      return (
+        <li>
+          <button type="button" class="project-card" data-open-project={index} aria-haspopup="dialog" aria-controls="project-dialog">
+            <picture class="project-card-image">
+              <source type="image/avif" srcset={avifSrcset} {sizes} />
+              <img src={preview} srcset={`${preview} 640w, ${photo.webp} ${photo.width}w`}
+                {sizes} width={photo.width} height={photo.height} alt="" loading="lazy" decoding="async" />
+            </picture>
+            <span class="project-card-caption">{title}{isGrid && <span aria-hidden="true">↗</span>}</span>
+          </button>
+        </li>
+      );
+    })}
+  </ul>
+  {!isGrid && <div class="gallery-controls" data-gallery-controls hidden>
+    <button type="button" aria-label="Previous view" aria-controls="courtyard-gallery" data-gallery-previous><span aria-hidden="true"></span></button>
+    <button type="button" aria-label="Next view" aria-controls="courtyard-gallery" data-gallery-next><span aria-hidden="true"></span></button>
+  </div>}
+</div>
+
+<dialog class="dialog project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+  <button class="dialog-close" aria-label="Close project" data-close-dialog>×</button>
+  <h2 id="project-dialog-title">The Courtyard House</h2>
+  <p data-project-view></p>
+  <picture>
+    <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 5rem), min(calc(94vw - 5rem), 60rem)" data-project-source />
+    <img alt="" decoding="async" data-project-photo />
+  </picture>
+  <p class="project-note">An architectural design concept created for Swastik.</p>
+  {localBrief
+    ? <button class="button" data-project-brief>Start with your vision</button>
+    : <a class="button button-filled" href={routes.contact}>Discuss a project</a>}
+</dialog>
+
+<style>
+  .project-view-grid {
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+    gap: clamp(.75rem, 1.3vw, 1.5rem);
+  }
+
+  .project-view-grid .project-card-image {
+    aspect-ratio: auto;
+    height: clamp(9.5rem, 15vw, 18rem);
+  }
+
+  .project-view-grid .project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .project-view-grid .project-card-image { width: 100%; }
+
+  .project-view-grid .project-card-caption {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem;
+    padding-block: .8rem;
+    font-size: clamp(.9rem, 1.2vw, 1.125rem);
+    line-height: 1.35;
+  }
+
+  .project-view-grid .project-card-caption span { color: var(--color-peach); }
+
+  @media (max-width: 900px) {
+    .project-view-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: row;
+      overflow: visible;
+      scroll-snap-type: none;
+      padding: 0;
+      margin: 0;
+      row-gap: 1.25rem;
+    }
+
+    .project-view-grid .project-card-image {
+      height: auto;
+      aspect-ratio: 3 / 2;
+    }
+
+    .project-view-grid .project-card-caption { padding-block: .65rem; }
+  }
+
+  @media (max-width: 540px) {
+    .project-view-grid .project-card-image { aspect-ratio: 4 / 3; }
+  }
+</style>

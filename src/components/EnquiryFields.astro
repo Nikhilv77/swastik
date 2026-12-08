@@ -1,0 +1,201 @@
+---
+import { projectStages, projectTypes, roles } from '../data/enquiries';
+
+interface Props { audience: 'architects' | 'contact'; }
+const { audience } = Astro.props;
+const isContact = audience === 'contact';
+
+interface Field {
+  name: string;
+  label: string;
+  hint?: string;
+  requiredMessage?: string;
+  options?: readonly string[];
+  type?: 'email' | 'tel';
+  fullWidth?: boolean;
+  autocomplete?: string;
+  maxlength?: number;
+}
+
+const contactFields: Field[] = [
+  { name: 'name', label: 'Your name', requiredMessage: 'Enter your name.', autocomplete: 'name', maxlength: 100 },
+  { name: 'studio', label: 'Studio', autocomplete: 'organization', maxlength: 120 },
+];
+const emailField: Field = { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', maxlength: 254 };
+const roleField: Field = { name: 'role', label: 'Your role', requiredMessage: 'Choose your role.', options: roles };
+
+if (isContact) {
+  contactFields.push(
+    { name: 'phone', label: 'Phone number', requiredMessage: 'Enter your phone number.', type: 'tel', autocomplete: 'tel', maxlength: 40 },
+    emailField,
+    { ...roleField, fullWidth: true },
+  );
+} else {
+  contactFields.push({ ...emailField, hint: 'you@studio.com', requiredMessage: 'Enter your email address.' }, roleField);
+}
+
+const projectFields: Field[] = [
+  { name: 'type', label: 'Project type', requiredMessage: 'Choose a project type.', options: projectTypes },
+  { name: 'location', label: 'Site location', hint: 'City or neighbourhood', requiredMessage: 'Enter the site location.', autocomplete: 'off', maxlength: 150 },
+  { name: 'stage', label: 'Project stage', requiredMessage: 'Choose the current project stage.', options: projectStages, fullWidth: true },
+];
+
+const groups = [
+  { title: 'Contact details', fields: contactFields },
+  { title: 'Project details', fields: projectFields },
+];
+---
+{groups.map(({ title, fields }) => (
+  <fieldset class="enquiry-group">
+    <legend>{title}</legend>
+    <div class="enquiry-grid">
+      {fields.map(({ name, label, hint, requiredMessage, options, type, autocomplete, maxlength, fullWidth }) => (
+        <div class:list={['enquiry-field', { 'full-width': fullWidth, 'select-field': options }]} data-brief-field>
+          <label for={`enquiry-${name}`}>{label} {!requiredMessage && <span>Optional</span>}</label>
+          {options
+            ? <select id={`enquiry-${name}`} name={name} required data-required-message={requiredMessage}>
+                <option value="" disabled selected>{label}</option>
+                {options.map(option => <option value={option}>{option}</option>)}
+              </select>
+            : <input id={`enquiry-${name}`} name={name} type={type} placeholder={hint ?? ' '} autocomplete={autocomplete} maxlength={maxlength} required={Boolean(requiredMessage)} data-required-message={requiredMessage} />}
+          <p id={`enquiry-${name}-error`} data-field-error hidden></p>
+        </div>
+      ))}
+      {fields === projectFields && (
+        <div class="enquiry-field full-width" data-brief-field>
+          <label for="enquiry-vision">{isContact ? 'Project brief' : 'Execution scope'}</label>
+          <textarea id="enquiry-vision" name="vision" rows="3" maxlength="3000" placeholder="What would you like Swastik to handle?" required data-required-message="Tell us what you’d like Swastik to handle."></textarea>
+          <p id="enquiry-vision-error" data-field-error hidden></p>
+        </div>
+      )}
+    </div>
+  </fieldset>
+))}
+
+<style>
+  .enquiry-group { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .enquiry-group legend {
+    padding: 0;
+    margin-bottom: .95rem;
+    color: var(--color-ivory);
+    font-size: clamp(1.2rem, 1.55vw, 1.45rem);
+    font-weight: 550;
+    letter-spacing: -.035em;
+  }
+  .enquiry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem 1rem;
+  }
+  .enquiry-field { position: relative; display: grid; align-content: start; gap: .4rem; min-width: 0; }
+  .enquiry-field.full-width { grid-column: 1 / -1; }
+  .enquiry-field label {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    display: block;
+    color: rgb(244 233 213 / .76);
+    font-size: 1rem;
+    line-height: 1.4;
+    pointer-events: none;
+  }
+  .enquiry-field:has(> :is(input, textarea):is(:focus, :not(:placeholder-shown)), > select:valid) label {
+    inset-block-start: .42rem;
+    font-size: .75rem;
+  }
+  .enquiry-field.select-field:has(> select:invalid) label { opacity: 0; }
+  .enquiry-field label span {
+    margin-inline-start: .23rem;
+    color: rgb(244 233 213 / .58);
+    font-size: .8em;
+  }
+  .enquiry-field :is(input, select, textarea) {
+    min-width: 0;
+    min-height: 3.45rem;
+    padding: 1.35rem .94rem .48rem;
+    border: 1px solid transparent;
+    border-radius: .55rem;
+    background-color: #222525;
+    color: var(--color-ivory);
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+  .enquiry-field select {
+    padding-inline-end: 2.35rem;
+    background-position: right .9rem center;
+    cursor: pointer;
+  }
+  .enquiry-field select:invalid {
+    padding-block: .86rem;
+    color: rgb(244 233 213 / .76);
+  }
+  .enquiry-field :is(input, textarea)::placeholder { color: transparent; }
+  .enquiry-field :is(input, textarea):focus::placeholder { color: rgb(244 233 213 / .58); }
+  .enquiry-field select option { color: var(--color-ivory); }
+  .enquiry-field textarea { min-height: 6.25rem; resize: none; }
+  .enquiry-field :is(input, select, textarea):hover { background-color: #282b2b; }
+  .enquiry-field :is(input, select, textarea):focus { outline: none; }
+  .enquiry-field :is(input, select, textarea):focus-visible { border-color: rgb(244 233 213 / .42); }
+  .enquiry-field [aria-invalid="true"] { border-color: var(--color-peach); }
+  .enquiry-field [data-field-error] {
+    color: var(--color-peach);
+    font-size: .82rem;
+    line-height: 1.4;
+  }
+
+  @supports (appearance: base-select) and selector(select::picker(select)) {
+    .enquiry-field select, .enquiry-field select::picker(select) { appearance: base-select; }
+    .enquiry-field select {
+      align-items: center;
+      gap: .75rem;
+      padding-inline-end: .9rem;
+      background-image: none;
+    }
+    .enquiry-field select::picker-icon {
+      width: .45rem;
+      height: .45rem;
+      margin-inline-end: .15rem;
+      color: var(--color-peach);
+      content: '';
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-.125rem) rotate(45deg);
+      transition: transform 160ms ease;
+    }
+    .enquiry-field select:open::picker-icon { transform: translateY(.125rem) rotate(225deg); }
+    .enquiry-field select::picker(select) {
+      margin-block: .4rem;
+      padding: .35rem;
+      border: 1px solid rgb(244 233 213 / .09);
+      border-radius: .65rem;
+      background: #272a29;
+      color: var(--color-ivory);
+      box-shadow: 0 .85rem 2rem #0006;
+    }
+    .enquiry-field option[value=""] { display: none; }
+    .enquiry-field option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .65rem;
+      min-height: 2.75rem;
+      padding: .55rem .65rem;
+      border-radius: .35rem;
+      cursor: pointer;
+    }
+    .enquiry-field option:checked { color: var(--color-peach); }
+    .enquiry-field option:is(:hover, :focus-visible) { background: rgb(244 233 213 / .085); }
+    .enquiry-field option:focus-visible { outline: none; }
+    .enquiry-field option::checkmark { order: 1; margin: 0; }
+  }
+  @media (forced-colors: active) {
+    .enquiry-field :is(input, select, textarea, option):focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+  @container enquiry (max-width: 25rem) {
+    .enquiry-grid { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  }
+</style>

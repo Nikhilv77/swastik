@@ -1,0 +1,6 @@
+{
+  "extends": "@strapi/typescript-utils/tsconfigs/server",
+  "compilerOptions": { "allowJs": true, "resolveJsonModule": true, "rootDir": ".", "outDir": "dist" },
+  "include": ["config/**/*.js", "src/**/*.js", "src/**/*.json"],
+  "exclude": ["src/admin", "node_modules", "dist", "build"]
+}

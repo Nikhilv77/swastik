@@ -1,21 +1,33 @@
 ---
 import Brand from './Brand.astro';
-import { navigation } from '../data/site';
+import { isCurrentRoute, navigation, routes } from '../data/routes';
+interface Props { contactHref: string; }
+const { contactHref } = Astro.props;
+const pathname = Astro.url.pathname;
+const currentContact = isCurrentRoute(pathname, routes.contact) ? 'page' : undefined;
 ---
 <header class="site-header" data-header>
   <Brand />
   <nav class="desktop-navigation" aria-label="Main navigation">
-    {navigation.map(({ label, href }) => <a href={href} data-nav-link>{label}</a>)}
+    {navigation.map(({ label, href }) => (
+      <a href={href} aria-current={isCurrentRoute(pathname, href) ? 'page' : undefined}>{label}</a>
+    ))}
   </nav>
-  <a class="button header-cta" href="#contact">Discuss a project</a>
+  <a class="button button-filled header-cta" href={contactHref} aria-current={currentContact}>Discuss a project</a>
   <details class="mobile-navigation" data-mobile-menu>
     <summary aria-label="Toggle navigation">
       <span class="menu-label">Menu</span>
       <span class="menu-symbol" aria-hidden="true"><i></i><i></i></span>
     </summary>
     <nav class="mobile-navigation-panel" aria-label="Mobile navigation">
-      {navigation.map(({ label, href }) => <a href={href} data-nav-link>{label}</a>)}
-      <a class="button" href="#contact">Discuss a project</a>
+      <ul class="mobile-navigation-links" role="list">
+        {navigation.map(({ label, href }) => (
+          <li><a href={href} aria-current={isCurrentRoute(pathname, href) ? 'page' : undefined}>{label}</a></li>
+        ))}
+      </ul>
+      <div class="mobile-navigation-action">
+        <a class="button button-filled" href={contactHref} aria-current={currentContact}>Discuss a project</a>
+      </div>
     </nav>
   </details>
 </header>

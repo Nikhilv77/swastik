@@ -1,0 +1,13 @@
+{
+  "generator": "Built-in imagegen",
+  "images": [
+    {
+      "path": "site-images/services-joinery-hero.png",
+      "prompt": "Photorealistic architectural editorial photograph for a wide Services hero on an interior execution studio website. Show an original, quiet contemporary residential interior in a warm Indian architectural palette. An uninterrupted wall of precise dark walnut built-ins and slender vertical fluting on one side meets a long, honed travertine bench and textured warm plaster on the other. A controlled band of late afternoon daylight brushes across the junctions, with gentle shadow and real open-pore stone and wood grain. Include a glimpse of leafy foliage through one tall window as an accent. Shoot at eye level with a 35 mm architectural lens and straight verticals. Compose as a wide 2.4:1 panorama with the important material details along the horizontal middle, legible in a narrower centre crop. Restrained warm whites, walnut and pale stone. Natural exposure, no heavy contrast treatment, no words, no logos, no people."
+    },
+    {
+      "path": "site-images/services-trade-coordination.png",
+      "prompt": "Photorealistic editorial architecture photograph for a Services page about coordination between joiners, stone installers and lighting trades. Close architectural view down a warm contemporary residential hallway in western India, seen at an oblique angle. Show a precise timber-to-stone junction where a full-height ribbed walnut wall with a flush door meets a honed pale limestone return and a stone floor. A single slim recessed linear light is neatly integrated along the wood-to-stone transition and daylight falls across the floor from an unseen opening. The subject is the crisp, physically plausible junctions, continuous grain and restrained lines, with enough architectural depth to read as a room. Slight natural asymmetry and tactile grain. Compose landscape 4:3, with the timber, limestone and floor visible in a 5:4 center crop. Warm walnut and muted pale stone, charcoal shadow detail, believable photography, moderate exposure. No people, lettering, logos, staged tools, decorations, artificial overlays or vignettes."
+    }
+  ]
+}

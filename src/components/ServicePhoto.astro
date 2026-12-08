@@ -1,0 +1,14 @@
+---
+interface Props {
+  src: string;
+  sizes: string;
+}
+
+const { src, sizes } = Astro.props;
+const basename = src.replace(/\.webp$/, '');
+const sources = [320, 480, 720].map((width) => `${basename}-${width}.avif ${width}w`).join(', ');
+---
+<picture>
+  <source type="image/avif" srcset={sources} sizes={`auto, ${sizes}`} />
+  <img {src} width="720" height="720" alt="" loading="lazy" decoding="async" />
+</picture>

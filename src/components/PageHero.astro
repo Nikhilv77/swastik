@@ -1,0 +1,70 @@
+---
+import Scene from './Scene.astro';
+import type sceneImages from '../data/scene-images.json';
+interface Props {
+  title: string;
+  accent: string;
+  description: string;
+  scene: keyof typeof sceneImages;
+  caption: string;
+  action: { href: string; label: string };
+}
+const { title, accent, description, scene, caption, action } = Astro.props;
+---
+<section class="architectural-section page-hero" aria-labelledby="page-title" data-section>
+  <Scene name={scene} priority />
+  <div class="section-copy">
+    <h1 id="page-title"><span>{title}</span><span><em>{accent}</em></span></h1>
+    <p>{description}</p>
+    <a class="button" href={action.href}>{action.label}</a>
+  </div>
+  <p class="scene-credit">{caption}</p>
+</section>
+
+<style>
+  .page-hero {
+    min-height: clamp(34rem, 47vw, 44rem);
+    padding-block: calc(var(--header-height) + clamp(2.5rem, 5vw, 5rem)) clamp(4rem, 7vw, 7rem);
+  }
+  .page-hero .section-copy { width: min(58%, 42rem); }
+  .page-hero h1 {
+    font-size: clamp(3.3rem, 5.1vw, 6.15rem);
+    line-height: 1.02;
+  }
+  .page-hero h1 span { display: block; }
+  .page-hero h1 em { font-size: 1.1em; }
+  .page-hero .section-copy > p { max-width: 35ch; margin-top: 1.6rem; }
+  .page-hero .section-copy > .button { margin-top: 1.75rem; }
+  .page-hero > :global(.scene) {
+    background: var(--color-background);
+    mask-image: linear-gradient(#000 78%, transparent 100%);
+  }
+  .page-hero :global(.scene > picture:not(.scene-underlay)) { display: block; position: absolute; inset: 0; }
+  .page-hero :global(.scene-underlay) { display: none; }
+  .page-hero :global(.scene img) { object-position: 63% 61%; }
+  .page-hero > :global(.scene)::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    inset: 0 0 auto;
+    height: calc(var(--header-height) + 1.75rem);
+    background: linear-gradient(rgb(var(--overlay-color) / .62), transparent);
+  }
+  .scene-credit {
+    position: absolute;
+    bottom: 1.5rem;
+    right: var(--page-gutter);
+    color: var(--color-muted);
+    font-size: .75rem;
+    text-shadow: 0 1px 4px rgb(0 0 0 / .55);
+  }
+  @media (max-width: 760px) {
+    .page-hero { min-height: 35rem; align-items: flex-start; padding-block: calc(var(--header-height) + 2.5rem) 5rem; }
+    .page-hero .section-copy { width: 100%; }
+    .page-hero h1 { font-size: clamp(2.6rem, 9.2vw, 4rem); }
+    .page-hero :global(.scene img) { object-position: 62% center; }
+    .page-hero :global(.scene > .scene-overlay) {
+      background: linear-gradient(180deg, rgb(var(--overlay-color) / .79), rgb(var(--overlay-color) / .65) 56%, rgb(var(--overlay-color) / .13));
+    }
+  }
+</style>

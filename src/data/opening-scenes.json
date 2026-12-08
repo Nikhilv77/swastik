@@ -27,6 +27,26 @@
         "avif": "/images/hero-mobile-1122.avif",
         "webp": "/images/hero-mobile-1122.webp"
       }
+    ],
+    "mobileLandscape": [
+      {
+        "width": 480,
+        "height": 300,
+        "avif": "/images/hero-mobile-landscape-480.avif",
+        "webp": "/images/hero-mobile-landscape-480.webp"
+      },
+      {
+        "width": 800,
+        "height": 500,
+        "avif": "/images/hero-mobile-landscape-800.avif",
+        "webp": "/images/hero-mobile-landscape-800.webp"
+      },
+      {
+        "width": 1122,
+        "height": 701,
+        "avif": "/images/hero-mobile-landscape-1122.avif",
+        "webp": "/images/hero-mobile-landscape-1122.webp"
+      }
     ]
   },
   "courtyard": {

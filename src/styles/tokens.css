@@ -7,7 +7,7 @@
   --font-sans: 'Manrope Variable', sans-serif;
   --font-editorial: 'Cormorant Garamond', Georgia, serif;
   --page-gutter: clamp(1.5rem, 7.5vw, 9rem);
-  --header-height: 4.5rem;
+  --header-height: calc(4.5rem + env(safe-area-inset-top, 0px));
   --compact-section-height: clamp(30rem, 39vw, 43rem);
   /* All scene shading lives here, independently of the source photographs. */
   --overlay-color: 14 16 17;
@@ -16,6 +16,10 @@
   --overlay-mid-opacity: .78;
   --overlay-width: 77%;
   --overlay-softness: 0px;
+}
+
+@media (760px < width < 1210px) {
+  :root { --page-gutter: clamp(1.75rem, 14vw - 4.9rem, 7.5vw); }
 }
 
 @media (max-width: 760px) {

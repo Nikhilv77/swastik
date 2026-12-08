@@ -1,12 +1,4 @@
-import sceneImages from './scene-images.json';
-
-export const navigation = [
-  { label: 'About', href: '#about' },
-  { label: 'Why Swastik', href: '#why-swastik' },
-  { label: 'Process', href: '#process' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Services', href: '#services' },
-] as const;
+export const serviceAreas = ['Mumbai', 'Thane', 'Navi Mumbai'] as const;
 
 export const services = [
   { title: 'Interior Fit-outs', image: '/images/service-fit-outs.webp', description: 'Flooring, wall and ceiling finishes, and final fixtures installed to the architect’s specifications.' },
@@ -22,12 +14,6 @@ export const process = [
   { title: 'Deliver', description: 'A considered final handover.', detail: 'Review the finishes and walk through the completed space.' },
 ] as const;
 
-export const featuredProjectView = {
-  title: 'Living Pavilion',
-  alt: 'A glass-fronted living room with ivory sofas, walnut joinery and a reflecting pool.',
-  photo: sceneImages.projects.at(-1)!,
-};
-
 export const projectViews = [
   { title: 'Reflecting Pool', file: 'pool', alt: 'A limestone-roofed pavilion and courtyard tree reflected in a still pool.' },
   { title: 'Garden Courtyard', file: 'garden', alt: 'A leafy courtyard tree framed by warm stone, planting and tall windows.' },
@@ -39,6 +25,7 @@ export const projectViews = [
     title,
     alt,
     preview: `${path}-640.webp`,
+    avifSrcset: [320, 640, 960, 1440].map((width) => `${path}-${width}.avif ${width}w`).join(', '),
     photo: { webp: `${path}-1440.webp`, width: 1440, height: 960 },
   };
 });

@@ -1,0 +1,274 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectViews from '../components/ProjectViews.astro';
+import { routes } from '../data/routes';
+import sceneImages from '../data/scene-images.json';
+import { listPublishedProjects, projectCoverSrcset, projectStageLabels } from '../server/projects';
+
+export const prerender = false;
+
+const projects = await listPublishedProjects().catch(error => {
+  console.error('Could not load the portfolio', error instanceof Error ? error.message : error);
+  return [];
+});
+const hasProjects = projects.length > 0;
+const heroImages = sceneImages.projects;
+const hero = heroImages.at(-1)!;
+const heroSizes = '(max-width: 760px) 88vw, 85vw';
+const avifSources = heroImages.map(image => `${image.avif} ${image.width}w`).join(', ');
+const webpSources = heroImages.map(image => `${image.webp} ${image.width}w`).join(', ');
+---
+
+<Layout title="Projects & Execution Studies — Swastik" description="Explore Swastik’s project portfolio and the execution details behind the Courtyard House architectural concept.">
+  <section class="projects-opening" aria-labelledby="page-title" data-section>
+    <div class="projects-heading section-copy">
+      <h1 id="page-title"><span>Projects &</span> <span><em>execution studies.</em></span></h1>
+      <div class="projects-intro">
+        <p>{hasProjects
+          ? 'Explore our portfolio and see how materials, trades and site decisions shape each space.'
+          : 'Explore Courtyard House, from the poolside pavilion to the junctions between stone, glazing and joinery.'}</p>
+        <a class="button button-filled" href={hasProjects ? '#portfolio' : '#project-gallery'}>
+          {hasProjects ? 'Explore the projects' : 'Explore Courtyard House'} <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+    <picture class="projects-panorama">
+      <source type="image/avif" srcset={avifSources} sizes={heroSizes} />
+      <img src={hero.webp} srcset={webpSources} sizes={heroSizes} width={hero.width} height={hero.height}
+        alt="Courtyard House concept rendering with a glazed living pavilion beside a reflecting pool" loading="eager" fetchpriority="high" />
+    </picture>
+  </section>
+
+  <section class="projects-collection" id="portfolio" aria-labelledby="portfolio-title" data-section>
+    {hasProjects && <>
+      <div class="collection-heading section-copy">
+        <h2 id="portfolio-title">Selected <em>projects.</em></h2>
+      </div>
+      <ul class="portfolio-list" role="list">
+        {projects.map(project => (
+          <li>
+            <a href={`${routes.projects}${project.slug}/`}>
+              {project.cover && <img src={project.cover.url} srcset={projectCoverSrcset(project.cover)}
+                sizes="auto, (max-width: 600px) 88vw, 30vw" alt={project.cover.alternativeText ?? ''} width={project.cover.width}
+                height={project.cover.height} loading="lazy" decoding="async" />}
+              <span class="portfolio-card-title">{project.title}<span aria-hidden="true">↗</span></span>
+              <span class="portfolio-stage">{projectStageLabels[project.projectStage]}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>}
+    <div class="courtyard-study" id="project-gallery">
+      <div class="collection-heading section-copy">
+        {hasProjects
+          ? <h3 class="study-heading">The <em>Courtyard House.</em></h3>
+          : <h2 id="portfolio-title">The <em>Courtyard House.</em></h2>}
+        <p>Four views of an architectural concept, from its open courtyard to the limestone stair and timber-lined pavilion.</p>
+      </div>
+      <ProjectViews layout="grid" />
+    </div>
+  </section>
+
+  <section class="execution-study" id="execution-methodology" aria-labelledby="execution-study-title" data-section>
+    <div class="section-copy">
+      <h2 id="execution-study-title"><span>How we’d</span> <span><em>build it.</em></span></h2>
+    </div>
+    <div>
+      <ul class="execution-details" role="list">
+        <li>
+          <h3>Stone meets glass</h3>
+          <p>Agree on where the glazing frame sits and how the limestone meets it before measuring the poolside threshold.</p>
+        </li>
+        <li>
+          <h3>Timber ceiling</h3>
+          <p>Lay out the timber joints, light fittings and access panels together before cutting the ceiling panels.</p>
+        </li>
+        <li>
+          <h3>Recessed stair lighting</h3>
+          <p>Agree on the light channel and cable routes before cutting the limestone treads.</p>
+        </li>
+      </ul>
+      <a class="text-link" href={routes.process}>Explore our execution process <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .projects-opening,
+  .projects-collection {
+    padding-inline: var(--page-gutter);
+  }
+
+  .projects-opening {
+    padding-top: calc(var(--header-height) + clamp(2rem, 3.7vw, 4.25rem));
+  }
+
+  .projects-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(1.5rem, 5vw, 6rem);
+    width: 100%;
+    margin-bottom: clamp(1.6rem, 3vw, 3.25rem);
+  }
+
+  .projects-heading h1 {
+    font-size: clamp(2.9rem, 5.3vw, 6.6rem);
+    line-height: 1;
+  }
+
+  .projects-heading h1 > span { display: block; }
+  .projects-heading h1 em { font-size: 1.12em; }
+
+  .projects-intro {
+    justify-self: end;
+    width: min(100%, 23rem);
+  }
+
+  .projects-intro p {
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .projects-intro .button { gap: .6rem; margin-top: 1.2rem; }
+  .projects-intro .button:hover { background: var(--color-peach); border-color: var(--color-peach); }
+
+  .projects-panorama img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.75;
+    object-fit: cover;
+    object-position: center 64%;
+    border-radius: .5rem;
+  }
+
+  .projects-collection {
+    padding-block: clamp(3rem, 6vw, 7rem) clamp(2.5rem, 4vw, 4.5rem);
+  }
+
+  .collection-heading {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .75rem 2rem;
+    margin-bottom: clamp(1.35rem, 2.5vw, 2.5rem);
+  }
+
+  .collection-heading h2,
+  .study-heading {
+    font-size: clamp(2.55rem, 4.2vw, 4.9rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+  }
+
+  .collection-heading h2 em,
+  .study-heading em { font-size: 1.12em; line-height: .98; letter-spacing: -.03em; }
+
+  .collection-heading > p {
+    width: min(100%, 23rem);
+    margin-top: 0;
+    color: var(--color-muted);
+  }
+
+  .portfolio-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    gap: 1.5rem;
+    margin: 0 0 clamp(3rem, 6vw, 6rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio-list a {
+    display: grid;
+    gap: .35rem;
+    height: 100%;
+    align-content: start;
+    padding-bottom: .8rem;
+    border-bottom: 1px solid rgb(244 233 213 / .14);
+  }
+
+  .portfolio-list img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: .4rem;
+    margin-bottom: .4rem;
+  }
+
+  .portfolio-card-title { display: flex; justify-content: space-between; gap: .5rem; font-size: 1.125rem; overflow-wrap: anywhere; }
+  .portfolio-list a:is(:hover, :focus-visible) .portfolio-card-title,
+  .portfolio-card-title span { color: var(--color-peach); }
+  .portfolio-stage { color: var(--color-muted); font-size: .875rem; }
+
+  .execution-study {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 2.6fr);
+    align-items: start;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    margin-inline: var(--page-gutter);
+    padding-block: clamp(2.25rem, 4vw, 4rem) clamp(3rem, 5vw, 5.5rem);
+  }
+
+  .execution-study .section-copy { width: 100%; }
+
+  .execution-study h2 {
+    font-size: clamp(2.5rem, 3.65vw, 4.25rem);
+    line-height: 1.08;
+  }
+
+  .execution-study h2 em { font-size: 1.12em; }
+
+  .execution-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.4rem, 2.5vw, 2.75rem);
+    margin: .35rem 0 1.6rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .execution-details h3 {
+    font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -.025em;
+  }
+
+  .execution-details p {
+    max-width: 32ch;
+    margin-top: .5rem;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .execution-study .text-link span { margin-inline-start: .25rem; color: var(--color-peach); }
+
+  @media (max-width: 1000px) {
+    .execution-study { grid-template-columns: minmax(0, 1fr); }
+    .execution-study h2 > span { display: inline-block; }
+  }
+
+  @media (max-width: 900px) {
+    .projects-heading { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .projects-intro { justify-self: start; }
+    .collection-heading { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 760px) {
+    .projects-heading h1 { font-size: clamp(2.5rem, 10vw, 4.75rem); }
+    .projects-panorama img { aspect-ratio: 1.45; object-position: 64% 57%; }
+    .collection-heading h2, .study-heading { font-size: clamp(2.4rem, 7.8vw, 3.5rem); }
+  }
+
+  @media (max-width: 650px) {
+    .execution-details { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

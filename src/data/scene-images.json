@@ -1,10 +1,22 @@
 {
   "services": [
     {
+      "width": 640,
+      "height": 360,
+      "avif": "/images/services-640.avif",
+      "webp": "/images/services-640.webp"
+    },
+    {
       "width": 960,
       "height": 540,
       "avif": "/images/services-960.avif",
       "webp": "/images/services-960.webp"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "avif": "/images/services-1280.avif",
+      "webp": "/images/services-1280.webp"
     },
     {
       "width": 1672,
@@ -15,10 +27,22 @@
   ],
   "process": [
     {
+      "width": 640,
+      "height": 360,
+      "avif": "/images/process-v2-640.avif",
+      "webp": "/images/process-v2-640.webp"
+    },
+    {
       "width": 960,
       "height": 540,
       "avif": "/images/process-v2-960.avif",
       "webp": "/images/process-v2-960.webp"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "avif": "/images/process-v2-1280.avif",
+      "webp": "/images/process-v2-1280.webp"
     },
     {
       "width": 1672,
@@ -29,10 +53,22 @@
   ],
   "projects": [
     {
+      "width": 640,
+      "height": 360,
+      "avif": "/images/projects-640.avif",
+      "webp": "/images/projects-640.webp"
+    },
+    {
       "width": 960,
       "height": 540,
       "avif": "/images/projects-960.avif",
       "webp": "/images/projects-960.webp"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "avif": "/images/projects-1280.avif",
+      "webp": "/images/projects-1280.webp"
     },
     {
       "width": 1672,
@@ -43,10 +79,22 @@
   ],
   "contact": [
     {
+      "width": 640,
+      "height": 361,
+      "avif": "/images/contact-v2-640.avif",
+      "webp": "/images/contact-v2-640.webp"
+    },
+    {
       "width": 960,
       "height": 541,
       "avif": "/images/contact-v2-960.avif",
       "webp": "/images/contact-v2-960.webp"
+    },
+    {
+      "width": 1280,
+      "height": 721,
+      "avif": "/images/contact-v2-1280.avif",
+      "webp": "/images/contact-v2-1280.webp"
     },
     {
       "width": 1670,

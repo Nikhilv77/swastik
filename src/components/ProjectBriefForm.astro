@@ -1,0 +1,70 @@
+---
+import { projectTypes } from '../data/enquiries';
+import EnquiryFields from './EnquiryFields.astro';
+interface Props { variant?: 'home' | 'architects' | 'contact'; }
+const { variant = 'home' } = Astro.props;
+const includeContact = variant !== 'home';
+const preview = import.meta.env.DEV;
+---
+<form class:list={['brief-form', { 'enquiry-brief': includeContact }]} id="brief-form" method="post" data-audience={variant} aria-describedby="brief-message">
+  {variant !== 'home' ? <EnquiryFields audience={variant} /> : <>
+    <label>Project type<select name="type">
+      {projectTypes.map(type => <option>{type}</option>)}
+    </select></label>
+    <label>Project location<input name="location" autocomplete="off" maxlength="150" placeholder="City or area" required /></label>
+    <label>Your vision<textarea name="vision" maxlength="3000" placeholder="What do you have in mind?" required></textarea></label>
+  </>}
+  {includeContact
+    ? <>
+      <div hidden><input name="website" tabindex="-1" autocomplete="off" /></div>
+      <div class="brief-actions">
+        <button class="button" type="submit" disabled>{preview ? 'Send test enquiry' : 'Send enquiry'}</button>
+        <button class="text-link" type="button" data-download-brief disabled>Download brief</button>
+      </div>
+    </>
+    : <button class="button" type="submit" disabled>Download project brief</button>}
+  <noscript><p class="form-message">Enable JavaScript to use the project brief form.</p></noscript>
+</form>
+<p class="form-message" id="brief-message" role="status">{includeContact ? '' : 'Your brief downloads to your device so you can share it when you’re ready.'}</p>
+<script>
+  import '../scripts/project-brief';
+</script>
+
+<style>
+  .brief-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+  .brief-actions .text-link { min-height: 2.75rem; font-size: 1rem; }
+  .brief-actions .button:disabled { opacity: .65; cursor: wait; }
+  .form-message[data-state="error"] { color: var(--color-peach); }
+  .enquiry-brief { container: enquiry / inline-size; gap: 1.55rem; margin: 0; }
+  .enquiry-brief .brief-actions { gap: .55rem 1.35rem; }
+  .enquiry-brief .brief-actions .button {
+    margin: 0;
+    background: var(--color-ivory);
+    color: var(--color-background);
+    min-height: 3.125rem;
+    font-weight: 650;
+  }
+  .enquiry-brief .brief-actions .button:hover:enabled {
+    background: var(--color-peach);
+    border-color: var(--color-peach);
+  }
+  .enquiry-brief .brief-actions .text-link {
+    padding: 0;
+    border: 0;
+    font-size: .9rem;
+    text-decoration: underline;
+    text-underline-offset: .3em;
+    text-decoration-color: rgb(244 233 213 / .45);
+  }
+  .enquiry-brief + .form-message {
+    margin-top: .75rem;
+    color: var(--color-muted);
+    font-size: .875rem;
+    line-height: 1.55;
+  }
+  .enquiry-brief + .form-message[data-state="error"] { color: var(--color-peach); }
+  .enquiry-brief + .form-message:empty { margin: 0; }
+  @media (max-width: 760px) {
+    .enquiry-brief .brief-actions { justify-content: center; }
+  }
+</style>

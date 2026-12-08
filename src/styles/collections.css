@@ -269,6 +269,7 @@
 
 @media (max-width: 900px) {
   .values-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects-gallery > .section-copy { flex-direction: column; align-items: flex-start; gap: .65rem; }
 }
 
 @media (max-width: 760px) {
@@ -284,7 +285,6 @@
   .process-photo { grid-row: 1; margin: calc(-1 * var(--mobile-section-padding)) calc(-1 * var(--page-gutter)) 0; aspect-ratio: 2.2; }
   .process-photo::after { background: linear-gradient(180deg, transparent 44%, var(--color-background)); }
   .process-band .section-copy, .process-timeline { grid-column: 1; }
-  .projects-gallery > .section-copy { flex-direction: column; align-items: flex-start; gap: .65rem; }
   .projects-gallery h2 { text-wrap: balance; }
   .project-list {
     grid-template-columns: none;

@@ -11,15 +11,19 @@
     "check": "astro check",
     "assets": "node scripts/prepare-assets.mjs",
     "build": "astro build",
+    "start": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
     "preview": "astro preview --host 127.0.0.1"
   },
   "dependencies": {
+    "@astrojs/node": "11.1.15",
     "@fontsource-variable/manrope": "5.3.0",
     "@fontsource/cormorant-garamond": "5.3.0",
-    "astro": "7.4.13"
+    "astro": "7.4.13",
+    "nodemailer": "10.6.4"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@types/nodemailer": "8.0.2",
     "sharp": "0.35.6",
     "typescript": "6.0.3"
   }

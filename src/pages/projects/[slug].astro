@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PortfolioProject from '../../components/PortfolioProject.astro';
+import { findPublishedProject } from '../../server/projects';
+
+export const prerender = false;
+
+const project = await findPublishedProject(Astro.params.slug ?? '').catch(error => {
+  console.error('Could not load a published portfolio project', error instanceof Error ? error.message : error);
+  return undefined;
+});
+if (project === undefined) return new Response('Projects are temporarily unavailable.', { status: 503 });
+if (!project) return new Response('Project not found.', { status: 404 });
+---
+<Layout title={`${project.title} — Swastik`} description={project.summary}>
+  <PortfolioProject project={project} />
+</Layout>

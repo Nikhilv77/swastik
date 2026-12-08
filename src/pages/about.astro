@@ -1,0 +1,220 @@
+---
+import { Picture } from 'astro:assets';
+import colonnade from '../../assets/site-images/about-colonnade.png';
+import drawingReview from '../../assets/site-images/about-drawing-review.png';
+import Layout from '../layouts/Layout.astro';
+import { routes } from '../data/routes';
+import { serviceAreas } from '../data/site';
+
+const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(serviceAreas);
+---
+
+<Layout
+  title="About Swastik — Execution Partners"
+  description="Learn why Swastik was started and how we coordinate interior execution for architects and designers across Mumbai, Thane and Navi Mumbai."
+>
+  <section class="about-opening" aria-labelledby="about-title" data-section>
+    <div class="section-copy">
+      <h1 id="about-title"><span>About</span> <span><em>Swastik.</em></span></h1>
+      <p>We coordinate on-site execution for architects and interior designers, from approved drawings to handover.</p>
+    </div>
+    <Picture
+      src={colonnade}
+      class="about-panorama"
+      alt="Architectural concept of a sheltered limestone passage opening onto a planted courtyard"
+      widths={[480, 768, 960, 1200, colonnade.width]}
+      sizes="(max-width: 760px) 150vw, 100vw"
+      formats={['avif']}
+      fallbackFormat="webp"
+      quality={84}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </section>
+
+  <section class="about-story" id="approach" aria-labelledby="approach-title" data-section>
+    <div class="section-copy">
+      <h2 id="approach-title"><span>Why we</span> <span><em>started Swastik.</em></span></h2>
+    </div>
+    <div class="about-story-copy">
+      <p>We started Swastik to give design teams one point of contact on site. We check the drawings against site conditions and resolve questions about dimensions, finishes and the order of work with your team before work begins.</p>
+    </div>
+  </section>
+
+  <section class="about-collaboration" id="on-site" aria-labelledby="on-site-title" data-section>
+    <div class="section-copy">
+      <h2 id="on-site-title"><span>Working with</span> <span><em>your project team.</em></span></h2>
+    </div>
+    <div class="about-team-photo">
+      <Picture
+        src={drawingReview}
+        alt="Illustration of two people reviewing a floor plan beside stone and timber samples"
+        widths={[480, 768, 1200, drawingReview.width]}
+        sizes="(max-width: 850px) 88vw, 38vw"
+        formats={['avif']}
+        fallbackFormat="webp"
+        quality={84}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="about-team-copy">
+      <div class="about-roles">
+        <div>
+          <h3>Your design team</h3>
+          <p>Your studio leads the client relationship, issues drawings and signs off on finishes and revisions.</p>
+        </div>
+        <div>
+          <h3>Swastik on site</h3>
+          <p>We coordinate trades, check work against the drawings and report weekly on progress and decisions that need your input.</p>
+        </div>
+      </div>
+      <a class="text-link" href={routes.process}>See how we work <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="about-areas" id="service-areas" aria-labelledby="service-areas-title" data-section>
+    <div class="section-copy">
+      <h2 id="service-areas-title"><span>Planning a <em>project?</em></span></h2>
+    </div>
+    <div class="about-areas-copy">
+      <p>We take on interior fit-outs, finishing works and site coordination across {areas}. Share the site location, what you’d like us to handle and when you hope to start.</p>
+      <a class="button button-filled" href={`${routes.contact}#enquiry`}>Discuss a project <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .about-opening .section-copy {
+    align-items: center;
+    width: 100%;
+    padding: calc(var(--header-height) + clamp(1.8rem, 3.5vw, 3.75rem)) var(--page-gutter) clamp(1.8rem, 3vw, 3.25rem);
+    text-align: center;
+  }
+
+  .about-opening h1 {
+    font-size: clamp(3.1rem, 6.2vw, 7rem);
+    line-height: 1.05;
+  }
+
+  .about-opening h1 > span { display: inline-block; }
+  .about-opening h1 em { font-size: 1.12em; }
+
+  .about-opening .section-copy > p {
+    max-width: 44ch;
+    margin-top: 1rem;
+    color: var(--color-muted);
+    text-wrap: balance;
+  }
+
+  .about-panorama {
+    width: 100%;
+    height: clamp(19rem, 29vw, 35rem);
+    object-fit: cover;
+    object-position: center 60%;
+  }
+
+  .about-story,
+  .about-collaboration,
+  .about-areas {
+    display: grid;
+    margin-inline: var(--page-gutter);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    column-gap: clamp(2rem, 4vw, 5rem);
+  }
+
+  .about-story {
+    align-items: center;
+    padding-block: clamp(2.5rem, 4.5vw, 5rem) clamp(1.25rem, 2.5vw, 2.75rem);
+  }
+
+  :is(.about-story, .about-collaboration, .about-areas) .section-copy { width: 100%; }
+
+  :is(.about-story, .about-collaboration, .about-areas) h2 {
+    font-size: clamp(2.4rem, 3.45vw, 4.4rem);
+    line-height: 1.08;
+  }
+
+  :is(.about-story, .about-collaboration, .about-areas) h2 em { font-size: 1.12em; }
+
+  .about-story-copy,
+  .about-roles p,
+  .about-areas-copy p {
+    max-width: 56ch;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .about-collaboration {
+    grid-template-areas: 'image title' 'image roles';
+    grid-template-rows: min-content 1fr;
+    row-gap: clamp(1.25rem, 2vw, 2rem);
+    padding-block: clamp(1.25rem, 2.5vw, 2.75rem) clamp(2.25rem, 4vw, 4.5rem);
+  }
+
+  .about-collaboration .section-copy { grid-area: title; }
+  .about-team-photo { grid-area: image; align-self: center; }
+  .about-team-copy { grid-area: roles; }
+
+  .about-team-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.55;
+    object-fit: cover;
+    border-radius: .45rem;
+  }
+
+  .about-roles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.15rem, 2.4vw, 2.5rem);
+  }
+
+  .about-roles h3 {
+    font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: -.025em;
+    line-height: 1.25;
+    margin-bottom: .55rem;
+  }
+
+  .about-roles p { max-width: 36ch; }
+  .about-collaboration .text-link { margin-top: 1.15rem; }
+  .about-collaboration .text-link span { margin-inline-start: .2em; color: var(--color-peach); }
+
+  .about-areas {
+    padding-block: clamp(1.85rem, 3.3vw, 3.5rem) clamp(2.5rem, 4.5vw, 5rem);
+    border-top: 1px solid rgb(244 233 213 / .13);
+  }
+
+  .about-areas h2 { font-size: clamp(2rem, 2.85vw, 3.4rem); }
+  .about-areas .button { margin-top: 1.1rem; gap: .65rem; }
+  .about-areas .button:hover { background: var(--color-peach); border-color: var(--color-peach); }
+
+  @media (max-width: 850px) {
+    .about-story, .about-collaboration, .about-areas {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 1.2rem;
+    }
+
+    .about-collaboration {
+      grid-template-areas: 'title' 'image' 'roles';
+      grid-template-rows: none;
+    }
+
+    .about-story h2 > span, .about-collaboration h2 > span { display: inline-block; }
+    .about-team-photo img { aspect-ratio: 1.85; }
+  }
+
+  @media (max-width: 760px) {
+    .about-opening h1 { font-size: clamp(2.9rem, 10.5vw, 4.75rem); }
+    .about-panorama { height: auto; aspect-ratio: 1.35; object-position: 54% 57%; }
+  }
+
+  @media (max-width: 540px) {
+    .about-roles { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -1,0 +1,202 @@
+---
+import OpeningScene from './OpeningScene.astro';
+import openingScenes from '../data/opening-scenes.json';
+import sceneImages from '../data/scene-images.json';
+import { routes } from '../data/routes';
+
+const courtyard = openingScenes.courtyard.desktop;
+const pavilion = sceneImages.projects;
+const courtyardImage = courtyard.at(-1)!;
+const pavilionImage = pavilion.at(-1)!;
+const courtyardAvif = courtyard.map(({ avif, width }) => `${avif} ${width}w`).join(', ');
+const courtyardWebp = courtyard.map(({ webp, width }) => `${webp} ${width}w`).join(', ');
+const pavilionAvif = pavilion.map(({ avif, width }) => `${avif} ${width}w`).join(', ');
+const pavilionWebp = pavilion.map(({ webp, width }) => `${webp} ${width}w`).join(', ');
+---
+<section class="home-hero hero-shade" id="about" aria-labelledby="hero-title" data-section>
+  <OpeningScene scene="hero" priority mobileLandscape underlay={false} overlay={false} />
+  <div class="section-copy">
+    <h1 id="hero-title"><span>From drawings to</span><span><em>extraordinary</em> spaces.</span></h1>
+    <p>Execution partners for architects and interior designers, from drawing review to final handover.</p>
+    <div class="home-hero-actions">
+      <a class="button" href="#projects">Explore our work</a>
+      <button class="text-link" type="button" data-open-brief>Discuss a project</button>
+    </div>
+  </div>
+</section>
+
+<section class="home-approach" id="why-swastik" aria-labelledby="why-title" data-section>
+  <div class="section-copy">
+    <h2 id="why-title"><span>Execution that</span><span>respects <em>design.</em></span></h2>
+    <p>Your studio leads the design. We coordinate the trades, check work against your drawings and bring site changes back to you for approval.</p>
+    <a class="text-link" href={routes.architects}>How we work with architects</a>
+  </div>
+  <picture class="home-approach-photo">
+    <source type="image/avif" srcset={courtyardAvif} sizes="(max-width: 760px) 88vw, 50vw" />
+    <img src={courtyardImage.webp} srcset={courtyardWebp} sizes="(max-width: 760px) 88vw, 50vw" width={courtyardImage.width} height={courtyardImage.height} alt="A planted courtyard framed by a curved concrete canopy and timber-lined rooms." loading="lazy" decoding="async" />
+  </picture>
+</section>
+
+<section class="home-workflow" id="process" aria-labelledby="process-title" data-section>
+  <div class="section-copy">
+    <h2 id="process-title"><span>A clear, <em>collaborative</em> workflow.</span></h2>
+    <p>Know what’s agreed, what’s happening on site and what’s ready to hand over.</p>
+  </div>
+  <ul class="workflow-deliverables" role="list">
+    <li><h3>Agreed scope</h3><p>A written scope, schedule and plan for approvals.</p></li>
+    <li><h3>Site updates</h3><p>Progress photos, upcoming work and decisions due.</p></li>
+    <li><h3>Handover record</h3><p>A walkthrough and a record of outstanding items.</p></li>
+  </ul>
+  <a class="text-link" href="#process-details">See the steps</a>
+</section>
+
+<section class="home-project" id="projects" aria-labelledby="projects-title" data-section>
+  <div class="section-copy">
+    <h2 id="projects-title"><span>The <em>Courtyard House.</em></span></h2>
+    <p>An architectural concept in warm stone, timber and glass, centred on a planted courtyard.</p>
+  </div>
+  <picture class="home-project-photo">
+    <source type="image/avif" srcset={pavilionAvif} sizes="(max-width: 760px) 88vw, 85vw" />
+    <img src={pavilionImage.webp} srcset={pavilionWebp} sizes="(max-width: 760px) 88vw, 85vw" width={pavilionImage.width} height={pavilionImage.height} alt="The Courtyard House concept’s living pavilion and limestone terrace beside a reflecting pool." loading="lazy" decoding="async" />
+  </picture>
+  <a class="text-link" href={routes.projects}>View our projects</a>
+</section>
+
+<style>
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: center;
+    min-height: clamp(34rem, 41vw, 43rem);
+    padding: calc(var(--header-height) + clamp(2.5rem, 4vw, 4.5rem)) var(--page-gutter) clamp(4rem, 6vw, 6rem);
+  }
+
+  .home-hero .section-copy { width: min(100%, 52rem); }
+  .home-hero h1 { font-size: clamp(3rem, 4.5vw, 5.125rem); line-height: 1.03; }
+  .home-hero h1 span { display: block; }
+  .home-hero h1 em { font-size: 1.16em; }
+  .home-hero .section-copy > p { max-width: 37ch; margin-top: 1.5rem; font-size: clamp(1.0625rem, 1.35vw, 1.25rem); }
+  .home-hero :global(.opening-scene picture) { display: block; position: absolute; inset: 0; }
+  .home-hero :global(.opening-scene img) { object-position: 64% 78%; }
+
+  .home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+    margin-top: 1.6rem;
+  }
+
+  .home-hero-actions .button { background: var(--color-ivory); color: var(--color-background); }
+  .home-hero-actions .button:hover { background: var(--color-peach); border-color: var(--color-peach); }
+  .home-hero-actions .text-link {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: .35em;
+    text-decoration-color: rgb(244 233 213 / .55);
+  }
+
+  .home-approach, .home-workflow, .home-project { padding: clamp(2.75rem, 5vw, 5.5rem) var(--page-gutter); }
+  :is(.home-approach, .home-workflow, .home-project) .section-copy { width: 100%; }
+  :is(.home-approach, .home-workflow, .home-project) h2 { font-size: clamp(2.5rem, 3.6vw, 4.5rem); line-height: 1.08; }
+  :is(.home-approach, .home-workflow, .home-project) h2 em { font-size: 1.13em; }
+  :is(.home-approach, .home-workflow, .home-project) .section-copy > p {
+    max-width: 40ch;
+    margin-top: 1rem;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.15vw, 1.1875rem);
+    line-height: 1.6;
+  }
+  :is(.home-hero-actions, .home-approach, .home-workflow, .home-project) .text-link { font-size: 1rem; }
+
+  .home-approach {
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+    grid-template-areas: 'photo copy';
+    align-items: center;
+    gap: clamp(2rem, 6vw, 7rem);
+  }
+  .home-hero + .home-approach { padding-top: clamp(1.75rem, 2.75vw, 3.25rem); }
+
+  .home-approach .section-copy { grid-area: copy; }
+  .home-approach .section-copy > .text-link { margin-top: 1.25rem; }
+  .home-approach-photo { grid-area: photo; aspect-ratio: 1.48; }
+  .home-approach-photo, .home-project-photo {
+    display: block;
+    overflow: clip;
+    border-radius: .35rem;
+  }
+  :is(.home-approach-photo, .home-project-photo) img { width: 100%; height: 100%; object-fit: cover; }
+  .home-approach-photo img { object-position: 63% center; }
+
+  .home-workflow {
+    background: #151717;
+    text-align: center;
+  }
+  .home-workflow .section-copy { align-items: center; }
+  .home-workflow h2 { text-wrap: balance; }
+  .workflow-deliverables {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 67rem;
+    margin: clamp(1.75rem, 3.5vw, 3.25rem) auto 0;
+    padding: 0;
+    list-style: none;
+  }
+  .workflow-deliverables li { padding: .3rem clamp(1rem, 3vw, 2.65rem); }
+  .workflow-deliverables li + li { border-inline-start: 1px solid rgb(244 233 213 / .13); }
+  .workflow-deliverables h3 { font-size: clamp(1.2rem, 1.75vw, 1.65rem); font-weight: 450; letter-spacing: -.035em; line-height: 1.25; }
+  .workflow-deliverables p { max-width: 26ch; margin: .55rem auto 0; color: var(--color-muted); line-height: 1.55; text-wrap: pretty; }
+  .home-workflow > .text-link { margin-top: clamp(1.5rem, 3.2vw, 2.75rem); }
+
+  .home-project .section-copy {
+    flex-direction: row;
+    align-items: end;
+    justify-content: space-between;
+    gap: .9rem 2rem;
+    margin-bottom: clamp(1.4rem, 2.5vw, 2.3rem);
+  }
+  .home-project .section-copy > p { margin: 0; }
+  .home-project-photo { aspect-ratio: 2.65; }
+  .home-project-photo img { object-position: center 62%; }
+  .home-project > .text-link { margin-top: 1rem; }
+
+  @media (min-width: 761px) {
+    :global(body:has(.home-hero) .site-header:not(.is-scrolled)) {
+      background: var(--color-background);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .home-hero {
+      min-height: 0;
+      padding: 0;
+    }
+    .home-hero .section-copy { grid-row: 1; width: 100%; padding: calc(var(--header-height) + 2.125rem) var(--page-gutter) 1.75rem; }
+    .home-hero h1 { font-size: clamp(1.9rem, 9.15vw, 4rem); }
+    .home-hero .section-copy > p { margin-top: 1.2rem; max-width: 32ch; }
+    .home-hero-actions { gap: .5rem 1rem; margin-top: 1.25rem; }
+    .home-hero :global(.opening-scene) { position: relative; aspect-ratio: 1.6; }
+    .home-hero :global(.opening-scene img) { object-position: center 93%; }
+    .home-approach {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'copy' 'photo';
+      gap: 1.5rem;
+    }
+    .home-project .section-copy { flex-direction: column; align-items: flex-start; }
+    .home-project-photo { aspect-ratio: 1.65; }
+    .home-project-photo img { object-position: 67% center; }
+  }
+
+  @media (max-width: 520px) {
+    .home-workflow { text-align: left; }
+    .home-workflow .section-copy { align-items: start; }
+    .workflow-deliverables { grid-template-columns: minmax(0, 1fr); }
+    .workflow-deliverables li { padding: .95rem 0; }
+    .workflow-deliverables li + li { border: 0; border-top: 1px solid rgb(244 233 213 / .13); }
+    .workflow-deliverables p { max-width: 33ch; margin-inline: 0; }
+  }
+</style>

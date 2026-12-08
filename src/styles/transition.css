@@ -1,3 +1,12 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-group(root) {
+    animation-duration: 320ms;
+    animation-timing-function: ease-in-out;
+  }
+}
+
 .foreground-bridge {
   position: relative;
   z-index: 6;
@@ -20,7 +29,7 @@
   /* Original full-width houseplant composition, with a smaller left clump. */
   transform: translateY(calc(-59.392265% - .125rem));
 }
-.footer-landscape-bridge + .site-footer { margin-top: -.125rem; padding-top: max(3.5rem, 3.2vw); }
+.footer-landscape-bridge + .site-footer { --footer-top-padding: max(3.5rem, 3.2vw); margin-top: -.125rem; }
 .stone-bridge > img {
   transform: translateY(-60%) scaleY(.16);
   transform-origin: 50% 60%;
@@ -55,7 +64,6 @@
 .stone-bridge + .architectural-section { --bridge-overlap: .25rem; }
 
 @media (max-width: 760px) {
-  .footer-landscape-bridge + .site-footer { padding-top: var(--mobile-section-padding); }
   .stone-bridge + .architectural-section { --bridge-overlap: .1875rem; }
   .stone-bridge > img {
     transform: translateY(-60%) scaleY(.3);

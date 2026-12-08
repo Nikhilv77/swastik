@@ -1,4 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "compilerOptions": { "noUncheckedIndexedAccess": true }
+  "compilerOptions": { "noUncheckedIndexedAccess": true },
+  "exclude": ["dist", "node_modules", "cms"]
 }

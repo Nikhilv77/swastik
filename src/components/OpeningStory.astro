@@ -3,6 +3,7 @@ import OpeningScene from './OpeningScene.astro';
 import Scene from './Scene.astro';
 import LandscapeBridge from './LandscapeBridge.astro';
 import { process } from '../data/site';
+import { routes } from '../data/routes';
 ---
 <div class="opening-story">
   <section class="architectural-section hero" id="about" aria-labelledby="hero-title" data-section>
@@ -24,7 +25,7 @@ import { process } from '../data/site';
     <div class="section-copy">
       <h2 id="why-title"><span>Execution that</span><span>respects <em>design.</em></span></h2>
       <p>We collaborate with architects to translate design intent into built reality — with discipline, clarity and care.</p>
-      <a class="text-link" href="#process">Our approach</a>
+      <a class="text-link" href={routes.process}>Our approach</a>
     </div>
   </section>
 </div>
@@ -52,7 +53,7 @@ import { process } from '../data/site';
   <div class="section-copy">
     <h2 id="projects-title"><span>Spaces that</span><span>speak <em>design.</em></span></h2>
     <p>Explore the spaces where thoughtful design meets careful execution.</p>
-    <button class="text-link" data-open-project="featured" aria-haspopup="dialog" aria-controls="project-dialog">View our projects</button>
+    <a class="text-link" href={routes.projects}>View our projects</a>
   </div>
 </section>
 

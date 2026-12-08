@@ -1,7 +1,22 @@
 import { defineConfig } from 'astro/config';
+import node from '@astrojs/node';
+
+const publicHostname = process.env.SWASTIK_SITE_HOST?.trim().toLowerCase();
+if (publicHostname && !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(publicHostname)) {
+  throw new Error('SWASTIK_SITE_HOST must be a hostname, without a scheme or port.');
+}
 
 export default defineConfig({
   output: 'static',
+  adapter: node({ mode: 'standalone' }),
+  security: {
+    allowedDomains: [
+      { hostname: 'localhost' },
+      { hostname: '127.0.0.1' },
+      ...(publicHostname ? [{ hostname: publicHostname }] : []),
+    ],
+  },
+  session: false,
   compressHTML: true,
   vite: { build: { target: 'es2022' } },
   devToolbar: {

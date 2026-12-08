@@ -16,19 +16,39 @@ for (const name of photographs) {
   const sourceName = revisedSources[name] ?? name;
   const source = path.join(root, 'assets/site-images', `${sourceName}.png`);
   const metadata = await sharp(source).metadata();
-  const widths = [...new Set([Math.min(960, metadata.width), metadata.width])];
+  const widths = [640, 960, 1280].filter((width) => width < metadata.width).concat(metadata.width);
   sceneImages[name] = widths.map((width) => ({ width, height: Math.round(width * metadata.height / metadata.width), avif: `/images/${sourceName}-${width}.avif`, webp: `/images/${sourceName}-${width}.webp` }));
   if (selected.size && !selected.has(name)) continue;
   for (const width of widths) {
     const base = sharp(source).resize({ width, withoutEnlargement: true });
     await Promise.all([
-      base.clone().avif({ quality: 82, effort: 5 }).toFile(path.join(output, `${sourceName}-${width}.avif`)),
-      base.clone().webp({ quality: 94 }).toFile(path.join(output, `${sourceName}-${width}.webp`)),
+      base.clone().avif({ quality: width === 960 || width === metadata.width ? 82 : 78, effort: 5 }).toFile(path.join(output, `${sourceName}-${width}.avif`)),
+      base.clone().webp({ quality: width === 960 || width === metadata.width ? 94 : 89 }).toFile(path.join(output, `${sourceName}-${width}.webp`)),
     ]);
   }
   process.stdout.write(`Prepared ${name}\n`);
 }
 await writeFile(path.join(root, 'src/data/scene-images.json'), JSON.stringify(sceneImages, null, 2) + '\n');
+
+if (!selected.size || selected.has('cards')) {
+  const serviceCards = ['fit-outs', 'civil', 'mep', 'joinery'].map((name) => ({
+    name: `service-${name}`,
+    source: `service-${name}.webp`,
+    widths: [320, 480, 720],
+  }));
+  const projectCards = ['pool', 'garden', 'stair-hall', 'pavilion'].map((name) => ({
+    name: `courtyard-${name}`,
+    source: `courtyard-${name}-1440.webp`,
+    widths: [320, 640, 960, 1440],
+  }));
+  for (const { name, source, widths } of [...serviceCards, ...projectCards]) {
+    // These cards use the highest-resolution WebP masters available in the project.
+    for (const width of widths) {
+      await sharp(path.join(output, source)).resize({ width, withoutEnlargement: true })
+        .avif({ quality: 76, effort: 5 }).toFile(path.join(output, `${name}-${width}.avif`));
+    }
+  }
+}
 
 // The wordmark remains an image asset; SVG provides a clean transparent luminance mask.
 if (!selected.size || selected.has('brand')) {

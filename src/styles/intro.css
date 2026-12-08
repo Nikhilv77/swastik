@@ -11,25 +11,31 @@ html[data-intro] .brand-intro {
   color: var(--color-ivory);
 }
 .brand-intro:focus { outline: none; }
-.intro-signature { width: min(62vw, 35rem); margin-top: -1.5rem; }
-.intro-wordmark { display: block; width: 100%; height: auto; overflow: visible; }
-.intro-pen { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.intro-finished-wordmark { opacity: 0; }
-.intro-lockup { margin: 1.3rem auto 0; opacity: 0; text-align: center; font-size: .875rem; font-weight: 450; line-height: 1.5; letter-spacing: .28em; text-transform: uppercase; }
-html[data-intro='writing'] .intro-pen { animation: intro-write var(--pen-duration) cubic-bezier(.35, .05, .4, 1) var(--pen-delay) forwards; }
-html[data-intro='writing'] .intro-finished-wordmark { animation: intro-appear .18s 2.34s forwards; }
-html[data-intro='writing'] .intro-lockup { animation: intro-appear .45s 2.05s forwards; }
-html[data-intro='leaving'] .brand-intro { animation: intro-leave .45s cubic-bezier(.4, 0, .2, 1) forwards; }
-html[data-intro='leaving'] .intro-pen { opacity: 1; stroke-dashoffset: 0; }
-html[data-intro='leaving'] .intro-finished-wordmark,
-html[data-intro='leaving'] .intro-lockup { opacity: 1; }
-@keyframes intro-write { from { opacity: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
-@keyframes intro-appear { to { opacity: 1; } }
-@keyframes intro-leave { to { opacity: 0; visibility: hidden; } }
-@media (max-width: 760px) {
-  .intro-signature { width: min(80vw, 28rem); }
-  .intro-lockup { margin-top: 1rem; font-size: .8125rem; letter-spacing: .18em; }
+.intro-lockup {
+  --brand-symbol-height: clamp(4.5rem, 13vw, 7rem);
+  --brand-gap: clamp(1.1rem, 3vw, 1.5rem);
+  --brand-type-gap: .6rem;
+  --brand-name-size: clamp(1.8rem, 5.7vw, 2.95rem);
+  --brand-descriptor-size: clamp(.65rem, 2.2vw, .81rem);
 }
+.intro-lockup :is(.brand-symbol, .brand-type) { opacity: 0; }
+html[data-intro='revealing'] .intro-lockup .brand-symbol {
+  animation: intro-mark .78s cubic-bezier(.22, .65, .3, 1) .08s both;
+}
+html[data-intro='revealing'] .intro-lockup .brand-type {
+  animation: intro-type .64s cubic-bezier(.22, .65, .3, 1) .49s both;
+}
+html[data-intro='leaving'] .intro-lockup :is(.brand-symbol, .brand-type) { opacity: 1; }
+html[data-intro='leaving'] .brand-intro { animation: intro-leave .45s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes intro-mark {
+  from { opacity: 0; clip-path: polygon(0 0, 100% 0, 100% 0, 0 26%); }
+  to { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@keyframes intro-type {
+  from { opacity: 0; transform: translateY(.4rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes intro-leave { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
   html[data-intro] .brand-intro { display: none; }
 }

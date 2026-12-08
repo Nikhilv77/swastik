@@ -1,0 +1,492 @@
+---
+import { Picture } from 'astro:assets';
+import joinery from '../../assets/site-images/services-joinery-hero.png';
+import tradeCoordination from '../../assets/site-images/services-trade-coordination.png';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import ServicePhoto from '../components/ServicePhoto.astro';
+import { serviceScopes } from '../data/execution';
+import sceneImages from '../data/scene-images.json';
+import { routes } from '../data/routes';
+import Layout from '../layouts/Layout.astro';
+
+const scopeImages = {
+  'Residential interiors': '/images/service-fit-outs.webp',
+  'Villas and bungalows': null,
+  'Civil and finishing works': '/images/service-civil.webp',
+  'Site execution coordination': '/images/service-mep.webp',
+} satisfies Record<(typeof serviceScopes)[number]['title'], string | null>;
+const villaPhoto = sceneImages.contact.at(0)!;
+const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
+---
+
+<Layout
+  title="Services — Swastik"
+  description="Explore Swastik’s residential interiors, villa and bungalow execution, civil and finishing work, and site coordination."
+>
+  <section class="services-hero" aria-labelledby="services-title" data-section>
+    <div class="section-copy">
+      <h1 id="services-title"><span>From structure</span> <span><em>to final finish.</em></span></h1>
+      <p>We coordinate civil work, interior fit-outs and site trades around your drawings.</p>
+      <a class="text-link" href="#service-scope">Explore services <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="services-hero-photo">
+      <Picture
+        src={joinery}
+        alt="Illustrative rendering of walnut joinery and a honed travertine bench in a sunlit interior"
+        widths={[640, 960, 1440, joinery.width]}
+        sizes="(max-width: 760px) 88vw, 85vw"
+        formats={['avif']}
+        fallbackFormat="webp"
+        quality={79}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <section class="services-scope" id="service-scope" aria-labelledby="services-scope-title" data-section>
+    <div class="section-copy">
+      <h2 id="services-scope-title"><span>What we</span> <span><em>take on.</em></span></h2>
+      <p>Before we quote, we review the drawings and site conditions with you and agree who handles each trade.</p>
+      <div id="quotations" class="services-scope-actions">
+        <a class="text-link" href={routes.contact}>Discuss your scope</a>
+        <WhatsAppLink message="Hello Swastik, I’m reaching out from your Services page to ask about execution scope and a quotation." />
+      </div>
+    </div>
+
+    <div class="services-accordion">
+      {serviceScopes.map(({ title, scope, inputs }, index) => (
+        <details name="service-scopes" open={index === 0}>
+          <summary>
+            <span>{title}</span>
+            <span class="services-scope-indicator" aria-hidden="true"></span>
+          </summary>
+          <div class="services-scope-detail">
+            <div>
+              <p>{scope}</p>
+              <p class="services-scope-inputs">{inputs}</p>
+            </div>
+            {scopeImages[title] ? <ServicePhoto src={scopeImages[title]} sizes={scopeSizes} /> : (
+              <picture>
+                <source type="image/avif" srcset={villaPhoto.avif} />
+                <img src={villaPhoto.webp} width={villaPhoto.width} height={villaPhoto.height} alt="" loading="lazy" decoding="async" />
+              </picture>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="services-coordination" id="trade-coordination" aria-labelledby="services-coordination-title" data-section>
+    <div class="section-copy">
+      <h2 id="services-coordination-title"><span>Where the</span> <span><em>trades meet.</em></span></h2>
+      <p>We plan the order of work around the details that need more than one trade.</p>
+      <dl>
+        <dt>What’s included</dt>
+        <dd>The quote lists the agreed work, exclusions and who handles each trade.</dd>
+        <dt>Specialist trades</dt>
+        <dd>We agree who appoints specialists and coordinate their access and hand-offs.</dd>
+        <dt>Changes on site</dt>
+        <dd>We document changes to cost and timing for approval before the affected work proceeds.</dd>
+      </dl>
+    </div>
+    <div class="services-coordination-photo">
+      <Picture
+        src={tradeCoordination}
+        alt="Illustrative rendering of a recessed light between a fluted walnut wall and a limestone return"
+        widths={[480, 768, 1120, tradeCoordination.width]}
+        sizes="(max-width: 850px) 88vw, 44vw"
+        formats={['avif']}
+        fallbackFormat="webp"
+        quality={84}
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <section class="services-start" id="when-to-involve-us" aria-labelledby="services-start-title" data-section>
+    <div class="section-copy">
+      <h2 id="services-start-title"><span>When to</span> <span><em>bring us in.</em></span></h2>
+    </div>
+    <div class="services-start-stages">
+      <div>
+        <h3>Before work starts</h3>
+        <p>Bring the current drawings. We’ll flag questions about access, buildability and long-lead items while there’s time to resolve them.</p>
+      </div>
+      <div>
+        <h3>On an active site</h3>
+        <p>Walk us through what’s installed and which trades are already appointed. We’ll review the remaining work and flag any repairs for separate pricing.</p>
+      </div>
+      <div>
+        <h3>For a specific package</h3>
+        <p>Tell us which package you need, such as joinery or finishing. We’ll agree where our work starts and ends so the other trades can plan around it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-enquiry" id="project-brief" aria-labelledby="services-enquiry-title" data-section>
+    <div class="section-copy">
+      <h2 id="services-enquiry-title"><span>Start with</span> <span><em>a short brief.</em></span></h2>
+      <p>Tell us where the site is, what stage you’re at and which work you’d like priced. We’ll follow up for drawings or a site visit if needed.</p>
+      <a class="button button-filled" href={`${routes.contact}#enquiry`}>Start your project brief <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .services-hero,
+  .services-scope,
+  .services-coordination,
+  .services-start,
+  .services-enquiry {
+    padding-inline: var(--page-gutter);
+  }
+
+  .services-hero {
+    padding-top: calc(var(--header-height) + clamp(2.5rem, 4.8vw, 5.5rem));
+  }
+
+  .services-hero .section-copy {
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .services-hero h1 {
+    font-size: clamp(2.5rem, 5.4vw, 6.25rem);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  .services-hero h1 > span {
+    display: inline-block;
+  }
+
+  .services-hero .section-copy > p {
+    max-width: 38ch;
+    margin-top: clamp(1rem, 1.7vw, 1.75rem);
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+    text-wrap: balance;
+  }
+
+  .services-hero .section-copy > a {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    margin-top: clamp(1.05rem, 1.7vw, 1.65rem);
+  }
+
+  .services-hero-photo {
+    margin: clamp(2rem, 3vw, 3.5rem) 0 0;
+  }
+
+  .services-hero-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.82;
+    object-fit: cover;
+    object-position: 58% 62%;
+    border-radius: .5rem;
+  }
+
+  .services-scope {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.63fr);
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 7rem);
+    padding-block: clamp(3.6rem, 7vw, 8rem);
+  }
+
+  .services-scope .section-copy {
+    width: 100%;
+  }
+
+  :is(.services-scope, .services-coordination, .services-start, .services-enquiry) h2 {
+    font-size: clamp(2.5rem, 4.6vw, 5rem);
+    line-height: 1.05;
+  }
+
+  :is(.services-scope, .services-coordination, .services-start, .services-enquiry) h2 > span {
+    display: inline-block;
+  }
+
+  .services-scope .section-copy > p {
+    margin-top: 1.25rem;
+    color: var(--color-muted);
+  }
+
+  .services-scope-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    row-gap: .25rem;
+    margin-top: 1.5rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .services-scope-actions :global(.text-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: .25em;
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+
+  .services-accordion {
+    border-bottom: 1px solid rgb(244 233 213 / .16);
+  }
+
+  .services-accordion details {
+    border-top: 1px solid rgb(244 233 213 / .16);
+  }
+
+  .services-accordion summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-block: clamp(1rem, 1.7vw, 1.65rem);
+    cursor: pointer;
+    font-size: clamp(1.2rem, 1.85vw, 2rem);
+    font-weight: 450;
+    line-height: 1.25;
+    letter-spacing: -.035em;
+    transition: color 180ms ease;
+  }
+
+  .services-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .services-accordion summary:hover,
+  .services-accordion details[open] summary {
+    color: var(--color-peach);
+  }
+
+  .services-scope-indicator {
+    display: grid;
+    flex: 0 0 1.25rem;
+    place-items: center;
+    color: var(--color-peach);
+  }
+
+  .services-scope-indicator::before,
+  .services-scope-indicator::after {
+    content: '';
+    grid-area: 1 / 1;
+    width: .88rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .services-scope-indicator::after {
+    rotate: 90deg;
+  }
+
+  details[open] .services-scope-indicator::after {
+    visibility: hidden;
+  }
+
+  .services-scope-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(8rem, 31%);
+    align-items: center;
+    gap: 1.25rem;
+    padding-bottom: clamp(1.25rem, 2vw, 1.85rem);
+    font-size: clamp(1rem, 1.05vw, 1.15rem);
+    line-height: 1.6;
+  }
+
+  .services-scope-detail picture { min-width: 0; }
+
+  .services-scope-detail :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: .35rem;
+  }
+
+  .services-scope-inputs {
+    margin-top: .65rem;
+    color: var(--color-muted);
+  }
+
+  .services-coordination {
+    display: grid;
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+    grid-template-areas: 'photo copy';
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 7rem);
+    padding-bottom: clamp(3.5rem, 6.5vw, 7.5rem);
+  }
+
+  .services-coordination .section-copy {
+    grid-area: copy;
+    width: 100%;
+  }
+
+  .services-coordination .section-copy > p {
+    max-width: 39ch;
+    margin-top: 1rem;
+    color: var(--color-muted);
+  }
+
+  .services-coordination dl {
+    display: grid;
+    gap: .32rem;
+    margin: clamp(1.4rem, 2.5vw, 2.5rem) 0 0;
+  }
+
+  .services-coordination dt {
+    font-size: clamp(1.1rem, 1.45vw, 1.4rem);
+    font-weight: 550;
+    letter-spacing: -.025em;
+  }
+
+  .services-coordination dd {
+    max-width: 48ch;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.12vw, 1.125rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .services-coordination dd + dt {
+    margin-top: .85rem;
+  }
+
+  .services-coordination-photo {
+    grid-area: photo;
+  }
+
+  .services-coordination-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: .5rem;
+  }
+
+  .services-start {
+    padding-bottom: clamp(3.5rem, 6.5vw, 7.5rem);
+  }
+
+  .services-start .section-copy {
+    width: 100%;
+  }
+
+  .services-start-stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 5vw, 5rem);
+    margin-top: clamp(1.8rem, 3.5vw, 3.5rem);
+  }
+
+  .services-start-stages h3 {
+    font-size: clamp(1.25rem, 1.85vw, 1.85rem);
+    font-weight: 500;
+    letter-spacing: -.035em;
+    line-height: 1.25;
+  }
+
+  .services-start-stages p {
+    max-width: 39ch;
+    margin-top: .65rem;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .services-enquiry {
+    padding-bottom: clamp(3.5rem, 6.5vw, 7rem);
+  }
+
+  .services-enquiry .section-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+    grid-template-areas: 'title intro' 'title action';
+    width: 100%;
+    align-items: center;
+    column-gap: clamp(2.5rem, 6vw, 7rem);
+    row-gap: 1.3rem;
+    padding-top: clamp(2.4rem, 4.5vw, 4.75rem);
+    border-top: 1px solid rgb(244 233 213 / .16);
+  }
+
+  .services-enquiry h2 {
+    grid-area: title;
+  }
+
+  .services-enquiry .section-copy > p {
+    grid-area: intro;
+    max-width: 43ch;
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .services-enquiry .section-copy > .button {
+    grid-area: action;
+    justify-self: start;
+    gap: .55rem;
+    margin: 0;
+  }
+
+  .services-enquiry .button:hover {
+    background: var(--color-peach);
+    border-color: var(--color-peach);
+  }
+
+  @media (max-width: 850px) {
+    .services-scope {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .services-coordination,
+    .services-enquiry .section-copy {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .services-coordination {
+      grid-template-areas: 'copy' 'photo';
+      gap: 1.75rem;
+    }
+
+    .services-enquiry .section-copy {
+      grid-template-areas: 'title' 'intro' 'action';
+    }
+  }
+
+  @media (max-width: 760px) {
+    .services-hero-photo img {
+      aspect-ratio: 1.45;
+    }
+
+    .services-coordination-photo img {
+      aspect-ratio: 4 / 3;
+    }
+
+    .services-start-stages {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 450px) {
+    .services-scope-detail {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .services-scope-detail :global(img) {
+      aspect-ratio: 2.25;
+    }
+  }
+</style>

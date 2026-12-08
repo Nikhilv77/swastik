@@ -7,13 +7,13 @@ if (intro && root.dataset.intro === 'pending') {
   const backgrounds = [...document.body.children].filter((element): element is HTMLElement => element instanceof HTMLElement && element !== intro && element.tagName !== 'SCRIPT');
   const originalInert = backgrounds.map((element) => element.inert);
   let finished = false;
-  let writingTimer = 0;
+  let revealTimer = 0;
   let exitTimer = 0;
 
   const cleanup = () => {
     delete root.dataset.intro;
     backgrounds.forEach((element, index) => { element.inert = originalInert[index] ?? false; });
-    window.clearTimeout(writingTimer);
+    window.clearTimeout(revealTimer);
     window.clearTimeout(exitTimer);
     document.removeEventListener('keydown', onKey);
     window.removeEventListener('swastik:intro-timeout', immediateFinish);
@@ -25,7 +25,7 @@ if (intro && root.dataset.intro === 'pending') {
   const finish = (immediate = false) => {
     if (finished) { if (immediate) cleanup(); return; }
     finished = true;
-    window.clearTimeout(writingTimer);
+    window.clearTimeout(revealTimer);
     if (immediate || motion.matches) { cleanup(); return; }
     root.dataset.intro = 'leaving';
     exitTimer = window.setTimeout(cleanup, 470);
@@ -46,8 +46,8 @@ if (intro && root.dataset.intro === 'pending') {
   } else {
     backgrounds.forEach((element) => { element.inert = true; });
     intro.focus({ preventScroll: true });
-    root.dataset.intro = 'writing';
-    writingTimer = window.setTimeout(() => finish(), 2750);
+    root.dataset.intro = 'revealing';
+    revealTimer = window.setTimeout(() => finish(), 2000);
   }
 } else {
   intro?.remove();

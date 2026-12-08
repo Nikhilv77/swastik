@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/manrope';
+import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '@fontsource/cormorant-garamond/400-italic.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
@@ -13,11 +14,29 @@ import '../styles/text-reveal.css';
 import Intro from '../components/Intro.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
 import openingScenes from '../data/opening-scenes.json';
+import { routes } from '../data/routes';
+interface Props {
+  title?: string;
+  description?: string;
+  contactHref?: string;
+  floatingWhatsApp?: boolean;
+  legacyOpening?: boolean;
+}
+const isHome = Astro.url.pathname === routes.home;
+const {
+  title = 'Swastik — Execution Partners',
+  description = 'Execution partner for leading architects. From drawings to extraordinary spaces, with precision, transparency and on-site ownership.',
+  contactHref = routes.contact,
+  floatingWhatsApp = false,
+  legacyOpening = false,
+} = Astro.props;
 const desktopOpening = openingScenes.hero.desktop.at(-1)!;
-const mobileOpening = openingScenes.hero.mobile.at(-1)!;
+const mobileVariants = legacyOpening ? openingScenes.hero.mobile : openingScenes.hero.mobileLandscape;
+const mobileOpening = mobileVariants.at(-1)!;
 const desktopSrcset = openingScenes.hero.desktop.map((image) => `${image.avif} ${image.width}w`).join(', ');
-const mobileSrcset = openingScenes.hero.mobile.map((image) => `${image.avif} ${image.width}w`).join(', ');
+const mobileSrcset = mobileVariants.map((image) => `${image.avif} ${image.width}w`).join(', ');
 ---
 <!doctype html>
 <html lang="en">
@@ -25,10 +44,10 @@ const mobileSrcset = openingScenes.hero.mobile.map((image) => `${image.avif} ${i
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#191b1b" />
-    <script is:inline>
+    {isHome && <script is:inline>
       (() => {
         try {
-          const key = 'swastik:intro:seen:v1';
+          const key = 'swastik:intro:seen:v2';
           if (matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem(key)) return;
           localStorage.setItem(key, '1');
           document.documentElement.dataset.intro = 'pending';
@@ -38,22 +57,36 @@ const mobileSrcset = openingScenes.hero.mobile.map((image) => `${image.avif} ${i
           }, 4500);
         } catch { /* If storage is unavailable, show the site immediately. */ }
       })();
-    </script>
-    <title>Swastik — Execution Partners</title>
-    <meta name="description" content="Execution partner for leading architects. From drawings to extraordinary spaces, with precision, transparency and on-site ownership." />
-    <meta property="og:title" content="Swastik — From drawings to extraordinary spaces" />
-    <meta property="og:description" content="Thoughtful execution. Lasting spaces." />
+    </script>}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={isHome ? 'Swastik — From drawings to extraordinary spaces' : title} />
+    <meta property="og:description" content={isHome ? 'Thoughtful execution. Lasting spaces.' : description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" href={desktopOpening.avif} imagesrcset={desktopSrcset} imagesizes="100vw" />
-    <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" href={mobileOpening.avif} imagesrcset={mobileSrcset} imagesizes="100vw" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    {isHome && <>
+      <link rel="preload" as="image" type="image/avif" media="(width > 760px)" href={desktopOpening.avif} imagesrcset={desktopSrcset} imagesizes="100vw" fetchpriority="high" />
+      <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" href={mobileOpening.avif} imagesrcset={mobileSrcset} imagesizes="100vw" fetchpriority="high" />
+    </>}
+    <link rel="preload" as="font" type="font/woff2" href={manropeLatin} crossorigin="anonymous" />
   </head>
   <body>
-    <Intro />
+    {isHome && <Intro />}
     <a class="skip-link" href="#main">Skip to content</a>
-    <Navbar />
+    <Navbar contactHref={contactHref} />
     <main id="main"><slot /></main>
     <Footer />
+    {floatingWhatsApp && <WhatsAppLink floating message="Hello Swastik, I’d like to discuss an execution project." />}
+    {import.meta.env.DEV && (
+      <dialog class="dialog" id="whatsapp-preview" aria-labelledby="whatsapp-preview-title">
+        <button class="dialog-close" type="button" aria-label="Close WhatsApp preview" data-close-dialog>×</button>
+        <h2 id="whatsapp-preview-title">WhatsApp preview</h2>
+        <p>The sample recipient is +1 202 555 0142. This preview stays on the website.</p>
+        <p class="form-message" data-whatsapp-message></p>
+      </dialog>
+    )}
     <script>
       import '../scripts/intro';
       import '../scripts/site';

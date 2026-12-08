@@ -1,0 +1,326 @@
+---
+import { Picture } from 'astro:assets';
+import siteInProgress from '../../assets/site-images/process-site-in-progress.png';
+import Layout from '../layouts/Layout.astro';
+import { executionPhases } from '../data/execution';
+import { routes } from '../data/routes';
+---
+
+<Layout title="Our Process — Swastik" description="See Swastik’s seven stages of execution, from briefing and drawing review to weekly reporting and handover.">
+  <section class="process-opening" aria-labelledby="process-title" data-section>
+    <div class="section-copy">
+      <h1 id="process-title"><span>From briefing</span> <span><em>to handover.</em></span></h1>
+      <p>We review the drawings, agree the scope and keep your team informed as work progresses on site.</p>
+      <a class="button button-filled" href="#execution-stages">See the seven stages <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="process-opening-media">
+      <Picture
+        src={siteInProgress}
+        alt="Illustrative rendering of a limestone stair hall with exposed joinery framing and drawings on a worktable"
+        widths={[480, 768, 1120, siteInProgress.width]}
+        sizes="(max-width: 760px) 88vw, 49vw"
+        formats={['avif']}
+        fallbackFormat="webp"
+        quality={84}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <section class="process-guide" id="execution-stages" aria-labelledby="execution-stages-title" data-section>
+    <div class="section-copy">
+      <h2 id="execution-stages-title"><span>Seven stages of</span> <span><em>execution.</em></span></h2>
+      <p>See where your team reviews details, approves decisions and receives progress updates.</p>
+    </div>
+    <div class="process-phases">
+      {executionPhases.map(({ title, firstStage, stages }) => (
+        <div class="process-phase">
+          <h3>{title}</h3>
+          <ol start={firstStage}>
+            {stages.map(({ title, detail }) => (
+              <li><h4>{title}</h4><p>{detail}</p></li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+    <a class="text-link process-studio-link" href={routes.architects}>How we work with your studio <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section class="process-records" id="project-records" aria-labelledby="project-records-title" data-section>
+    <div class="section-copy">
+      <h2 id="project-records-title"><span>What you receive</span> <span><em>along the way.</em></span></h2>
+    </div>
+    <div class="process-records-content">
+      <ul role="list">
+        <li>
+          <p class="process-record-timing">Before work starts</p>
+          <div>
+            <h3>Written scope and quote</h3>
+            <p>Pricing, payment milestones, what’s included and who handles each trade.</p>
+          </div>
+        </li>
+        <li>
+          <p class="process-record-timing">During the build</p>
+          <div>
+            <h3>Weekly site update</h3>
+            <p>Dated site photos, completed work, what’s coming next and any decisions your team needs to make.</p>
+          </div>
+        </li>
+        <li>
+          <p class="process-record-timing">At handover</p>
+          <div>
+            <h3>Handover pack</h3>
+            <p>The agreed snag list, project records and product information for the finished space.</p>
+          </div>
+        </li>
+      </ul>
+      <a class="button button-filled" href={`${routes.contact}#enquiry`}>Discuss a project <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .process-opening,
+  .process-guide {
+    padding-inline: var(--page-gutter);
+  }
+
+  .process-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    grid-template-areas: 'media copy';
+    align-items: center;
+    gap: clamp(2rem, 5.5vw, 7rem);
+    padding-top: calc(var(--header-height) + clamp(2rem, 4vw, 4.5rem));
+    padding-bottom: clamp(3.5rem, 6vw, 7rem);
+  }
+
+  .process-opening .section-copy {
+    grid-area: copy;
+    width: 100%;
+  }
+
+  .process-opening h1 {
+    font-size: clamp(2.5rem, 5.1vw, 6.25rem);
+    line-height: 1.05;
+  }
+
+  .process-opening h1 > span {
+    display: block;
+  }
+
+  .process-opening .section-copy > p,
+  .process-guide .section-copy > p {
+    max-width: 38ch;
+    margin-top: 1.25rem;
+    color: var(--color-muted);
+  }
+
+  .process-opening .section-copy > .button {
+    gap: .65rem;
+    margin-top: 1.65rem;
+  }
+
+  :is(.process-opening, .process-records) .button:hover {
+    background: var(--color-peach);
+    border-color: var(--color-peach);
+  }
+
+  .process-opening-media {
+    grid-area: media;
+  }
+
+  .process-opening-media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.38;
+    object-fit: cover;
+    border-radius: .5rem;
+  }
+
+  .process-guide {
+    padding-bottom: clamp(3.5rem, 7vw, 7.5rem);
+  }
+
+  .process-guide .section-copy {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 3rem;
+    width: 100%;
+  }
+
+  :is(.process-guide, .process-records) h2 {
+    font-size: clamp(2.45rem, 4.25vw, 5rem);
+    line-height: 1.08;
+  }
+
+  .process-guide h2 > span {
+    display: inline-block;
+  }
+
+  .process-phases {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.75rem, 4.25vw, 4.75rem);
+    margin-top: clamp(2rem, 3.8vw, 4rem);
+  }
+
+  .process-phase {
+    padding-top: 1.3rem;
+    border-top: 1px solid rgb(244 233 213 / .22);
+  }
+
+  .process-phase h3 {
+    font-size: clamp(1.6rem, 2.25vw, 2.4rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -.04em;
+  }
+
+  .process-phase ol {
+    display: grid;
+    gap: 1.4rem;
+    margin: 1.65rem 0 0;
+    padding-inline-start: 2.1rem;
+    list-style: decimal-leading-zero;
+  }
+
+  .process-phase li {
+    padding-inline-start: .35rem;
+  }
+
+  .process-phase li::marker {
+    color: var(--color-peach);
+    font-size: .94rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .process-phase h4 {
+    margin: 0;
+    font-size: clamp(1.08rem, 1.4vw, 1.35rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -.025em;
+  }
+
+  .process-phase li p {
+    max-width: 36ch;
+    margin-top: .4rem;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.13vw, 1.125rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .process-studio-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin-top: clamp(2rem, 3.5vw, 3.5rem);
+  }
+
+  .process-records {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.46fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 7rem);
+    margin-inline: var(--page-gutter);
+    padding-block: clamp(2.75rem, 4.5vw, 4.75rem) clamp(3.5rem, 6vw, 7rem);
+    border-top: 1px solid rgb(244 233 213 / .17);
+  }
+
+  .process-records .section-copy {
+    width: 100%;
+  }
+
+  .process-records ul {
+    display: grid;
+    gap: 1.6rem;
+    margin: 0;
+    padding: .35rem 0 0;
+    list-style: none;
+  }
+
+  .process-records li {
+    display: grid;
+    grid-template-columns: minmax(8.5rem, .55fr) minmax(0, 1.45fr);
+    align-items: baseline;
+    gap: .35rem clamp(1.1rem, 2vw, 2rem);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .process-record-timing {
+    color: var(--color-peach);
+  }
+
+  .process-records h3 {
+    font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+    font-weight: 550;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+  }
+
+  .process-records h3 + p {
+    max-width: 45ch;
+    margin-top: .4rem;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+
+  .process-records .button {
+    gap: .6rem;
+    margin-top: 1.85rem;
+  }
+
+  @media (max-width: 960px) {
+    .process-phases,
+    .process-records {
+      grid-template-columns: 1fr;
+    }
+
+    .process-phase {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+      gap: 1.4rem;
+    }
+
+    .process-phase ol {
+      margin-top: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .process-opening {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'copy' 'media';
+    }
+
+    .process-opening h1 {
+      font-size: clamp(2.6rem, 9.5vw, 4.5rem);
+    }
+
+    .process-opening-media img {
+      aspect-ratio: 1.46;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .process-phase {
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .process-phase ol {
+      gap: 1.15rem;
+    }
+
+    .process-records li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

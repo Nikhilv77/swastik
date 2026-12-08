@@ -2,17 +2,26 @@
 import Layout from '../layouts/Layout.astro';
 import Scene from '../components/Scene.astro';
 import OpeningStory from '../components/OpeningStory.astro';
-import { services, process, featuredProjectView, projectViews } from '../data/site';
+import HomeOpening from '../components/HomeOpening.astro';
+import ProjectBriefForm from '../components/ProjectBriefForm.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
+import ServicePhoto from '../components/ServicePhoto.astro';
+import { routes } from '../data/routes';
+import { services, process } from '../data/site';
 import sceneImages from '../data/scene-images.json';
 
 const processPhoto = sceneImages.process.at(-1)!;
 const processAvif = sceneImages.process.map(({ avif, width }) => `${avif} ${width}w`).join(', ');
-const defaultProjectPhoto = featuredProjectView.photo;
----
-<Layout>
-  <OpeningStory />
+const processWebp = sceneImages.process.map(({ webp, width }) => `${webp} ${width}w`).join(', ');
+const processSizes = 'auto, (max-width: 760px) 100vw, (max-width: 1050px) 50vw, 36vw';
 
-  <section class="values-strip" id="values" aria-label="Why Swastik" data-section data-nav-section="why-swastik">
+// Enable this to restore the original opening and its separators.
+const showLegacyOpening = false;
+---
+<Layout legacyOpening={showLegacyOpening}>
+  {showLegacyOpening ? <OpeningStory /> : <HomeOpening />}
+
+  <section class="values-strip" id="values" aria-label="Why Swastik" data-section>
     <ul class="values-list">
       <li>
         <span class="value-mark" aria-hidden="true">
@@ -49,14 +58,14 @@ const defaultProjectPhoto = featuredProjectView.photo;
     <div class="section-copy">
       <h2 id="services-title"><span>End-to-end</span><span><em>interior execution.</em></span></h2>
       <p>One team coordinates the building work, systems and finishes from start to handover.</p>
-      <button class="text-link" data-open-brief aria-haspopup="dialog" aria-controls="brief-dialog">Discuss your scope</button>
+      <a class="text-link" href={routes.services}>Explore our services</a>
     </div>
     <ul class="service-list">
       {services.map((service) => (
         <li>
           <details name="swastik-services">
             <summary>
-              <img src={service.image} width="720" height="720" alt="" loading="lazy" decoding="async" />
+              <ServicePhoto src={service.image} sizes="(max-width: 760px) 44vw, 18vw" />
               <span class="service-label">{service.title}<span class="service-toggle" aria-hidden="true"></span></span>
             </summary>
             <p>{service.description}</p>
@@ -66,10 +75,10 @@ const defaultProjectPhoto = featuredProjectView.photo;
     </ul>
   </section>
 
-  <section class="content-band process-band" id="process-details" aria-labelledby="process-details-title" data-section data-nav-section="process">
+  <section class="content-band process-band" id="process-details" aria-labelledby="process-details-title" data-section>
     <picture class="process-photo">
-      <source type="image/avif" srcset={processAvif} sizes="(max-width: 760px) 100vw, 42vw" />
-      <img src={processPhoto.webp} width={processPhoto.width} height={processPhoto.height} alt="Sunlit limestone stairs with timber panelling and courtyard planting." loading="lazy" decoding="async" />
+      <source type="image/avif" srcset={processAvif} sizes={processSizes} />
+      <img src={processPhoto.webp} srcset={processWebp} sizes={processSizes} width={processPhoto.width} height={processPhoto.height} alt="Sunlit limestone stairs with timber panelling and courtyard planting." loading="lazy" decoding="async" />
     </picture>
     <div class="section-copy">
       <h2 id="process-details-title"><span>A clear,</span><span>collaborative</span><span><em>workflow.</em></span></h2>
@@ -88,59 +97,21 @@ const defaultProjectPhoto = featuredProjectView.photo;
     </ol>
   </section>
 
-  <section class="content-band projects-gallery" id="project-gallery" aria-labelledby="project-gallery-title" data-section data-nav-section="projects">
-    <div class="section-copy">
-      <h2 id="project-gallery-title"><span>Spaces that speak <em>design.</em></span></h2>
-      <p>Four views of the Courtyard House, an architectural concept.</p>
-    </div>
-    <div class="gallery" data-gallery>
-      <ul class="project-list" id="courtyard-gallery" aria-label="Courtyard House views">
-        {projectViews.map(({ title, preview, photo }, index) => (
-          <li>
-            <button type="button" class="project-card" data-open-project={index} aria-haspopup="dialog" aria-controls="project-dialog">
-              <span class="project-card-image">
-                <img src={preview} srcset={`${preview} 640w, ${photo.webp} ${photo.width}w`} sizes="(max-width: 760px) 68vw, 21vw" width={photo.width} height={photo.height} alt="" loading="lazy" decoding="async" />
-              </span>
-              <span class="project-card-caption">{title}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <div class="gallery-controls" data-gallery-controls hidden>
-        <button type="button" aria-label="Previous view" aria-controls="courtyard-gallery" data-gallery-previous><span aria-hidden="true"></span></button>
-        <button type="button" aria-label="Next view" aria-controls="courtyard-gallery" data-gallery-next><span aria-hidden="true"></span></button>
-      </div>
-    </div>
-  </section>
+  <ProjectGallery localBrief />
 
   <section class="architectural-section closing-section contact-section" id="contact" aria-labelledby="contact-title" data-section>
     <Scene name="contact" />
     <div class="section-copy">
       <h2 id="contact-title"><span>Let’s build</span><span>your next <em>space.</em></span></h2>
       <p>From concept to completion, we’re ready to execute your vision with precision.</p>
-      <button class="button" data-open-brief>Discuss a project</button>
+      <button class="button button-filled" data-open-brief>Discuss a project</button>
     </div>
   </section>
-
-  <dialog class="dialog project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
-    <button class="dialog-close" aria-label="Close project" data-close-dialog>×</button>
-    <h2 id="project-dialog-title">The Courtyard House</h2>
-    <p data-project-view>{featuredProjectView.title}</p>
-    <img src={defaultProjectPhoto.webp} width={defaultProjectPhoto.width} height={defaultProjectPhoto.height} alt={featuredProjectView.alt} loading="lazy" data-project-photo />
-    <p class="project-note">An architectural design concept created for Swastik.</p>
-    <button class="button" data-project-brief>Start with your vision</button>
-  </dialog>
 
   <dialog class="dialog" id="brief-dialog" aria-labelledby="brief-title">
     <button class="dialog-close" aria-label="Close project brief" data-close-dialog>×</button>
     <h2 id="brief-title">Tell us about your space.</h2>
     <p>Prepare a brief to share with your architect or execution partner.</p>
-    <form class="brief-form" id="brief-form">
-      <label>Project type<select name="type"><option>Residential</option><option>Commercial</option><option>Hospitality</option><option>Other</option></select></label>
-      <label>Project location<input name="location" autocomplete="off" maxlength="150" placeholder="City or area" required /></label>
-      <label>Your vision<textarea name="vision" maxlength="3000" placeholder="What do you have in mind?" required></textarea></label>
-      <button class="button" type="submit">Download project brief</button>
-    </form>
-    <p class="form-message" id="brief-message" role="status">Your brief downloads to your device so you can share it when you’re ready.</p>
+    <ProjectBriefForm />
   </dialog>
 </Layout>

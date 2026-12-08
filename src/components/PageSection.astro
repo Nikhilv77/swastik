@@ -1,0 +1,36 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  accent?: string;
+  description?: string;
+}
+const { id, title, accent, description } = Astro.props;
+const headingId = `${id}-title`;
+---
+<section class="page-section" id={id} aria-labelledby={headingId} data-section>
+  <div class="section-copy">
+    <h2 id={headingId}><span>{title}</span>{accent && <span><em>{accent}</em></span>}</h2>
+    {description && <p>{description}</p>}
+    <slot name="action" />
+  </div>
+  <div class="section-content"><slot /></div>
+</section>
+
+<style>
+  .page-section {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 7rem);
+    padding: clamp(3rem, 6vw, 6rem) var(--page-gutter);
+    border-top: 1px solid rgb(244 233 213 / .12);
+  }
+  .section-copy { width: 100%; }
+  .section-copy h2 { font-size: clamp(2.4rem, 3.55vw, 4.5rem); }
+  .section-copy > p { margin-top: 1.15rem; color: var(--color-muted); }
+  .section-content { min-width: 0; }
+  @media (max-width: 760px) {
+    .page-section { grid-template-columns: 1fr; }
+  }
+</style>

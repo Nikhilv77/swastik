@@ -1,0 +1,9 @@
+.tmp/
+.strapi/
+.strapi-updater.json
+.strapi-cloud.json
+build/
+types/generated/
+*.log
+public/uploads/*
+!public/uploads/.gitkeep

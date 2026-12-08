@@ -61,7 +61,17 @@ To prepare just the opening pictures and foreground joins, run `node scripts/pre
 
 ## Current behavior
 
-Navbar links scroll to the actual page sections. Service buttons explain the corresponding offering. The project dialog identifies the house as an illustrative architectural concept. Discuss a project opens a brief that downloads locally; a real enquiry destination has not been connected. The site remains local and unpublished.
+The header and footer link all seven pages. The Projects page explains the execution methodology using the labelled Courtyard House concept. Home offers a local brief download. Contact and For Architects offer submission and a download option.
+
+Astro routes live in `src/pages/` and shared route paths in `src/data/routes.ts`. Dedicated pages share `Layout.astro`, `PageHero.astro` and `PageSection.astro`. See [client requirements](docs/client-requirements.md) and [project status](docs/project-status.md) for scope and next steps.
+
+Projects can also load published entries from the optional [Swastik content editor](cms/README.md). The Projects index and detail routes read current content when requested. The original Courtyard House gallery works with or without a CMS connection.
+
+## Enquiries
+
+- With `npm run dev`, send dummy enquiries from Contact or For Architects. Preview messages are stored in the ignored `.local/enquiries/` folder. The WhatsApp preview shows what the link would prefill.
+- For live delivery, see `.env.example`. Set `SWASTIK_ENQUIRY_MODE=smtp`, a business recipient, an authorised sender and a TLS-enabled SMTP connection URL. Store credentials in private environment variables. Set `PUBLIC_SWASTIK_WHATSAPP_NUMBER` before building to enable real WhatsApp links.
+- Set `SWASTIK_SITE_HOST` in the build environment to the exact public or staging hostname. Run `npm run build` and `npm start` on a Node host. Astro prerenders the pages and serves the enquiry endpoint at runtime. Keep the Node server behind the HTTPS proxy and configure the proxy to replace incoming forwarded headers with trusted values. Keep preview mode on localhost.
 
 ## Previous project
 

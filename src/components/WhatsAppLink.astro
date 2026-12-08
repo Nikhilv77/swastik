@@ -1,0 +1,44 @@
+---
+interface Props {
+  message: string;
+  floating?: boolean;
+}
+const { message, floating = false } = Astro.props;
+const configuredNumber = import.meta.env.PUBLIC_SWASTIK_WHATSAPP_NUMBER?.trim() ?? '';
+const number = /^[1-9]\d{6,14}$/.test(configuredNumber) ? configuredNumber : '';
+const href = number ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : undefined;
+const classes = ['whatsapp-link', floating ? 'whatsapp-floating' : 'text-link'];
+---
+{href
+  ? <a class:list={classes} href={href} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  : import.meta.env.DEV && (
+    <button class:list={classes} type="button" data-whatsapp-preview={message} aria-haspopup="dialog" aria-controls="whatsapp-preview">
+      WhatsApp<span class="preview-label"> preview</span>
+    </button>
+  )}
+
+<style>
+  .whatsapp-link { min-height: 2.75rem; font-size: .95rem; }
+  .whatsapp-floating {
+    display: inline-flex;
+    align-items: center;
+    position: fixed;
+    right: clamp(1rem, 2.5vw, 2rem);
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 20;
+    padding: .55rem 1rem;
+    border: 1px solid rgb(244 233 213 / .35);
+    border-radius: 999px;
+    background: var(--color-background);
+    box-shadow: 0 4px 18px #0005;
+  }
+  .whatsapp-floating:hover { color: var(--color-peach); border-color: var(--color-peach); }
+  .whatsapp-floating .preview-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

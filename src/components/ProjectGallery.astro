@@ -1,0 +1,12 @@
+---
+import ProjectViews from './ProjectViews.astro';
+interface Props { localBrief?: boolean; }
+const { localBrief = false } = Astro.props;
+---
+<section class="content-band projects-gallery" id="project-gallery" aria-labelledby="project-gallery-title" data-section>
+  <div class="section-copy">
+    <h2 id="project-gallery-title"><span>Spaces that speak <em>design.</em></span></h2>
+    <p>Four views of the Courtyard House, an architectural concept.</p>
+  </div>
+  <ProjectViews {localBrief} />
+</section>

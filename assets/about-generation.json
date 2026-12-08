@@ -1,0 +1,13 @@
+{
+  "generator": "Built-in imagegen",
+  "images": [
+    {
+      "path": "site-images/about-colonnade.png",
+      "prompt": "Photorealistic architectural editorial photograph for the About page of an architectural execution partner in Mumbai. Original contemporary Indian residential architecture shown from within a quiet, sheltered limestone colonnade looking into a planted internal courtyard. Near foreground: warm honed stone floor and thick board-formed concrete piers with a clean timber lintel. Middle: slim dark metal glazing, rich but restrained timber joinery, and steps rising to a deep passage. Beyond: one leafy courtyard tree in a simple stone planter and hints of lush planting. Architectural craft is the subject. Balanced wide landscape composition around a strong vanishing point; key architecture in the middle two-thirds so it reads in an ultrawide central crop and on mobile. Keep some useful floor visible in the lower half. Eye-level architectural photography, straight verticals, physically plausible construction, tactile stone grain, natural late afternoon light entering the courtyard with soft highlights and rich shadow detail. Muted charcoal, walnut and warm limestone palette with olive greenery. No people, words, branding, watermark, graphic overlays, fake fog, black vignette or high-gloss resort styling."
+    },
+    {
+      "path": "site-images/about-drawing-review.png",
+      "prompt": "Create a photorealistic landscape editorial photograph for a premium architecture execution partner’s website section about working with a design team. A candid close-up at a contemporary residential site in western India. Show only the natural hands and forearms of two people over a dark walnut work surface. One hand holds down an open floor drawing while the other points near the junction between two rooms. Small pale limestone and walnut finish samples sit beside the edge of the sheet. A softly lit board-formed concrete wall and slim dark window frame are visible out of focus beyond the work surface. Compose horizontally about 3:2, with the hands and plans together within the central two-thirds, enough room to crop slightly taller or wider. Quiet, precise, unstaged architectural reportage. Late afternoon side light, wood grain, warm limestone and muted charcoal. Balanced exposure with dark shadow detail and no artificial gradient or vignette. No visible faces, branding, captions, title text or readable text in the plans. Correct hand anatomy and plausible architecture."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "portfolio_projects",
+  "info": {
+    "singularName": "portfolio-project",
+    "pluralName": "portfolio-projects",
+    "displayName": "Portfolio project",
+    "description": "Approved client work and clearly labelled architectural concepts."
+  },
+  "options": { "draftAndPublish": true },
+  "config": {
+    "settings": { "mainField": "title", "defaultSortBy": "title", "bulkable": true, "filterable": true, "searchable": true, "pageSize": 10 },
+    "layouts": { "list": ["title", "projectStage", "updatedAt"] },
+    "metadatas": {
+      "title": { "edit": { "label": "Project name" }, "list": { "label": "Project" } },
+      "slug": { "edit": { "label": "Page address", "description": "Generated from the name. Keep this address once published so links continue to work." } },
+      "summary": { "edit": { "label": "Short introduction" } },
+      "projectStage": { "edit": { "label": "Project status", "description": "Choose concept for studies and visualisations." }, "list": { "label": "Project status" } },
+      "scope": { "edit": { "label": "Project scope" } },
+      "swastikRole": { "edit": { "label": "Swastik’s role" } },
+      "cover": { "edit": { "label": "Cover photo", "description": "Add approved imagery and enter alternative text in the Media Library." } },
+      "coverCaption": { "edit": { "label": "Photo caption" } },
+      "updatedAt": { "list": { "label": "Last edited" } }
+    }
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true, "minLength": 1, "maxLength": 100 },
+    "slug": { "type": "uid", "targetField": "title", "required": true, "maxLength": 110, "regex": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "summary": { "type": "text", "required": true, "minLength": 1, "maxLength": 400 },
+    "projectStage": { "type": "enumeration", "enum": ["concept", "in-progress", "completed"], "required": true, "default": "concept" },
+    "scope": { "type": "text", "maxLength": 1500 },
+    "swastikRole": { "type": "text", "maxLength": 1500 },
+    "cover": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "coverCaption": { "type": "string", "maxLength": 160 }
+  }
+}

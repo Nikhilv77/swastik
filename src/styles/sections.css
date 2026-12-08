@@ -3,6 +3,16 @@
 .scene picture, .scene img { width: 100%; height: 100%; }
 .scene > picture { z-index: 1; }
 .scene img { object-fit: cover; object-position: center; }
+@media (min-width: 761px) {
+  .hero-shade::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: var(--hero-shade-opacity, 1);
+    background: linear-gradient(90deg, rgb(20 22 23 / .79), rgb(20 22 23 / .68) 25%, rgb(20 22 23 / .48) 39%, rgb(20 22 23 / .14) 51%, transparent 62%);
+    pointer-events: none;
+  }
+}
 /* Compact opening sections have independent source images and CSS overlays. */
 .opening-story { position: relative; isolation: isolate; }
 .opening-story > .architectural-section,
@@ -70,17 +80,6 @@
 .contact-section > .scene picture { width: min(76%, calc(var(--scene-section-height, var(--compact-section-height)) * var(--scene-aspect-ratio))); }
 .contact-section > .scene img { object-position: 60% top; }
 .contact-section .button { padding: .85rem 2rem; min-height: 3.25rem; font-size: 1.0625rem; }
-.site-footer { position: relative; isolation: isolate; padding: 3.5rem var(--page-gutter) 1.75rem; background: #171b1c; overflow: hidden; }
-.footer-background { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #171b1c 25%, rgb(23 27 28 / .94) 58%, rgb(23 27 28 / .73)), url('/images/contact-1670.webp') center 90% / cover; }
-.footer-content { display: grid; grid-template-columns: 1.7fr 1fr 1.15fr 1.25fr; gap: 3rem; padding-bottom: 3rem; }
-.footer-brand .brand { width: 14rem; }
-.footer-brand p { margin-top: 2rem; max-width: 20rem; color: var(--color-muted); font-size: 1rem; line-height: 1.6; }
-.footer-content nav { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; }
-.footer-content nav h2 { margin-bottom: .8rem; font-size: 1.0625rem; font-weight: 400; }
-.footer-content nav a { font-size: .9375rem; color: var(--color-muted); line-height: 1.6; }
-.footer-content nav a:hover { color: var(--color-peach); }
-.footer-statement { font-size: 1.25rem; line-height: 1.5; font-weight: 300; }
-.footer-legal { border-top: 1px solid rgb(244 233 213 / .17); padding-top: 1.5rem; color: var(--color-muted); font-size: .8125rem; line-height: 1.6; }
 .dialog { width: min(94vw, 42rem); max-height: 90svh; padding: 2.5rem; border: 1px solid rgb(244 233 213 / .2); color: var(--color-ivory); background: #1d2324; border-radius: .35rem; }
 .dialog::backdrop { background: rgb(0 0 0 / .7); backdrop-filter: blur(8px); }
 .dialog h2 { margin-bottom: 1rem; padding-right: 2rem; font-size: 2rem; line-height: 1.2; font-weight: 300; }
@@ -97,7 +96,6 @@
 .brief-form select { appearance: none; padding-right: 2.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23f4e9d5' stroke-width='1.5'/%3E%3C/svg%3E"); background-position: right 1rem center; background-repeat: no-repeat; }
 .brief-form .button { margin-top: .5rem; }
 .form-message { margin-top: 1rem; }
-.site-footer { z-index: 2; }
 
 @media (min-width: 1051px) {
   .opening-story > .architectural-section,
@@ -120,8 +118,6 @@
   .section-copy > p { font-size: 1rem; }
   .process-section .section-copy, .closing-section .section-copy { width: min(47%, 28rem); }
   .scene img { object-position: 60% center; }
-  .footer-content { grid-template-columns: 1.5fr 1fr 1fr; gap: 2rem; }
-  .footer-statement { display: none; }
 }
 .process-mobile-list { display: none; list-style: none; margin: 2rem 0 0; padding: 0; gap: .6rem; width: 100%; }
 .process-mobile-list li { padding-block: .75rem; border-bottom: 1px solid rgb(244 233 213 / .2); }
