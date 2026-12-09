@@ -23,7 +23,7 @@ const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(servi
       class="about-panorama"
       alt="Architectural concept of a sheltered limestone passage opening onto a planted courtyard"
       widths={[480, 768, 960, 1200, colonnade.width]}
-      sizes="(max-width: 760px) 150vw, 100vw"
+      sizes="(max-width: 760px) 88vw, 85vw"
       formats={['avif']}
       fallbackFormat="webp"
       quality={84}
@@ -88,12 +88,12 @@ const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(servi
   .about-opening .section-copy {
     align-items: center;
     width: 100%;
-    padding: calc(var(--header-height) + clamp(1.8rem, 3.5vw, 3.75rem)) var(--page-gutter) clamp(1.8rem, 3vw, 3.25rem);
+    padding: calc(var(--header-height) + clamp(2.25rem, 3vw, 3rem)) var(--page-gutter) clamp(1.5rem, 2vw, 2rem);
     text-align: center;
   }
 
   .about-opening h1 {
-    font-size: clamp(3.1rem, 6.2vw, 7rem);
+    font-size: clamp(2.75rem, 4.5vw, 5.125rem);
     line-height: 1.05;
   }
 
@@ -108,10 +108,13 @@ const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(servi
   }
 
   .about-panorama {
-    width: 100%;
-    height: clamp(19rem, 29vw, 35rem);
+    display: block;
+    width: calc(100% - 2 * var(--page-gutter));
+    height: clamp(17rem, 27vw, 30rem);
+    margin-inline: var(--page-gutter);
     object-fit: cover;
     object-position: center 60%;
+    border-radius: .5rem;
   }
 
   .about-story,
@@ -121,12 +124,12 @@ const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(servi
     margin-inline: var(--page-gutter);
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     align-items: start;
-    column-gap: clamp(2rem, 4vw, 5rem);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
   }
 
   .about-story {
     align-items: center;
-    padding-block: clamp(2.5rem, 4.5vw, 5rem) clamp(1.25rem, 2.5vw, 2.75rem);
+    padding-block: clamp(2.25rem, 3vw, 3rem) clamp(1.25rem, 2vw, 2rem);
   }
 
   :is(.about-story, .about-collaboration, .about-areas) .section-copy { width: 100%; }
@@ -152,7 +155,7 @@ const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(servi
     grid-template-areas: 'image title' 'image roles';
     grid-template-rows: min-content 1fr;
     row-gap: clamp(1.25rem, 2vw, 2rem);
-    padding-block: clamp(1.25rem, 2.5vw, 2.75rem) clamp(2.25rem, 4vw, 4.5rem);
+    padding-block: clamp(1.25rem, 2vw, 2rem) clamp(2.25rem, 3vw, 3rem);
   }
 
   .about-collaboration .section-copy { grid-area: title; }
@@ -175,7 +178,7 @@ const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(servi
 
   .about-roles h3 {
     font-size: clamp(1.2rem, 1.5vw, 1.5rem);
-    font-weight: 500;
+    font-weight: 450;
     letter-spacing: -.025em;
     line-height: 1.25;
     margin-bottom: .55rem;
@@ -186,13 +189,11 @@ const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(servi
   .about-collaboration .text-link span { margin-inline-start: .2em; color: var(--color-peach); }
 
   .about-areas {
-    padding-block: clamp(1.85rem, 3.3vw, 3.5rem) clamp(2.5rem, 4.5vw, 5rem);
-    border-top: 1px solid rgb(244 233 213 / .13);
+    padding-block: clamp(2.25rem, 3vw, 3rem) clamp(3rem, 4vw, 4rem);
   }
 
   .about-areas h2 { font-size: clamp(2rem, 2.85vw, 3.4rem); }
   .about-areas .button { margin-top: 1.1rem; gap: .65rem; }
-  .about-areas .button:hover { background: var(--color-peach); border-color: var(--color-peach); }
 
   @media (max-width: 850px) {
     .about-story, .about-collaboration, .about-areas {
@@ -210,8 +211,9 @@ const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(servi
   }
 
   @media (max-width: 760px) {
-    .about-opening h1 { font-size: clamp(2.9rem, 10.5vw, 4.75rem); }
-    .about-panorama { height: auto; aspect-ratio: 1.35; object-position: 54% 57%; }
+    .about-opening .section-copy { padding-top: calc(var(--header-height) + 2.125rem); }
+    .about-opening h1 { font-size: clamp(2.35rem, 9.9vw, 4.2rem); }
+    .about-panorama { height: auto; aspect-ratio: 1.45; object-position: 54% 57%; }
   }
 
   @media (max-width: 540px) {
