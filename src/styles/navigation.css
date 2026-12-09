@@ -9,6 +9,18 @@
 .header-cta { flex: 0 0 auto; min-height: 2.5rem; padding: .55rem 1.4rem; font-size: .875rem; }
 .mobile-navigation { display: none; }
 
+@media (min-width: 1051px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    padding-inline: clamp(1.5rem, 4vw, 5.5rem);
+  }
+
+  .site-header > .brand { justify-self: start; }
+  .desktop-navigation { margin-left: 0; gap: clamp(1rem, 1.8vw, 2rem); }
+  .header-cta { justify-self: end; }
+}
+
 @media (max-width: 1050px) {
   .site-header {
     --nav-gutter: 1.5rem;

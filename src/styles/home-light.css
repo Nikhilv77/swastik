@@ -107,18 +107,13 @@ html[data-theme='light'] .service-label {
   text-shadow: none;
 }
 
-html[data-theme='light'] .process-photo::after {
-  background: linear-gradient(90deg, transparent 82%, var(--color-background));
-}
+html[data-theme='light'] .process-photo::after,
+html[data-theme='light'] .contact-section .scene-underlay,
+html[data-theme='light'] .contact-section .scene-overlay,
+html[data-theme='light'] .contact-section > .scene::after { display: none; }
 
-html[data-theme='light'] .contact-section .scene-underlay { display: none; }
-html[data-theme='light'] .contact-section .scene-overlay {
-  background: linear-gradient(90deg,
-    rgb(var(--overlay-color) / .94) 18%,
-    rgb(var(--overlay-color) / .62) 30%,
-    rgb(var(--overlay-color) / .16) 43%,
-    transparent 56%);
-}
+html[data-theme='light'] .contact-section .scene > picture { mask-image: none; }
+html[data-theme='light'] .contact-section .section-copy { width: 40%; }
 
 html[data-theme='light'] .dialog {
   background: var(--color-background);
@@ -144,6 +139,9 @@ html[data-theme='light'][data-intro] .brand-intro {
 }
 
 @media (min-width: 761px) {
+  /* Separate copy and photograph so neither needs a fade for readability. */
+  html[data-theme='light'] .contact-section .scene > picture { width: 54%; }
+
   html[data-theme='light'] .home-hero::before {
     background: linear-gradient(90deg,
       rgb(var(--overlay-color) / .96),
@@ -156,17 +154,22 @@ html[data-theme='light'][data-intro] .brand-intro {
 }
 
 @media (max-width: 760px) {
-  html[data-theme='light'] .architectural-section > .scene > .scene-overlay {
-    background: linear-gradient(180deg,
-      rgb(var(--overlay-color) / .94),
-      rgb(var(--overlay-color) / .88) 38%,
-      rgb(var(--overlay-color) / .55) 58%,
-      rgb(var(--overlay-color) / .12) 76%,
-      transparent 92%);
+  html[data-theme='light'] .contact-section {
+    display: grid;
+    min-height: 0;
+    gap: 1.75rem;
+    padding: var(--mobile-section-padding) var(--page-gutter) 0;
   }
 
-  html[data-theme='light'] .process-photo::after {
-    background: linear-gradient(180deg, transparent 82%, var(--color-background));
+  html[data-theme='light'] .contact-section .section-copy { width: 100%; }
+  html[data-theme='light'] .contact-section > .scene {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    order: 1;
+    width: calc(100% + 2 * var(--page-gutter));
+    margin-inline: calc(-1 * var(--page-gutter));
+    aspect-ratio: 1.6;
   }
 
   html[data-theme='light'] .architectural-section .section-copy > p { text-shadow: none; }
