@@ -42,11 +42,11 @@ const preview = import.meta.env.DEV;
     background: var(--color-ivory);
     color: var(--color-background);
     min-height: 3.125rem;
-    font-weight: 650;
+    font-weight: var(--enquiry-submit-weight, 650);
   }
   .enquiry-brief .brief-actions .button:hover:enabled {
-    background: var(--color-peach);
-    border-color: var(--color-peach);
+    background: var(--enquiry-submit-hover-background, var(--color-peach));
+    border-color: var(--enquiry-submit-hover-border, var(--color-peach));
   }
   .enquiry-brief .brief-actions .text-link {
     padding: 0;

@@ -12,10 +12,13 @@
   --overlay-mid-opacity: .68;
   --field-label: var(--color-muted);
   --field-hint: #70766c;
-  --field-background: #fff;
-  --field-hover-background: #f6f4ee;
-  --field-border: #a9afa3;
-  --field-focus-border: var(--color-peach);
+  --field-background: #f0eee8;
+  --field-hover-background: var(--field-background);
+  --field-border: transparent;
+  --field-focus-border: transparent;
+  --enquiry-submit-weight: 500;
+  --enquiry-submit-hover-background: var(--color-ivory);
+  --enquiry-submit-hover-border: transparent;
   --field-picker-background: #fff;
   --field-picker-border: var(--color-border);
   --field-picker-shadow: 0 .85rem 2rem rgb(41 45 41 / .12);
@@ -160,12 +163,12 @@ html[data-theme='light'] .dialog::backdrop {
   background: rgb(70 74 64 / .3);
 }
 
-html[data-theme='light'] .brief-form :is(input, select, textarea) {
+html[data-theme='light'] .brief-form:not(.enquiry-brief) :is(input, select, textarea) {
   background-color: #fff;
   border-color: #a9afa3;
 }
 
-html[data-theme='light'] .brief-form :is(input, textarea)::placeholder { color: #70766c; }
+html[data-theme='light'] .brief-form:not(.enquiry-brief) :is(input, textarea)::placeholder { color: #70766c; }
 html[data-theme='light'] .brief-form select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23292d29' stroke-width='1.5'/%3E%3C/svg%3E");
 }
