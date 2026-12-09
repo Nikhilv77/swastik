@@ -1,4 +1,4 @@
-/* Homepage palette. Other routes retain their existing theme. */
+/* Shared light palette for Home and For Architects, plus homepage scene styling. */
 :root[data-theme='light'] {
   color-scheme: light;
   --color-background: #faf9f6;
@@ -10,6 +10,16 @@
   --overlay-color: 250 249 246;
   --overlay-opacity: .92;
   --overlay-mid-opacity: .68;
+  --field-label: var(--color-muted);
+  --field-hint: #70766c;
+  --field-background: #fff;
+  --field-hover-background: #f6f4ee;
+  --field-border: #a9afa3;
+  --field-focus-border: var(--color-peach);
+  --field-picker-background: #fff;
+  --field-picker-border: var(--color-border);
+  --field-picker-shadow: 0 .85rem 2rem rgb(41 45 41 / .12);
+  --field-option-hover: #f1efe9;
 }
 
 html[data-theme='light'] ::selection {

@@ -15,6 +15,8 @@ Open http://127.0.0.1:4321. Run `npm run check` and `npm run build` before deliv
 
 ## Design controls
 
+Home and For Architects share the off-white palette in `src/styles/home-light.css`, with dark text and warm brown accents. Keep photographs clear, using only small edge fades where needed. Navigation is centered, transparent at the top and backed by off-white after scrolling, with black links and no text shadows. Filled header buttons keep their background on hover and have no contrasting border. Light forms include readable floating labels, dropdowns and focus states. Other routes retain their current theme.
+
 `src/styles/tokens.css` controls the palette, typography, margins and dark overlay. Change `--overlay-color`, `--overlay-opacity`, `--overlay-mid-opacity` and `--overlay-width` to tune the fade. `--overlay-softness` defaults to `0px`. Phone-specific overlay rules live in `src/styles/mobile.css`.
 
 The source images retain natural architectural shadows. Artificial shading is applied only by CSS. Set `--overlay-strength: 0` to disable the entire overlay without changing an image.

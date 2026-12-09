@@ -18,7 +18,7 @@ const preview = import.meta.env.DEV;
     ? <>
       <div hidden><input name="website" tabindex="-1" autocomplete="off" /></div>
       <div class="brief-actions">
-        <button class="button" type="submit" disabled>{preview ? 'Send test enquiry' : 'Send enquiry'}</button>
+        <button class="button button-filled" type="submit" disabled>{preview ? 'Send test enquiry' : 'Send enquiry'}</button>
         <button class="text-link" type="button" data-download-brief disabled>Download brief</button>
       </div>
     </>
@@ -54,7 +54,7 @@ const preview = import.meta.env.DEV;
     font-size: .9rem;
     text-decoration: underline;
     text-underline-offset: .3em;
-    text-decoration-color: rgb(244 233 213 / .45);
+    text-decoration-color: var(--field-label, rgb(244 233 213 / .45));
   }
   .enquiry-brief + .form-message {
     margin-top: .75rem;

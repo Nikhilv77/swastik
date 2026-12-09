@@ -17,7 +17,7 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
 import openingScenes from '../data/opening-scenes.json';
-import { routes } from '../data/routes';
+import { isCurrentRoute, routes } from '../data/routes';
 interface Props {
   title?: string;
   description?: string;
@@ -26,6 +26,7 @@ interface Props {
   legacyOpening?: boolean;
 }
 const isHome = Astro.url.pathname === routes.home;
+const isLightTheme = isHome || isCurrentRoute(Astro.url.pathname, routes.architects);
 const {
   title = 'Swastik — Execution Partners',
   description = 'Execution partner for leading architects. From drawings to extraordinary spaces, with precision, transparency and on-site ownership.',
@@ -40,11 +41,11 @@ const desktopSrcset = openingScenes.hero.desktop.map((image) => `${image.avif} $
 const mobileSrcset = mobileVariants.map((image) => `${image.avif} ${image.width}w`).join(', ');
 ---
 <!doctype html>
-<html lang="en" data-theme={isHome ? 'light' : undefined}>
+<html lang="en" data-theme={isLightTheme ? 'light' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content={isHome ? '#faf9f6' : '#191b1b'} />
+    <meta name="theme-color" content={isLightTheme ? '#faf9f6' : '#191b1b'} />
     {isHome && <script is:inline>
       (() => {
         try {

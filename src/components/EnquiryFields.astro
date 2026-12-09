@@ -94,7 +94,7 @@ const groups = [
     inset-block-start: 1rem;
     inset-inline-start: 1rem;
     display: block;
-    color: rgb(244 233 213 / .76);
+    color: var(--field-label, rgb(244 233 213 / .76));
     font-size: 1rem;
     line-height: 1.4;
     pointer-events: none;
@@ -106,16 +106,16 @@ const groups = [
   .enquiry-field.select-field:has(> select:invalid) label { opacity: 0; }
   .enquiry-field label span {
     margin-inline-start: .23rem;
-    color: rgb(244 233 213 / .58);
+    color: var(--field-hint, rgb(244 233 213 / .58));
     font-size: .8em;
   }
   .enquiry-field :is(input, select, textarea) {
     min-width: 0;
     min-height: 3.45rem;
     padding: 1.35rem .94rem .48rem;
-    border: 1px solid transparent;
+    border: 1px solid var(--field-border, transparent);
     border-radius: .55rem;
-    background-color: #222525;
+    background-color: var(--field-background, #222525);
     color: var(--color-ivory);
     font-size: 1rem;
     line-height: 1.4;
@@ -128,15 +128,15 @@ const groups = [
   }
   .enquiry-field select:invalid {
     padding-block: .86rem;
-    color: rgb(244 233 213 / .76);
+    color: var(--field-label, rgb(244 233 213 / .76));
   }
   .enquiry-field :is(input, textarea)::placeholder { color: transparent; }
-  .enquiry-field :is(input, textarea):focus::placeholder { color: rgb(244 233 213 / .58); }
+  .enquiry-field :is(input, textarea):focus::placeholder { color: var(--field-hint, rgb(244 233 213 / .58)); }
   .enquiry-field select option { color: var(--color-ivory); }
   .enquiry-field textarea { min-height: 6.25rem; resize: none; }
-  .enquiry-field :is(input, select, textarea):hover { background-color: #282b2b; }
+  .enquiry-field :is(input, select, textarea):hover { background-color: var(--field-hover-background, #282b2b); }
   .enquiry-field :is(input, select, textarea):focus { outline: none; }
-  .enquiry-field :is(input, select, textarea):focus-visible { border-color: rgb(244 233 213 / .42); }
+  .enquiry-field :is(input, select, textarea):focus-visible { border-color: var(--field-focus-border, rgb(244 233 213 / .42)); }
   .enquiry-field [aria-invalid="true"] { border-color: var(--color-peach); }
   .enquiry-field [data-field-error] {
     color: var(--color-peach);
@@ -167,11 +167,11 @@ const groups = [
     .enquiry-field select::picker(select) {
       margin-block: .4rem;
       padding: .35rem;
-      border: 1px solid rgb(244 233 213 / .09);
+      border: 1px solid var(--field-picker-border, rgb(244 233 213 / .09));
       border-radius: .65rem;
-      background: #272a29;
+      background: var(--field-picker-background, #272a29);
       color: var(--color-ivory);
-      box-shadow: 0 .85rem 2rem #0006;
+      box-shadow: var(--field-picker-shadow, 0 .85rem 2rem #0006);
     }
     .enquiry-field option[value=""] { display: none; }
     .enquiry-field option {
@@ -185,7 +185,7 @@ const groups = [
       cursor: pointer;
     }
     .enquiry-field option:checked { color: var(--color-peach); }
-    .enquiry-field option:is(:hover, :focus-visible) { background: rgb(244 233 213 / .085); }
+    .enquiry-field option:is(:hover, :focus-visible) { background: var(--field-option-hover, rgb(244 233 213 / .085)); }
     .enquiry-field option:focus-visible { outline: none; }
     .enquiry-field option::checkmark { order: 1; margin: 0; }
   }
