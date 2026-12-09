@@ -43,6 +43,16 @@ const { stacked = false } = Astro.props;
     letter-spacing: .17em;
   }
 
+  .brand-lockup:not(.brand-lockup-stacked) .brand-name {
+    font-family: var(--font-editorial);
+    font-size: calc(var(--brand-name-size, 1rem) * 1.6);
+    font-style: italic;
+    font-weight: 400;
+    line-height: .9;
+    letter-spacing: -.03em;
+    text-transform: none;
+  }
+
   .brand-descriptor {
     font-size: var(--brand-descriptor-size, .5625rem);
     font-weight: 500;
