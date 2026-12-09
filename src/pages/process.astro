@@ -92,9 +92,9 @@ import { routes } from '../data/routes';
     grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
     grid-template-areas: 'media copy';
     align-items: center;
-    gap: clamp(2rem, 5.5vw, 7rem);
-    padding-top: calc(var(--header-height) + clamp(2rem, 4vw, 4.5rem));
-    padding-bottom: clamp(3.5rem, 6vw, 7rem);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    padding-top: calc(var(--header-height) + clamp(2.25rem, 3vw, 3rem));
+    padding-bottom: clamp(2.25rem, 3vw, 3rem);
   }
 
   .process-opening .section-copy {
@@ -103,7 +103,7 @@ import { routes } from '../data/routes';
   }
 
   .process-opening h1 {
-    font-size: clamp(2.5rem, 5.1vw, 6.25rem);
+    font-size: clamp(2.75rem, 4.5vw, 5.125rem);
     line-height: 1.05;
   }
 
@@ -123,11 +123,6 @@ import { routes } from '../data/routes';
     margin-top: 1.65rem;
   }
 
-  :is(.process-opening, .process-records) .button:hover {
-    background: var(--color-peach);
-    border-color: var(--color-peach);
-  }
-
   .process-opening-media {
     grid-area: media;
   }
@@ -135,13 +130,14 @@ import { routes } from '../data/routes';
   .process-opening-media img {
     width: 100%;
     height: auto;
-    aspect-ratio: 1.38;
+    max-height: 32rem;
+    aspect-ratio: 1.5;
     object-fit: cover;
     border-radius: .5rem;
   }
 
   .process-guide {
-    padding-bottom: clamp(3.5rem, 7vw, 7.5rem);
+    padding-block: clamp(2.25rem, 3vw, 3rem);
   }
 
   .process-guide .section-copy {
@@ -154,7 +150,7 @@ import { routes } from '../data/routes';
   }
 
   :is(.process-guide, .process-records) h2 {
-    font-size: clamp(2.45rem, 4.25vw, 5rem);
+    font-size: clamp(2.5rem, 4.1vw, 4.85rem);
     line-height: 1.08;
   }
 
@@ -165,13 +161,8 @@ import { routes } from '../data/routes';
   .process-phases {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.75rem, 4.25vw, 4.75rem);
-    margin-top: clamp(2rem, 3.8vw, 4rem);
-  }
-
-  .process-phase {
-    padding-top: 1.3rem;
-    border-top: 1px solid rgb(244 233 213 / .22);
+    gap: clamp(1.75rem, 3vw, 3rem);
+    margin-top: clamp(1.5rem, 2vw, 2rem);
   }
 
   .process-phase h3 {
@@ -183,8 +174,8 @@ import { routes } from '../data/routes';
 
   .process-phase ol {
     display: grid;
-    gap: 1.4rem;
-    margin: 1.65rem 0 0;
+    gap: 1.25rem;
+    margin: 1.25rem 0 0;
     padding-inline-start: 2.1rem;
     list-style: decimal-leading-zero;
   }
@@ -202,7 +193,7 @@ import { routes } from '../data/routes';
   .process-phase h4 {
     margin: 0;
     font-size: clamp(1.08rem, 1.4vw, 1.35rem);
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.35;
     letter-spacing: -.025em;
   }
@@ -220,17 +211,16 @@ import { routes } from '../data/routes';
     display: inline-flex;
     align-items: center;
     gap: .55rem;
-    margin-top: clamp(2rem, 3.5vw, 3.5rem);
+    margin-top: clamp(1.5rem, 2vw, 2rem);
   }
 
   .process-records {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.46fr);
     align-items: start;
-    gap: clamp(2rem, 6vw, 7rem);
+    gap: clamp(2rem, 4vw, 4.5rem);
     margin-inline: var(--page-gutter);
-    padding-block: clamp(2.75rem, 4.5vw, 4.75rem) clamp(3.5rem, 6vw, 7rem);
-    border-top: 1px solid rgb(244 233 213 / .17);
+    padding-block: clamp(2.25rem, 3vw, 3rem) clamp(3rem, 4vw, 4rem);
   }
 
   .process-records .section-copy {
@@ -260,7 +250,7 @@ import { routes } from '../data/routes';
 
   .process-records h3 {
     font-size: clamp(1.15rem, 1.6vw, 1.5rem);
-    font-weight: 550;
+    font-weight: 450;
     line-height: 1.25;
     letter-spacing: -.025em;
   }
@@ -298,10 +288,12 @@ import { routes } from '../data/routes';
     .process-opening {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: 'copy' 'media';
+      gap: 1.75rem;
+      padding-top: calc(var(--header-height) + 2.125rem);
     }
 
     .process-opening h1 {
-      font-size: clamp(2.6rem, 9.5vw, 4.5rem);
+      font-size: clamp(2.35rem, 9.9vw, 4.2rem);
     }
 
     .process-opening-media img {

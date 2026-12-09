@@ -1,4 +1,4 @@
-/* Shared light palette for Home, For Architects and Services, plus homepage scenes. */
+/* Shared light palette for Home, For Architects, Services and Process, plus homepage scenes. */
 :root[data-theme='light'] {
   color-scheme: light;
   --color-background: #faf9f6;
