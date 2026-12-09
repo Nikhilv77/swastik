@@ -1,0 +1,120 @@
+/* Homepage palette. Other routes retain their existing theme. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-background: #faf9f6;
+  --color-ivory: #292d29;
+  --color-muted: #555c54;
+  --color-peach: #86553b;
+  --color-surface: #f1efe9;
+  --color-border: #d6d8cf;
+  --overlay-color: 250 249 246;
+  --overlay-opacity: .98;
+  --overlay-mid-opacity: .94;
+}
+
+html[data-theme='light'] ::selection {
+  background: #dfc8b7;
+  color: var(--color-ivory);
+}
+
+html[data-theme='light'] .site-header {
+  --nav-background: var(--color-background);
+  background: rgb(250 249 246 / .96);
+  border-color: var(--color-border);
+}
+
+html[data-theme='light'] .site-header.is-scrolled {
+  background: rgb(250 249 246 / .94);
+}
+
+html[data-theme='light'] .brand-symbol { filter: brightness(0); }
+
+html[data-theme='light'] .mobile-navigation-panel,
+html[data-theme='light'] .mobile-navigation-action {
+  border-color: var(--color-border);
+}
+
+html[data-theme='light'] .site-header:has(.mobile-navigation[open])::after {
+  background: rgb(70 74 64 / .2);
+}
+
+html[data-theme='light'] .scene { background: var(--color-background); }
+
+html[data-theme='light'] .home-workflow,
+html[data-theme='light'] .site-footer {
+  background: var(--color-surface);
+}
+
+html[data-theme='light'] :is(
+  .workflow-deliverables li + li,
+  .process-timeline li + li,
+  .project-card-caption,
+  .gallery-controls button,
+  .footer-legal,
+  .dialog,
+  .dialog-close
+) { border-color: var(--color-border); }
+
+html[data-theme='light'] .button { border-color: currentColor; }
+html[data-theme='light'] .button:hover {
+  background: var(--color-peach);
+  border-color: var(--color-peach);
+  color: var(--color-background);
+}
+
+html[data-theme='light'] .text-link { border-color: currentColor; }
+html[data-theme='light'] .home-hero .home-hero-actions .text-link { text-decoration-color: currentColor; }
+html[data-theme='light'] .skip-link { background: var(--color-background); color: var(--color-ivory); }
+
+html[data-theme='light'] .value-mark::after {
+  background: linear-gradient(90deg, #b9967d, var(--color-border));
+}
+
+html[data-theme='light'] .process-step-number::after { background: #b9967d; }
+html[data-theme='light'] .service-label { text-shadow: none; }
+
+html[data-theme='light'] .dialog {
+  background: var(--color-background);
+  box-shadow: 0 1.5rem 5rem rgb(41 45 41 / .15);
+}
+
+html[data-theme='light'] .dialog::backdrop {
+  background: rgb(70 74 64 / .3);
+}
+
+html[data-theme='light'] .brief-form :is(input, select, textarea) {
+  background-color: #fff;
+  border-color: #a9afa3;
+}
+
+html[data-theme='light'] .brief-form :is(input, textarea)::placeholder { color: #70766c; }
+html[data-theme='light'] .brief-form select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23292d29' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+html[data-theme='light'][data-intro] .brand-intro {
+  background: var(--color-background);
+}
+
+@media (min-width: 761px) {
+  html[data-theme='light'] .home-hero::before {
+    background: linear-gradient(90deg,
+      rgb(var(--overlay-color) / .99),
+      rgb(var(--overlay-color) / .97) 28%,
+      rgb(var(--overlay-color) / .91) 43%,
+      rgb(var(--overlay-color) / .6) 58%,
+      transparent 82%);
+  }
+}
+
+@media (max-width: 760px) {
+  html[data-theme='light'] .architectural-section > .scene > .scene-overlay {
+    background: linear-gradient(180deg,
+      rgb(var(--overlay-color) / .98),
+      rgb(var(--overlay-color) / .95) 38%,
+      rgb(var(--overlay-color) / .82) 60%,
+      rgb(var(--overlay-color) / .12));
+  }
+
+  html[data-theme='light'] .architectural-section .section-copy > p { text-shadow: none; }
+}

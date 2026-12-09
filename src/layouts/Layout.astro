@@ -11,6 +11,7 @@ import '../styles/collections.css';
 import '../styles/transition.css';
 import '../styles/intro.css';
 import '../styles/text-reveal.css';
+import '../styles/home-light.css';
 import Intro from '../components/Intro.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -39,11 +40,11 @@ const desktopSrcset = openingScenes.hero.desktop.map((image) => `${image.avif} $
 const mobileSrcset = mobileVariants.map((image) => `${image.avif} ${image.width}w`).join(', ');
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={isHome ? 'light' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#191b1b" />
+    <meta name="theme-color" content={isHome ? '#faf9f6' : '#191b1b'} />
     {isHome && <script is:inline>
       (() => {
         try {
