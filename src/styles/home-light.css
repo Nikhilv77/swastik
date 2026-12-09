@@ -8,8 +8,8 @@
   --color-surface: #f1efe9;
   --color-border: #d6d8cf;
   --overlay-color: 250 249 246;
-  --overlay-opacity: .98;
-  --overlay-mid-opacity: .94;
+  --overlay-opacity: .92;
+  --overlay-mid-opacity: .68;
 }
 
 html[data-theme='light'] ::selection {
@@ -19,12 +19,18 @@ html[data-theme='light'] ::selection {
 
 html[data-theme='light'] .site-header {
   --nav-background: var(--color-background);
-  background: rgb(250 249 246 / .96);
-  border-color: var(--color-border);
+  background: transparent;
+  border-color: transparent;
 }
 
 html[data-theme='light'] .site-header.is-scrolled {
   background: rgb(250 249 246 / .94);
+  border-color: var(--color-border);
+}
+
+html[data-theme='light'] .site-header:has(.mobile-navigation[open]) {
+  background: var(--nav-background);
+  border-color: var(--color-border);
 }
 
 html[data-theme='light'] .brand-symbol { filter: brightness(0); }
@@ -71,7 +77,27 @@ html[data-theme='light'] .value-mark::after {
 }
 
 html[data-theme='light'] .process-step-number::after { background: #b9967d; }
-html[data-theme='light'] .service-label { text-shadow: none; }
+
+/* Keep the service photographs clear, with a solid caption instead of a wash. */
+html[data-theme='light'] .service-list summary::after { display: none; }
+html[data-theme='light'] .service-label {
+  background: var(--color-background);
+  border-radius: 0 0 .4rem .4rem;
+  text-shadow: none;
+}
+
+html[data-theme='light'] .process-photo::after {
+  background: linear-gradient(90deg, transparent 82%, var(--color-background));
+}
+
+html[data-theme='light'] .contact-section .scene-underlay { display: none; }
+html[data-theme='light'] .contact-section .scene-overlay {
+  background: linear-gradient(90deg,
+    rgb(var(--overlay-color) / .94) 18%,
+    rgb(var(--overlay-color) / .62) 30%,
+    rgb(var(--overlay-color) / .16) 43%,
+    transparent 56%);
+}
 
 html[data-theme='light'] .dialog {
   background: var(--color-background);
@@ -99,21 +125,27 @@ html[data-theme='light'][data-intro] .brand-intro {
 @media (min-width: 761px) {
   html[data-theme='light'] .home-hero::before {
     background: linear-gradient(90deg,
-      rgb(var(--overlay-color) / .99),
-      rgb(var(--overlay-color) / .97) 28%,
-      rgb(var(--overlay-color) / .91) 43%,
-      rgb(var(--overlay-color) / .6) 58%,
-      transparent 82%);
+      rgb(var(--overlay-color) / .96),
+      rgb(var(--overlay-color) / .9) 20%,
+      rgb(var(--overlay-color) / .76) 34%,
+      rgb(var(--overlay-color) / .4) 46%,
+      rgb(var(--overlay-color) / .12) 56%,
+      transparent 66%);
   }
 }
 
 @media (max-width: 760px) {
   html[data-theme='light'] .architectural-section > .scene > .scene-overlay {
     background: linear-gradient(180deg,
-      rgb(var(--overlay-color) / .98),
-      rgb(var(--overlay-color) / .95) 38%,
-      rgb(var(--overlay-color) / .82) 60%,
-      rgb(var(--overlay-color) / .12));
+      rgb(var(--overlay-color) / .94),
+      rgb(var(--overlay-color) / .88) 38%,
+      rgb(var(--overlay-color) / .55) 58%,
+      rgb(var(--overlay-color) / .12) 76%,
+      transparent 92%);
+  }
+
+  html[data-theme='light'] .process-photo::after {
+    background: linear-gradient(180deg, transparent 82%, var(--color-background));
   }
 
   html[data-theme='light'] .architectural-section .section-copy > p { text-shadow: none; }

@@ -164,12 +164,6 @@ const pavilionWebp = pavilion.map(({ webp, width }) => `${webp} ${width}w`).join
   .home-project-photo img { object-position: center 62%; }
   .home-project > .text-link { margin-top: 1rem; }
 
-  @media (min-width: 761px) {
-    :global(body:has(.home-hero) .site-header:not(.is-scrolled)) {
-      background: var(--color-background);
-    }
-  }
-
   @media (max-width: 760px) {
     .home-hero {
       min-height: 0;
