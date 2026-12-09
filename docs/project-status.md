@@ -1,31 +1,28 @@
 # Swastik project status
 
+All seven pages in the [client brief](client-requirements.md) are built. The remaining launch work is client approval, live enquiries, owner editing, SEO, hosting and handover.
+
 ## Built
 
 | Page | Route | Current content |
 | --- | --- | --- |
-| Home | `/` | Full-width hero, separate approach, workflow and Courtyard House sections, service cards and concept gallery |
-| For Architects & Interior Designers | `/for-architects/` | Refined copy and paragraph sizing, plus a project enquiry with themed dropdowns and inline validation |
-| Services | `/services/` | Editorial hero, expandable service scopes, trade coordination, when to involve Swastik and a project brief link. Copy is draft. |
-| Our Process | `/process/` | Split hero, seven execution stages and the records teams receive at each phase, with a project enquiry link. Copy is draft. |
-| Projects | `/projects/` | Panoramic introduction, published CMS projects, an interactive Courtyard House concept gallery and three execution details |
-| About | `/about/` | Architectural hero, founding purpose, illustrated on-site roles and an enquiry section for the service area. Copy is draft and verified team details are pending. |
-| Contact | `/contact/` | Responsive contact page with the shared For Architects form, brief downloads, service areas and configurable public contact links |
+| Home | `/` | Execution approach, service overview, workflow, concept gallery and downloadable project brief |
+| For Architects & Interior Designers | `/for-architects/` | Studio and site responsibilities, drawing revisions, weekly reporting, written approvals, payment milestones and an enquiry form |
+| Services | `/services/` | All four service categories, quotation inputs, scope and exclusions, and specialist trade coordination |
+| Our Process | `/process/` | Seven execution stages with the approvals and records teams receive from briefing to handover |
+| Projects | `/projects/` | Courtyard House concept gallery and execution methodology, plus support for publishing approved work from the CMS |
+| About | `/about/` | Founding purpose, roles and accountability, and service areas |
+| Contact | `/contact/` | Enquiry form, brief download, service areas and configurable public contact links |
 
-Shared navigation connects the seven pages with a short crossfade in supported browsers. The footer uses a solid background with grouped links and service areas. Contact and For Architects submit to a local test inbox in development, with validation, a spam trap and a rate limit. Both forms passed browser checks, and the production build delivered a dummy enquiry to a local SMTP server over TLS. Inline WhatsApp links use page-specific messages. The floating button is disabled for now. Home, Contact and For Architects offer brief downloads.
+- **Enquiries** — Both forms passed browser checks for validation and submission feedback. Spam protection includes a honeypot and rate limiting. A production build delivered a test enquiry to a local SMTP server over TLS. The For Architects and Services pages have prefilled WhatsApp links.
+- **Projects editor** — Author drafts and previews, plus owner publishing and unpublishing, were tested locally. [CMS setup](../cms/README.md)
+- **Site and performance** — Shared navigation, the Swastik monogram and favicons, page titles and descriptions, responsive AVIF and WebP images, high-priority hero loading, and lazy loading for below-the-fold images. Local Home page transfers fell from 1,178 to 834 KiB on mobile and from 2,029 to 1,217 KiB on desktop.
+- **Verification** — All seven pages were checked in Chromium and WebKit at widths from 320 to 1920 px, with phone landscape and keyboard navigation checks. `npm run check` and `npm run build` passed on 9 December 2026.
 
-The local [Projects editor](../cms/README.md) supports photos, drafts and site previews. A demo author saved and previewed a draft. The demo owner published it, verified the mobile project page and took it offline with unpublish.
+## Left before launch
 
-The supplied monogram is optimised for the shared header and footer, the once-per-browser home intro and the site favicons.
-
-The Home hero uses a mobile crop and loads at high priority. Below-the-fold photos use lazy loading and responsive AVIF or WebP. Gallery detail images load when opened, and portfolio images use CMS sizes when supplied. In local production checks, the Home page loaded 834 KiB of assets on mobile and 1,217 KiB on desktop, down from 1,178 KiB and 2,029 KiB respectively.
-
-Responsive checks cover all seven public pages from 320 to 1920 px in Chrome and WebKit, with interaction checks in phone landscape. Tablet layouts give the process, project gallery and enquiry forms more room. CMS project pages and draft previews wrap long captions.
-
-## Next steps
-
-Confirm the For Architects copy with Swastik and verify live enquiry delivery on staging.
-
-1. Extend the editor to services and business details. Review dependency audit findings and set up owner access, media storage and backups before staging.
-2. Confirm the business inbox, authorised sender, SMTP provider, staging hostname, phone, WhatsApp and Instagram. Verify delivery and links in staging and complete SEO and analytics.
-3. Refine each page with final copy, verified team details and approved project material. Retest launch flows and hand over access and documentation.
+1. **Approve content.** Confirm the architect no-bypass wording, service areas, trade capabilities, subcontracting arrangements and verified business and team details. Keep the concept gallery available as the launch fallback until approved project material is ready.
+2. **Connect live enquiries.** Confirm the business phone, inbox, authorised sender, WhatsApp number and Instagram. Configure SMTP, route the Home “Discuss a project” buttons to the live enquiry form, and verify inbox delivery and contact links on staging. The floating WhatsApp button is off for now. Confirm its launch setting with the client.
+3. **Expand owner editing.** Add editing for page copy and images, services, contact details and service areas. Extend project entries with type, location where permitted, multiple photos and execution challenges as approved work becomes available.
+4. **Finish SEO and analytics.** Add the public sitemap, `robots.txt`, canonical URLs where needed and local business structured data. Set up Search Console and analytics, including successful enquiry submissions and WhatsApp clicks.
+5. **Verify launch and hand over.** Set up the domain, HTTPS, production CMS access, media storage and automated backups. Address CMS dependency findings and test recovery. Run final real-device, mobile-network, keyboard, contrast and broken-link checks. Transfer account access, document maintenance and recovery, train the owner, and confirm costs and post-launch support terms.
