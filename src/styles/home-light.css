@@ -74,10 +74,10 @@ html[data-theme='light'] .site-header .button-filled:hover {
   background: var(--color-ivory);
 }
 
-/* Light navigation lettering over the hero. */
+/* Black navigation lettering over the hero. */
 @media (min-width: 1051px) {
   html[data-theme='light'] .site-header:not(.is-scrolled) .desktop-navigation > a {
-    color: #fffdf6;
+    color: #000;
     font-weight: 450;
   }
 
