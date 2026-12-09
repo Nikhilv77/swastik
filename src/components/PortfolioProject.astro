@@ -25,18 +25,17 @@ const { project, preview = false } = Astro.props;
 </article>
 
 <style>
-  .portfolio-project { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); padding: calc(var(--header-height) + clamp(3rem, 6vw, 6rem)) var(--page-gutter) clamp(3rem, 7vw, 7rem); }
+  .portfolio-project { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 2.5vw, 2.5rem); padding: calc(var(--header-height) + clamp(2.25rem, 3vw, 3rem)) var(--page-gutter) clamp(3rem, 4vw, 4rem); }
   .portfolio-heading { display: grid; gap: 1rem; }
   .project-stage { color: var(--color-peach); font-size: .95rem; }
-  h1 { font-size: clamp(2.7rem, 5.5vw, 5.75rem); font-weight: 300; line-height: 1.07; letter-spacing: -.045em; max-width: 22ch; text-wrap: balance; }
+  h1 { font-size: clamp(2.7rem, 4.5vw, 5.125rem); font-weight: 300; line-height: 1.07; letter-spacing: -.045em; max-width: 22ch; text-wrap: balance; }
   .project-summary { color: var(--color-muted); max-width: 58ch; line-height: 1.65; }
   :is(h1, dd, .project-summary, figcaption) { overflow-wrap: anywhere; }
   figure, dl, dd { margin: 0; }
-  .project-cover img { width: 100%; height: auto; max-height: 44rem; object-fit: cover; display: block; }
+  .project-cover img { width: 100%; height: auto; max-height: 44rem; object-fit: cover; display: block; border-radius: .4rem; }
   figcaption { color: var(--color-muted); margin-top: .65rem; font-size: .9rem; }
   .project-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
-  .project-details > div { border-top: 1px solid rgb(244 233 213 / .15); padding-top: 1rem; }
-  dt { font-weight: 600; }
+  dt { font-weight: 500; }
   dd { color: var(--color-muted); margin-top: .5rem; white-space: pre-line; }
   .text-link { justify-self: start; }
   @media (max-width: 760px) { .project-details { grid-template-columns: 1fr; } }

@@ -1,4 +1,4 @@
-/* Shared light palette for Home, For Architects, Services and Process, plus homepage scenes. */
+/* Shared light palette for Home, For Architects, Services, Process and Projects. */
 :root[data-theme='light'] {
   color-scheme: light;
   --color-background: #faf9f6;
@@ -163,6 +163,8 @@ html[data-theme='light'] .dialog {
 html[data-theme='light'] .dialog::backdrop {
   background: rgb(70 74 64 / .3);
 }
+
+html[data-theme='light'] .project-dialog { border: 0; }
 
 html[data-theme='light'] .brief-form:not(.enquiry-brief) :is(input, select, textarea) {
   background-color: #fff;

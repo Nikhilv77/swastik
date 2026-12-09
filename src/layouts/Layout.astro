@@ -26,7 +26,10 @@ interface Props {
   legacyOpening?: boolean;
 }
 const isHome = Astro.url.pathname === routes.home;
-const isLightTheme = isHome || [routes.architects, routes.services, routes.process].some(route => isCurrentRoute(Astro.url.pathname, route));
+const isProject = isCurrentRoute(Astro.url.pathname, routes.projects)
+  || Astro.url.pathname.startsWith(routes.projects)
+  || isCurrentRoute(Astro.url.pathname, '/preview/project/');
+const isLightTheme = isHome || isProject || [routes.architects, routes.services, routes.process].some(route => isCurrentRoute(Astro.url.pathname, route));
 const {
   title = 'Swastik — Execution Partners',
   description = 'Execution partner for leading architects. From drawings to extraordinary spaces, with precision, transparency and on-site ownership.',
