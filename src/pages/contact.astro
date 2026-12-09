@@ -49,19 +49,19 @@ const photoSizes = 'auto, (max-width: 760px) 88vw, (max-width: 860px) 31rem, (ma
     grid-template-rows: auto 1fr;
     grid-template-areas: 'intro form' 'photo form';
     align-items: start;
-    gap: 1.8rem clamp(2rem, 6vw, 7rem);
+    gap: 1.5rem clamp(2rem, 4vw, 4.5rem);
     max-width: 112rem;
     margin-inline: auto;
-    padding: calc(var(--header-height) + clamp(2rem, 4.1vw, 4.75rem)) var(--page-gutter) clamp(3.5rem, 6vw, 6.5rem);
+    padding: calc(var(--header-height) + clamp(2.25rem, 3vw, 3rem)) var(--page-gutter) clamp(3rem, 4vw, 4rem);
   }
   .contact-intro { grid-area: intro; }
   .contact-intro h1 {
-    font-size: clamp(3.1rem, 5vw, 5.8rem);
-    font-weight: 400;
-    letter-spacing: -.07em;
-    line-height: .99;
+    font-size: clamp(2.75rem, 4.5vw, 5.125rem);
+    font-weight: 300;
+    letter-spacing: -.045em;
+    line-height: 1.04;
   }
-  .contact-intro h1 em { font-size: 1.12em; letter-spacing: -.045em; }
+  .contact-intro h1 em { font-size: 1.1em; letter-spacing: -.03em; }
   .contact-intro p {
     max-width: 32ch;
     margin-top: 1.25rem;
@@ -90,7 +90,7 @@ const photoSizes = 'auto, (max-width: 760px) 88vw, (max-width: 860px) 31rem, (ma
     overflow-wrap: anywhere;
     text-decoration: underline;
     text-underline-offset: .28em;
-    text-decoration-color: rgb(244 233 213 / .45);
+    text-decoration-color: currentColor;
   }
   .contact-links a:hover, .contact-links a span { color: var(--color-peach); }
   .contact-links :global(.whatsapp-link .preview-label) {
@@ -107,7 +107,7 @@ const photoSizes = 'auto, (max-width: 760px) 88vw, (max-width: 860px) 31rem, (ma
     display: block;
     overflow: hidden;
     border-radius: .55rem;
-    background: #242624;
+    background: var(--color-surface);
   }
   .contact-photo img {
     width: 100%;
@@ -115,7 +115,6 @@ const photoSizes = 'auto, (max-width: 760px) 88vw, (max-width: 860px) 31rem, (ma
     aspect-ratio: 16 / 9;
     object-fit: cover;
     object-position: center 58%;
-    filter: brightness(.86);
   }
   @media (max-width: 860px) {
     .contact-enquiry {
@@ -128,5 +127,9 @@ const photoSizes = 'auto, (max-width: 760px) 88vw, (max-width: 860px) 31rem, (ma
     .contact-intro h1 { font-size: clamp(2.65rem, 9vw, 4.6rem); }
     .contact-intro p { margin-top: 1rem; }
     .contact-photo img { aspect-ratio: 2 / 1; }
+  }
+  @media (max-width: 760px) {
+    .contact-enquiry { padding-top: calc(var(--header-height) + 2.125rem); }
+    .contact-intro h1 { font-size: clamp(2.35rem, 9.9vw, 4.2rem); }
   }
 </style>

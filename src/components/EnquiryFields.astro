@@ -46,15 +46,15 @@ const groups = [
 ];
 ---
 {groups.map(({ title, fields }) => (
-  <fieldset class:list={['enquiry-group', { 'enquiry-group-labelled': !isContact }]}>
+  <fieldset class="enquiry-group">
     <legend>{title}</legend>
     <div class="enquiry-grid">
       {fields.map(({ name, label, hint, requiredMessage, options, type, autocomplete, maxlength, fullWidth }) => (
-        <div class:list={['enquiry-field', { 'full-width': fullWidth, 'select-field': options, 'enquiry-field-labelled': !isContact }]} data-brief-field>
+        <div class:list={['enquiry-field', { 'full-width': fullWidth, 'select-field': options }]} data-brief-field>
           <label for={`enquiry-${name}`}>{label} {!requiredMessage && <span>Optional</span>}</label>
           {options
             ? <select id={`enquiry-${name}`} name={name} required data-required-message={requiredMessage}>
-                <option value="" disabled selected>{isContact ? label : `Select ${label.toLowerCase()}`}</option>
+                <option value="" disabled selected>Select {label.toLowerCase()}</option>
                 {options.map(option => <option value={option}>{option}</option>)}
               </select>
             : <input id={`enquiry-${name}`} name={name} type={type} placeholder={hint ?? ' '} autocomplete={autocomplete} maxlength={maxlength} required={Boolean(requiredMessage)} data-required-message={requiredMessage} />}
@@ -62,7 +62,7 @@ const groups = [
         </div>
       ))}
       {fields === projectFields && (
-        <div class:list={['enquiry-field', 'full-width', { 'enquiry-field-labelled': !isContact }]} data-brief-field>
+        <div class="enquiry-field full-width" data-brief-field>
           <label for="enquiry-vision">{isContact ? 'Project brief' : 'Execution scope'}</label>
           <textarea id="enquiry-vision" name="vision" rows="3" maxlength="3000" placeholder="What would you like Swastik to handle?" required data-required-message="Tell us what you’d like Swastik to handle."></textarea>
           <p id="enquiry-vision-error" data-field-error hidden></p>
@@ -76,11 +76,11 @@ const groups = [
   .enquiry-group { min-width: 0; margin: 0; padding: 0; border: 0; }
   .enquiry-group legend {
     padding: 0;
-    margin-bottom: .95rem;
+    margin-bottom: .8rem;
     color: var(--color-ivory);
-    font-size: clamp(1.2rem, 1.55vw, 1.45rem);
-    font-weight: 550;
-    letter-spacing: -.035em;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
   }
   .enquiry-grid {
     display: grid;
@@ -90,31 +90,22 @@ const groups = [
   .enquiry-field { position: relative; display: grid; align-content: start; gap: .4rem; min-width: 0; }
   .enquiry-field.full-width { grid-column: 1 / -1; }
   .enquiry-field label {
-    position: absolute;
-    inset-block-start: 1rem;
-    inset-inline-start: 1rem;
     display: block;
     color: var(--field-label, rgb(244 233 213 / .76));
-    font-size: 1rem;
+    font-size: .8125rem;
     line-height: 1.4;
-    pointer-events: none;
   }
-  .enquiry-field:not(.enquiry-field-labelled):has(> :is(input, textarea):is(:focus, :not(:placeholder-shown)), > select:valid) label {
-    inset-block-start: .42rem;
-    font-size: .75rem;
-  }
-  .enquiry-field.select-field:not(.enquiry-field-labelled):has(> select:invalid) label { opacity: 0; }
   .enquiry-field label span {
     margin-inline-start: .23rem;
     color: var(--field-hint, rgb(244 233 213 / .58));
-    font-size: .8em;
+    font-size: .75rem;
   }
   .enquiry-field :is(input, select, textarea) {
     min-width: 0;
-    min-height: 3.45rem;
-    padding: 1.35rem .94rem .48rem;
+    min-height: 3.125rem;
+    padding: .85rem 1rem;
     border: 1px solid var(--field-border, transparent);
-    border-radius: .55rem;
+    border-radius: .35rem;
     background-color: var(--field-background, #222525);
     color: var(--color-ivory);
     font-size: 1rem;
@@ -127,46 +118,23 @@ const groups = [
     cursor: pointer;
   }
   .enquiry-field select:invalid {
-    padding-block: .86rem;
     color: var(--field-label, rgb(244 233 213 / .76));
   }
-  .enquiry-field :is(input, textarea)::placeholder { color: transparent; }
-  .enquiry-field :is(input, textarea):focus::placeholder { color: var(--field-hint, rgb(244 233 213 / .58)); }
+  .enquiry-field :is(input, textarea)::placeholder { color: var(--field-hint, rgb(244 233 213 / .58)); }
   .enquiry-field select option { color: var(--color-ivory); }
-  .enquiry-field textarea { min-height: 6.25rem; resize: none; }
+  .enquiry-field textarea { min-height: 7.5rem; resize: none; }
   .enquiry-field :is(input, select, textarea):hover { background-color: var(--field-hover-background, #282b2b); }
   .enquiry-field :is(input, select, textarea):focus { outline: none; }
-  .enquiry-field :is(input, select, textarea):focus-visible { border-color: var(--field-focus-border, rgb(244 233 213 / .42)); }
+  .enquiry-field :is(input, select, textarea):focus-visible {
+    border-color: var(--field-focus-border, transparent);
+    outline: 2px solid var(--color-peach);
+    outline-offset: 3px;
+  }
   .enquiry-field [aria-invalid="true"] { border-color: var(--color-peach); }
   .enquiry-field [data-field-error] {
     color: var(--color-peach);
     font-size: .82rem;
     line-height: 1.4;
-  }
-
-  .enquiry-group-labelled legend {
-    margin-bottom: .8rem;
-    font-size: 1rem;
-    font-weight: 500;
-    letter-spacing: 0;
-  }
-  .enquiry-field-labelled label {
-    position: static;
-    font-size: .8125rem;
-    line-height: 1.4;
-    pointer-events: auto;
-  }
-  .enquiry-field-labelled label span { font-size: .75rem; }
-  .enquiry-field-labelled :is(input, select, textarea) {
-    min-height: 3.125rem;
-    padding: .85rem 1rem;
-    border-radius: .35rem;
-  }
-  .enquiry-field-labelled textarea { min-height: 7.5rem; }
-  .enquiry-field-labelled :is(input, textarea)::placeholder { color: var(--field-hint); }
-  .enquiry-field-labelled :is(input, select, textarea):focus-visible {
-    outline: 2px solid var(--color-peach);
-    outline-offset: 3px;
   }
 
   @supports (appearance: base-select) and selector(select::picker(select)) {
@@ -192,13 +160,12 @@ const groups = [
     .enquiry-field select::picker(select) {
       margin-block: .4rem;
       padding: .35rem;
-      border: 1px solid var(--field-picker-border, rgb(244 233 213 / .09));
+      border: 0;
       border-radius: .65rem;
       background: var(--field-picker-background, #272a29);
       color: var(--color-ivory);
       box-shadow: var(--field-picker-shadow, 0 .85rem 2rem #0006);
     }
-    .enquiry-field-labelled select::picker(select) { border: 0; }
     .enquiry-field option[value=""] { display: none; }
     .enquiry-field option {
       display: flex;

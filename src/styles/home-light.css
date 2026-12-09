@@ -20,7 +20,6 @@
   --enquiry-submit-hover-background: var(--color-ivory);
   --enquiry-submit-hover-border: transparent;
   --field-picker-background: #fff;
-  --field-picker-border: var(--color-border);
   --field-picker-shadow: 0 .85rem 2rem rgb(41 45 41 / .12);
   --field-option-hover: #f1efe9;
 }
