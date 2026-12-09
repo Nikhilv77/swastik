@@ -1,6 +1,6 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-document.querySelectorAll('.service-list').forEach(list => {
+document.querySelectorAll('.service-list, .services-accordion').forEach(list => {
   const cards = Array.from(list.querySelectorAll<HTMLDetailsElement>('details')).flatMap(details => {
     const summary = details.querySelector('summary');
     const content = details.querySelector<HTMLElement>('.service-description');

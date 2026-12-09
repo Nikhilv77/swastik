@@ -61,17 +61,19 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
             <span>{title}</span>
             <span class="services-scope-indicator" aria-hidden="true"></span>
           </summary>
-          <div class="services-scope-detail">
-            <div>
-              <p>{scope}</p>
-              <p class="services-scope-inputs">{inputs}</p>
+          <div class="service-description">
+            <div class="services-scope-detail">
+              <div>
+                <p>{scope}</p>
+                <p class="services-scope-inputs">{inputs}</p>
+              </div>
+              {scopeImages[title] ? <ServicePhoto src={scopeImages[title]} sizes={scopeSizes} /> : (
+                <picture>
+                  <source type="image/avif" srcset={villaPhoto.avif} />
+                  <img src={villaPhoto.webp} width={villaPhoto.width} height={villaPhoto.height} alt="" loading="lazy" decoding="async" />
+                </picture>
+              )}
             </div>
-            {scopeImages[title] ? <ServicePhoto src={scopeImages[title]} sizes={scopeSizes} /> : (
-              <picture>
-                <source type="image/avif" srcset={villaPhoto.avif} />
-                <img src={villaPhoto.webp} width={villaPhoto.width} height={villaPhoto.height} alt="" loading="lazy" decoding="async" />
-              </picture>
-            )}
           </div>
         </details>
       ))}
@@ -134,6 +136,10 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
   </section>
 </Layout>
 
+<script>
+  import '../scripts/service-accordion';
+</script>
+
 <style>
   .services-hero,
   .services-scope,
@@ -144,7 +150,7 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
   }
 
   .services-hero {
-    padding-top: calc(var(--header-height) + clamp(2.5rem, 4.8vw, 5.5rem));
+    padding-top: calc(var(--header-height) + clamp(2.25rem, 3vw, 3rem));
   }
 
   .services-hero .section-copy {
@@ -154,7 +160,7 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
   }
 
   .services-hero h1 {
-    font-size: clamp(2.5rem, 5.4vw, 6.25rem);
+    font-size: clamp(2.75rem, 4.5vw, 5.125rem);
     line-height: 1.06;
     text-wrap: balance;
   }
@@ -179,7 +185,7 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
   }
 
   .services-hero-photo {
-    margin: clamp(2rem, 3vw, 3.5rem) 0 0;
+    margin: clamp(1.5rem, 2vw, 2rem) 0 0;
   }
 
   .services-hero-photo img {
@@ -196,8 +202,8 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.63fr);
     align-items: start;
-    gap: clamp(2.5rem, 6vw, 7rem);
-    padding-block: clamp(3.6rem, 7vw, 8rem);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    padding-block: clamp(2.25rem, 3vw, 3rem);
   }
 
   .services-scope .section-copy {
@@ -205,7 +211,7 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
   }
 
   :is(.services-scope, .services-coordination, .services-start, .services-enquiry) h2 {
-    font-size: clamp(2.5rem, 4.6vw, 5rem);
+    font-size: clamp(2.5rem, 4.1vw, 4.85rem);
     line-height: 1.05;
   }
 
@@ -236,25 +242,18 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
     font-size: 1rem;
   }
 
-  .services-accordion {
-    border-bottom: 1px solid rgb(244 233 213 / .16);
-  }
-
-  .services-accordion details {
-    border-top: 1px solid rgb(244 233 213 / .16);
-  }
-
   .services-accordion summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.25rem;
-    padding-block: clamp(1rem, 1.7vw, 1.65rem);
+    padding-block: clamp(.85rem, 1.2vw, 1.2rem);
     cursor: pointer;
-    font-size: clamp(1.2rem, 1.85vw, 2rem);
+    font-size: clamp(1.2rem, 1.65vw, 1.75rem);
     font-weight: 450;
     line-height: 1.25;
     letter-spacing: -.035em;
+    list-style: none;
     transition: color 180ms ease;
   }
 
@@ -322,8 +321,8 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
     grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
     grid-template-areas: 'photo copy';
     align-items: center;
-    gap: clamp(2.5rem, 6vw, 7rem);
-    padding-bottom: clamp(3.5rem, 6.5vw, 7.5rem);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    padding-block: clamp(2.25rem, 3vw, 3rem);
   }
 
   .services-coordination .section-copy {
@@ -340,12 +339,12 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
   .services-coordination dl {
     display: grid;
     gap: .32rem;
-    margin: clamp(1.4rem, 2.5vw, 2.5rem) 0 0;
+    margin: clamp(1.25rem, 2vw, 1.75rem) 0 0;
   }
 
   .services-coordination dt {
     font-size: clamp(1.1rem, 1.45vw, 1.4rem);
-    font-weight: 550;
+    font-weight: 500;
     letter-spacing: -.025em;
   }
 
@@ -369,13 +368,13 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
   .services-coordination-photo img {
     width: 100%;
     height: auto;
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 1.4;
     object-fit: cover;
     border-radius: .5rem;
   }
 
   .services-start {
-    padding-bottom: clamp(3.5rem, 6.5vw, 7.5rem);
+    padding-block: clamp(2.25rem, 3vw, 3rem);
   }
 
   .services-start .section-copy {
@@ -385,13 +384,13 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
   .services-start-stages {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.5rem, 5vw, 5rem);
-    margin-top: clamp(1.8rem, 3.5vw, 3.5rem);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    margin-top: clamp(1.5rem, 2vw, 2rem);
   }
 
   .services-start-stages h3 {
     font-size: clamp(1.25rem, 1.85vw, 1.85rem);
-    font-weight: 500;
+    font-weight: 450;
     letter-spacing: -.035em;
     line-height: 1.25;
   }
@@ -406,7 +405,7 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
   }
 
   .services-enquiry {
-    padding-bottom: clamp(3.5rem, 6.5vw, 7rem);
+    padding-block: clamp(2.25rem, 3vw, 3rem) clamp(3rem, 4vw, 4rem);
   }
 
   .services-enquiry .section-copy {
@@ -415,10 +414,8 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
     grid-template-areas: 'title intro' 'title action';
     width: 100%;
     align-items: center;
-    column-gap: clamp(2.5rem, 6vw, 7rem);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
     row-gap: 1.3rem;
-    padding-top: clamp(2.4rem, 4.5vw, 4.75rem);
-    border-top: 1px solid rgb(244 233 213 / .16);
   }
 
   .services-enquiry h2 {
@@ -437,11 +434,6 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
     justify-self: start;
     gap: .55rem;
     margin: 0;
-  }
-
-  .services-enquiry .button:hover {
-    background: var(--color-peach);
-    border-color: var(--color-peach);
   }
 
   @media (max-width: 850px) {
@@ -466,6 +458,8 @@ const scopeSizes = '(max-width: 450px) 88vw, (max-width: 1050px) 27vw, 18vw';
   }
 
   @media (max-width: 760px) {
+    .services-hero { padding-top: calc(var(--header-height) + 2.125rem); }
+    .services-hero h1 { font-size: clamp(2.35rem, 9.9vw, 4.2rem); }
     .services-hero-photo img {
       aspect-ratio: 1.45;
     }

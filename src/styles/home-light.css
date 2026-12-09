@@ -1,4 +1,4 @@
-/* Shared light palette for Home and For Architects, plus homepage scene styling. */
+/* Shared light palette for Home, For Architects and Services, plus homepage scenes. */
 :root[data-theme='light'] {
   color-scheme: light;
   --color-background: #faf9f6;
@@ -105,8 +105,9 @@ html[data-theme='light'] .button:hover {
 
 html[data-theme='light'] .button.button-filled { border-color: transparent; }
 
-html[data-theme='light'] .site-header .button-filled:hover {
+html[data-theme='light'] .button.button-filled:hover {
   background: var(--color-ivory);
+  border-color: transparent;
 }
 
 /* Black navigation lettering over the hero. */
