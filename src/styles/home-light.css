@@ -70,11 +70,15 @@ html[data-theme='light'] .button:hover {
 
 html[data-theme='light'] .button.button-filled { border-color: transparent; }
 
+html[data-theme='light'] .site-header .button-filled:hover {
+  background: var(--color-ivory);
+}
+
 /* Light lettering and a small dark shadow keep links readable over the roof. */
 @media (min-width: 1051px) {
   html[data-theme='light'] .site-header:not(.is-scrolled) .desktop-navigation > a {
     color: #fffdf6;
-    font-weight: 600;
+    font-weight: 450;
     text-shadow: 0 1px 3px rgb(15 20 15 / .85), 0 0 10px rgb(15 20 15 / .4);
   }
 
