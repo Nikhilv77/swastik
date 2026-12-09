@@ -67,3 +67,4 @@ process.stdout.write(`Prepared transparent wordmark (${info.width}×${info.heigh
 
 if (!selected.size || selected.has('opening')) await import('./prepare-opening-scenes.mjs');
 if (!selected.size || selected.has('transition')) await import('./prepare-transition.mjs');
+if (!selected.size || selected.has('brand') || selected.has('favicons')) await import('./prepare-favicons.mjs');

@@ -109,16 +109,15 @@ html[data-theme='light'] .button.button-filled:hover {
   border-color: transparent;
 }
 
-/* Black navigation lettering over the hero. */
+/* Regular black links without underlines at the top of the page. */
 @media (min-width: 1051px) {
   html[data-theme='light'] .site-header:not(.is-scrolled) .desktop-navigation > a {
     color: #000;
-    font-weight: 450;
+    font-weight: 400;
   }
 
   html[data-theme='light'] .site-header:not(.is-scrolled) .desktop-navigation > a::after {
-    height: 2px;
-    background: currentColor;
+    display: none;
   }
 }
 
