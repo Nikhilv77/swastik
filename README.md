@@ -67,6 +67,16 @@ Astro routes live in `src/pages/` and shared route paths in `src/data/routes.ts`
 
 Projects can also load published entries from the optional [Swastik content editor](cms/README.md). The Projects index and detail routes read current content when requested. The original Courtyard House gallery works with or without a CMS connection.
 
+## Deploy to Vercel
+
+Import this repository with the project root set to the repository root, the Astro framework preset and Node.js 24.x. Use `npm run build` and leave the Output Directory override disabled. `vercel.json` selects Astro, and `astro.config.mjs` selects the Vercel adapter when Vercel sets `VERCEL=1`. The adapter writes static pages and server functions to `.vercel/output`; local builds retain the standalone Node adapter.
+
+Push changes to `main` to deploy. Redeploying an older commit will not include local configuration changes. The Projects pages and enquiry API need server functions, so uploading only the static files is insufficient.
+
+To verify the Vercel output locally, run `VERCEL=1 npm run build`. It should generate `.vercel/output/static/index.html`, `.vercel/output/config.json` and `.vercel/output/functions/`.
+
+Set the contact and SMTP environment variables described below in Vercel before building if those features should be enabled. Without SMTP configuration, enquiry submission remains disabled. Set `SWASTIK_SITE_HOST=swastik-pied.vercel.app` for the current production hostname; update it if the public hostname changes. The optional CMS must have a deployed, reachable URL to serve published projects.
+
 ## Enquiries
 
 - With `npm run dev`, send dummy enquiries from Contact or For Architects. Preview messages are stored in the ignored `.local/enquiries/` folder. The WhatsApp preview shows what the link would prefill.
