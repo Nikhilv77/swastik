@@ -98,10 +98,10 @@ html[data-theme='light'] .value-mark::after {
 html[data-theme='light'] .process-step-number::after { background: #b9967d; }
 
 /* Keep the service photographs clear, with a solid caption instead of a wash. */
+html[data-theme='light'] .service-list summary { overflow: clip; }
 html[data-theme='light'] .service-list summary::after { display: none; }
 html[data-theme='light'] .service-label {
   background: var(--color-background);
-  border-radius: 0 0 .4rem .4rem;
   text-shadow: none;
 }
 
