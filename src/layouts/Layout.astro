@@ -12,10 +12,13 @@ import '../styles/transition.css';
 import '../styles/intro.css';
 import '../styles/text-reveal.css';
 import '../styles/home-light.css';
+import '../styles/dialogs.css';
+import '../styles/scrollbars.css';
 import Intro from '../components/Intro.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
+import Modal from '../components/Modal.astro';
 import openingScenes from '../data/opening-scenes.json';
 import { isCurrentRoute, routes } from '../data/routes';
 interface Props {
@@ -85,12 +88,11 @@ const mobileSrcset = mobileVariants.map((image) => `${image.avif} ${image.width}
     <Footer />
     {floatingWhatsApp && <WhatsAppLink floating message="Hello Swastik, I’d like to discuss an execution project." />}
     {import.meta.env.DEV && (
-      <dialog class="dialog" id="whatsapp-preview" aria-labelledby="whatsapp-preview-title">
-        <button class="dialog-close" type="button" aria-label="Close WhatsApp preview" data-close-dialog>×</button>
-        <h2 id="whatsapp-preview-title">WhatsApp preview</h2>
+      <Modal class="whatsapp-dialog" id="whatsapp-preview" labelledby="whatsapp-preview-title" closeLabel="Close WhatsApp preview">
+        <h2 id="whatsapp-preview-title">WhatsApp <em>preview.</em></h2>
         <p>The sample recipient is +1 202 555 0142. This preview stays on the website.</p>
         <p class="form-message" data-whatsapp-message></p>
-      </dialog>
+      </Modal>
     )}
     <script>
       import '../scripts/intro';

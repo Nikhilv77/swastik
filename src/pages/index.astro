@@ -7,6 +7,7 @@ import HomeValues from '../components/HomeValues.astro';
 import ProjectBriefForm from '../components/ProjectBriefForm.astro';
 import ProjectGallery from '../components/ProjectGallery.astro';
 import ServicePhoto from '../components/ServicePhoto.astro';
+import Modal from '../components/Modal.astro';
 import { routes } from '../data/routes';
 import { services, process } from '../data/site';
 import sceneImages from '../data/scene-images.json';
@@ -76,12 +77,11 @@ const showLegacyOpening = false;
     </div>
   </section>
 
-  <dialog class="dialog" id="brief-dialog" aria-labelledby="brief-title">
-    <button class="dialog-close" aria-label="Close project brief" data-close-dialog>×</button>
-    <h2 id="brief-title">Tell us about your space.</h2>
-    <p>Prepare a brief to share with your architect or execution partner.</p>
+  <Modal id="brief-dialog" labelledby="brief-title" describedby="brief-description" closeLabel="Close project brief">
+    <h2 id="brief-title">Tell us about your <em>space.</em></h2>
+    <p id="brief-description">Prepare a brief to share with your architect or execution partner.</p>
     <ProjectBriefForm />
-  </dialog>
+  </Modal>
 </Layout>
 
 <script>

@@ -1,0 +1,13 @@
+html { scrollbar-gutter: stable; }
+* { scrollbar-width: thin; scrollbar-color: #b6ada0 transparent; }
+@supports selector(::-webkit-scrollbar) {
+  * { scrollbar-width: auto; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 99px; background: #b6ada0; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: #968877; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+}
+@media (forced-colors: active) {
+  * { scrollbar-color: auto; }
+}

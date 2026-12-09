@@ -1,0 +1,16 @@
+---
+interface Props {
+  id: string;
+  labelledby: string;
+  describedby?: string;
+  closeLabel: string;
+  class?: string;
+}
+const { id, labelledby, describedby, closeLabel, class: className } = Astro.props;
+---
+<dialog {id} class:list={['dialog', className]} aria-labelledby={labelledby} aria-describedby={describedby}>
+  <button class="dialog-close" type="button" aria-label={closeLabel} data-close-dialog>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+  </button>
+  <div class="dialog-content" tabindex="-1"><slot /></div>
+</dialog>

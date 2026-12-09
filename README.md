@@ -19,6 +19,8 @@ All seven public pages share the off-white palette in `src/styles/home-light.css
 
 Unscrolled desktop navigation uses regular-weight black text without an underline, including on hover. Scrolled navigation retains its active-link underline. Tab, search and Apple touch icons use the black logo on off-white. Rebuild them with `node scripts/prepare-favicons.mjs` from the preserved logo mask in `assets/brand/favicon-master.png`; the main asset script also includes them in `brand` and `favicons` builds.
 
+Brief, project-image and WhatsApp preview dialogs share `src/components/Modal.astro` and `src/styles/dialogs.css`: rounded borderless shells, a fixed close button, an independently scrolling body and soft borderless controls. `src/scripts/dialogs.ts` animates entry and dismissal, including Escape and outside clicks, while retaining native dialog focus management and reduced-motion support. `src/styles/scrollbars.css` supplies slim rounded scrollbars and a stable page gutter.
+
 `src/styles/tokens.css` controls the palette, typography, margins and dark overlay. Change `--overlay-color`, `--overlay-opacity`, `--overlay-mid-opacity` and `--overlay-width` to tune the fade. `--overlay-softness` defaults to `0px`. Phone-specific overlay rules live in `src/styles/mobile.css`.
 
 The source images retain natural architectural shadows. Artificial shading is applied only by CSS. Set `--overlay-strength: 0` to disable the entire overlay without changing an image.

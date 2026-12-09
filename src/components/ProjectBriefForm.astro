@@ -22,7 +22,7 @@ const preview = import.meta.env.DEV;
         <button class="text-link" type="button" data-download-brief disabled>Download brief</button>
       </div>
     </>
-    : <button class="button" type="submit" disabled>Download project brief</button>}
+    : <button class="button button-filled" type="submit" disabled>Download project brief</button>}
   <noscript><p class="form-message">Enable JavaScript to use the project brief form.</p></noscript>
 </form>
 <p class="form-message" id="brief-message" role="status">{includeContact ? '' : 'Your brief downloads to your device so you can share it when you’re ready.'}</p>

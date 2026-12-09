@@ -1,6 +1,7 @@
 ---
 import { routes } from '../data/routes';
 import { projectViews } from '../data/site';
+import Modal from './Modal.astro';
 
 interface Props {
   localBrief?: boolean;
@@ -33,9 +34,8 @@ const isGrid = layout === 'grid';
   </div>}
 </div>
 
-<dialog class="dialog project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
-  <button class="dialog-close" aria-label="Close project" data-close-dialog>×</button>
-  <h2 id="project-dialog-title">The Courtyard House</h2>
+<Modal class="project-dialog" id="project-dialog" labelledby="project-dialog-title" closeLabel="Close project">
+  <h2 id="project-dialog-title">The <em>Courtyard House.</em></h2>
   <p data-project-view></p>
   <picture>
     <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 5rem), min(calc(94vw - 5rem), 60rem)" data-project-source />
@@ -43,9 +43,9 @@ const isGrid = layout === 'grid';
   </picture>
   <p class="project-note">An architectural design concept created for Swastik.</p>
   {localBrief
-    ? <button class="button" data-project-brief>Start with your vision</button>
+    ? <button class="button button-filled" data-project-brief>Start with your vision</button>
     : <a class="button button-filled" href={routes.contact}>Discuss a project</a>}
-</dialog>
+</Modal>
 
 <style>
   .project-view-grid {

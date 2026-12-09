@@ -80,15 +80,6 @@
 .contact-section > .scene picture { width: min(76%, calc(var(--scene-section-height, var(--compact-section-height)) * var(--scene-aspect-ratio))); }
 .contact-section > .scene img { object-position: 60% top; }
 .contact-section .button { padding: .85rem 2rem; min-height: 3.25rem; font-size: 1.0625rem; }
-.dialog { width: min(94vw, 42rem); max-height: 90svh; padding: 2.5rem; border: 1px solid rgb(244 233 213 / .2); color: var(--color-ivory); background: #1d2324; border-radius: .35rem; }
-.dialog::backdrop { background: rgb(0 0 0 / .7); backdrop-filter: blur(8px); }
-.dialog h2 { margin-bottom: 1rem; padding-right: 2rem; font-size: 2rem; line-height: 1.2; font-weight: 300; }
-.dialog p { color: var(--color-muted); font-size: 1rem; line-height: 1.6; }
-.dialog-close { position: absolute; right: 1rem; top: 1rem; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid rgb(244 233 213 / .2); border-radius: 50%; background: transparent; font-size: 1.5rem; }
-.dialog .button { margin-top: 1.5rem; }
-.project-dialog { width: min(94vw, 65rem); }
-.project-dialog img { margin-top: 2rem; width: 100%; height: auto; border-radius: .2rem; }
-.project-dialog .project-note { margin-top: 1rem; font-size: .875rem; }
 .brief-form { display: grid; gap: 1.2rem; margin-top: 1.75rem; }
 .brief-form label { display: grid; gap: .5rem; font-size: .9375rem; }
 .brief-form input, .brief-form textarea, .brief-form select { min-width: 0; width: 100%; padding: .75rem; border: 1px solid rgb(244 233 213 / .25); border-radius: .2rem; background: #14191a; color: var(--color-ivory); font-size: 1rem; }

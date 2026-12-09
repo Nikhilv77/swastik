@@ -96,9 +96,6 @@
   .process-mobile-list h3 { font-size: 1.0625rem; font-weight: 400; }
   .process-mobile-list p { margin-top: .4rem; font-size: .9375rem; line-height: 1.45; }
 
-  .dialog { width: calc(100% - 2.5rem); max-height: calc(100dvh - 2rem); padding: 3.5rem 1.25rem 1.5rem; }
-  .dialog h2 { font-size: 1.75rem; }
-  .dialog-close { top: .75rem; right: .75rem; }
   .brief-form .button { width: 100%; min-height: 3rem; }
 }
 

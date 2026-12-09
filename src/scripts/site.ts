@@ -1,4 +1,5 @@
 import { projectViews } from '../data/site';
+import { showDialog, closeDialog } from './dialogs';
 
 const header = document.querySelector<HTMLElement>('[data-header]');
 const mobileMenu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
@@ -51,17 +52,7 @@ window.addEventListener('pageshow', updateScroll);
 updateScroll();
 
 const dialog = (id: string) => document.getElementById(id) as HTMLDialogElement;
-const show = (id: string) => { closeMenu(); dialog(id).showModal(); };
-document.querySelectorAll<HTMLElement>('[data-close-dialog]').forEach((button) => {
-  button.addEventListener('click', () => button.closest('dialog')?.close());
-});
-document.querySelectorAll('dialog').forEach((element) => {
-  element.addEventListener('click', (event) => {
-    if (event.target !== element) return;
-    const rect = element.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) element.close();
-  });
-});
+const show = (id: string) => { closeMenu(); showDialog(id); };
 document.querySelectorAll('[data-open-brief]').forEach((button) => button.addEventListener('click', () => show('brief-dialog')));
 const whatsappMessage = document.querySelector('[data-whatsapp-message]');
 if (whatsappMessage) {
@@ -89,7 +80,9 @@ document.querySelectorAll<HTMLButtonElement>('[data-open-project]').forEach((but
     show('project-dialog');
   });
 });
-document.querySelector('[data-project-brief]')?.addEventListener('click', () => { dialog('project-dialog').close(); show('brief-dialog'); });
+document.querySelector('[data-project-brief]')?.addEventListener('click', async () => {
+  if (await closeDialog(dialog('project-dialog'))) show('brief-dialog');
+});
 
 const gallery = document.querySelector('[data-gallery]');
 const track = gallery?.querySelector<HTMLElement>('.project-list');
