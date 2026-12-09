@@ -36,7 +36,7 @@ const showLegacyOpening = false;
               <ServicePhoto src={service.image} sizes="(max-width: 760px) 44vw, 18vw" />
               <span class="service-label">{service.title}<span class="service-toggle" aria-hidden="true"></span></span>
             </summary>
-            <p>{service.description}</p>
+            <div class="service-description"><p>{service.description}</p></div>
           </details>
         </li>
       ))}
@@ -83,3 +83,7 @@ const showLegacyOpening = false;
     <ProjectBriefForm />
   </dialog>
 </Layout>
+
+<script>
+  import '../scripts/service-accordion';
+</script>

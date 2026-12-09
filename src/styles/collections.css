@@ -137,6 +137,7 @@
 }
 
 .service-list :is(summary:hover, details[open] > summary) .service-label { color: var(--color-peach); }
+.service-description { display: flow-root; overflow: hidden; }
 .service-list details p { margin-top: .8rem; font-size: .9375rem; line-height: 1.6; color: var(--color-muted); }
 .service-toggle { position: relative; flex: 0 0 .75rem; height: .75rem; margin-bottom: .2rem; }
 .service-toggle::before,
