@@ -1,5 +1,6 @@
 ---
 import OpeningScene from './OpeningScene.astro';
+import HomeValues from './HomeValues.astro';
 import openingScenes from '../data/opening-scenes.json';
 import sceneImages from '../data/scene-images.json';
 import { routes } from '../data/routes';
@@ -24,6 +25,8 @@ const pavilionWebp = pavilion.map(({ webp, width }) => `${webp} ${width}w`).join
     </div>
   </div>
 </section>
+
+<HomeValues />
 
 <section class="home-approach" id="why-swastik" aria-labelledby="why-title" data-section>
   <div class="section-copy">
@@ -119,7 +122,6 @@ const pavilionWebp = pavilion.map(({ webp, width }) => `${webp} ${width}w`).join
     align-items: center;
     gap: clamp(2rem, 6vw, 7rem);
   }
-  .home-hero + .home-approach { padding-top: clamp(1.75rem, 2.75vw, 3.25rem); }
 
   .home-approach .section-copy { grid-area: copy; }
   .home-approach .section-copy > .text-link { margin-top: 1.25rem; }
