@@ -107,12 +107,18 @@ html[data-theme='light'] .service-label {
   text-shadow: none;
 }
 
-html[data-theme='light'] .process-photo::after,
 html[data-theme='light'] .contact-section .scene-underlay,
 html[data-theme='light'] .contact-section .scene-overlay,
 html[data-theme='light'] .contact-section > .scene::after { display: none; }
 
-html[data-theme='light'] .contact-section .scene > picture { mask-image: none; }
+/* Feather only the image edge; the rest of each photograph stays clear. */
+html[data-theme='light'] .process-photo::after {
+  background: linear-gradient(90deg, transparent 92%, rgb(var(--overlay-color) / .28) 97%, var(--color-background));
+}
+
+html[data-theme='light'] .contact-section .scene > picture {
+  mask-image: linear-gradient(90deg, transparent, #000 8%);
+}
 html[data-theme='light'] .contact-section .section-copy { width: 40%; }
 
 html[data-theme='light'] .dialog {
@@ -139,7 +145,7 @@ html[data-theme='light'][data-intro] .brand-intro {
 }
 
 @media (min-width: 761px) {
-  /* Separate copy and photograph so neither needs a fade for readability. */
+  /* Keep copy separate so the small edge fade is purely decorative. */
   html[data-theme='light'] .contact-section .scene > picture { width: 54%; }
 
   html[data-theme='light'] .home-hero::before {
@@ -154,6 +160,14 @@ html[data-theme='light'][data-intro] .brand-intro {
 }
 
 @media (max-width: 760px) {
+  html[data-theme='light'] .process-photo::after {
+    background: linear-gradient(180deg, transparent 92%, rgb(var(--overlay-color) / .28) 97%, var(--color-background));
+  }
+
+  html[data-theme='light'] .contact-section .scene > picture {
+    mask-image: linear-gradient(180deg, transparent, #000 8%);
+  }
+
   html[data-theme='light'] .contact-section {
     display: grid;
     min-height: 0;
