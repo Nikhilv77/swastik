@@ -149,12 +149,13 @@ const commercialSteps = [
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
     grid-template-areas: 'copy photo';
     align-items: center;
-    gap: clamp(2.75rem, 6.4vw, 8rem);
-    padding: calc(var(--header-height) + clamp(2.75rem, 5vw, 5rem)) var(--page-gutter) clamp(2.75rem, 5vw, 5rem);
+    gap: clamp(2.5rem, 4vw, 4.5rem);
+    padding: calc(var(--header-height) + clamp(2.5rem, 3vw, 3rem)) var(--page-gutter) clamp(2rem, 2.5vw, 2.75rem);
   }
   .architects-hero-media {
     grid-area: photo;
-    aspect-ratio: 1.27;
+    aspect-ratio: 1.5;
+    max-height: 32rem;
     overflow: clip;
     border-radius: .25rem;
   }
