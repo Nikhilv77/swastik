@@ -102,7 +102,7 @@ const pavilionWebp = pavilion.map(({ webp, width }) => `${webp} ${width}w`).join
     text-decoration-color: rgb(244 233 213 / .55);
   }
 
-  .home-approach, .home-workflow, .home-project { padding: clamp(2.75rem, 5vw, 5.5rem) var(--page-gutter); }
+  .home-approach, .home-workflow, .home-project { padding: clamp(2.25rem, 3vw, 3rem) var(--page-gutter); }
   :is(.home-approach, .home-workflow, .home-project) .section-copy { width: 100%; }
   :is(.home-approach, .home-workflow, .home-project) h2 { font-size: clamp(2.5rem, 3.6vw, 4.5rem); line-height: 1.08; }
   :is(.home-approach, .home-workflow, .home-project) h2 em { font-size: 1.13em; }
@@ -167,6 +167,7 @@ const pavilionWebp = pavilion.map(({ webp, width }) => `${webp} ${width}w`).join
   .home-project > .text-link { margin-top: 1rem; }
 
   @media (max-width: 760px) {
+    .home-approach, .home-workflow, .home-project { padding-block: 2.75rem; }
     .home-hero {
       min-height: 0;
       padding: 0;
