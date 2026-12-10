@@ -7,3 +7,8 @@ const { class: className } = Astro.props;
 <a class:list={['brand', className]} href={Astro.url.pathname === routes.home ? '#about' : routes.home} aria-label="Swastik Execution Partners — home">
   <BrandLockup />
 </a>
+
+<style>
+  /* Temporarily show just the wordmark in the navbar and footer. */
+  .brand :global(.brand-symbol) { display: none; }
+</style>
