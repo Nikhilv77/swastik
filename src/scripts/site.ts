@@ -71,6 +71,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-open-project]').forEach((but
     const view = projectViews[Number(button.dataset.openProject)];
     if (!view || !projectPhoto || !projectSource || !projectLabel) return;
     const image = view.photo;
+    dialog('project-dialog').style.setProperty('--project-image-ratio', String(image.width / image.height));
     projectPhoto.width = image.width;
     projectPhoto.height = image.height;
     projectPhoto.alt = view.alt;

@@ -5,7 +5,7 @@ body.menu-open, body:has(dialog[open]) { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 button { color: inherit; cursor: pointer; }
-button, summary, a { -webkit-tap-highlight-color: transparent; }
+button, summary, a, input, select, textarea, label, option { -webkit-tap-highlight-color: transparent; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, p { margin: 0; }
 button { border: 0; }
