@@ -1,31 +1,37 @@
-/* Shared light palette and homepage scene styling. */
+/* Shared rich light cream-brown palette for inner pages. */
 :root[data-theme='light'] {
   color-scheme: light;
-  --color-background: #faf9f6;
-  --color-ivory: #292d29;
-  --color-muted: #555c54;
-  --color-peach: #86553b;
-  --color-surface: #f1efe9;
-  --color-border: #d6d8cf;
-  --overlay-color: 250 249 246;
+  --color-background: #dcc7af;
+  --color-ivory: #231811;
+  --color-muted: #4f3d30;
+  --color-peach: #884925;
+  --color-surface: #cfb599;
+  --color-border: #b89c7e;
+  --overlay-color: 220 199 175;
   --overlay-opacity: .92;
   --overlay-mid-opacity: .68;
   --field-label: var(--color-muted);
-  --field-hint: #70766c;
-  --field-background: #f0eee8;
+  --field-hint: #6b5646;
+  --field-background: #d3bca1;
   --field-hover-background: var(--field-background);
   --field-border: transparent;
   --field-focus-border: transparent;
   --enquiry-submit-weight: 500;
   --enquiry-submit-hover-background: var(--color-ivory);
   --enquiry-submit-hover-border: transparent;
-  --field-picker-background: #fff;
-  --field-picker-shadow: 0 .85rem 2rem rgb(41 45 41 / .12);
-  --field-option-hover: #f1efe9;
+  --field-picker-background: #e6d6c3;
+  --field-picker-shadow: 0 .85rem 2rem rgb(35 24 17 / .18);
+  --field-option-hover: #cfb599;
+}
+
+html[data-theme='light'],
+html[data-theme='light'] body {
+  background-color: #dcc7af;
+  color: #231811;
 }
 
 html[data-theme='light'] ::selection {
-  background: #dfc8b7;
+  background: #c5a785;
   color: var(--color-ivory);
 }
 
@@ -36,7 +42,7 @@ html[data-theme='light'] .site-header {
 }
 
 html[data-theme='light'] .site-header.is-scrolled {
-  background: rgb(250 249 246 / .94);
+  background: rgb(220 199 175 / .94);
   border-color: var(--color-border);
 }
 
@@ -45,15 +51,13 @@ html[data-theme='light'] .site-header:has(.mobile-navigation[open]) {
   border-color: var(--color-border);
 }
 
-html[data-theme='light'] .brand-symbol { filter: brightness(0); }
-
 html[data-theme='light'] .mobile-navigation-panel,
 html[data-theme='light'] .mobile-navigation-action {
   border-color: var(--color-border);
 }
 
 html[data-theme='light'] .site-header:has(.mobile-navigation[open])::after {
-  background: rgb(70 74 64 / .2);
+  background: rgb(58 48 40 / .24);
 }
 
 html[data-theme='light'] .scene { background: var(--color-background); }
@@ -107,16 +111,24 @@ html[data-theme='light'] .button.button-filled:hover {
   border-color: transparent;
 }
 
-/* Regular black links without underlines at the top of the page. */
+/* Cream-brown header link contrast with working hover/active underlines. */
 @media (min-width: 1051px) {
   html[data-theme='light'] .site-header:not(.is-scrolled) .desktop-navigation > a {
-    color: #000;
-    font-weight: 400;
+    color: var(--color-ivory);
   }
+}
 
-  html[data-theme='light'] .site-header:not(.is-scrolled) .desktop-navigation > a::after {
-    display: none;
-  }
+html[data-theme='light'] .site-header .header-cta {
+  background: transparent;
+  color: var(--color-ivory);
+  border-color: rgb(35 24 17 / .36);
+  backdrop-filter: blur(8px);
+}
+
+html[data-theme='light'] .site-header .header-cta:hover {
+  background: rgb(35 24 17 / .08);
+  color: var(--color-ivory);
+  border-color: var(--color-peach);
 }
 
 html[data-theme='light'] .text-link { border-color: currentColor; }
@@ -152,7 +164,7 @@ html[data-theme='light'] .contact-section .scene > picture {
 html[data-theme='light'] .contact-section .section-copy { width: 40%; }
 
 html[data-theme='light'] .brief-form select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23292d29' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23231811' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
 html[data-theme='light'] .brief-form select:is(:active, :focus, :open) {

@@ -3,10 +3,14 @@ interface Props { stacked?: boolean; }
 const { stacked = false } = Astro.props;
 ---
 <span class:list={['brand-lockup', { 'brand-lockup-stacked': stacked }]}>
-  <img class="brand-symbol" src="/brand/swastik-mark.webp" alt="" width="164" height="224" decoding="async" />
+  <img class="brand-symbol" src="/brand/swastik-mark.webp" alt="" width="151" height="320" decoding="async" />
   <span class="brand-type">
     <span class="brand-name">Swastik</span>
-    <span class="brand-descriptor">Execution Partners</span>
+    <span class="brand-divider" aria-hidden="true"></span>
+    <span class="brand-descriptor">
+      <span>Execution Partner</span>
+      <span>For Architects</span>
+    </span>
   </span>
 </span>
 
@@ -14,42 +18,99 @@ const { stacked = false } = Astro.props;
   .brand-lockup {
     display: inline-flex;
     align-items: center;
-    gap: var(--brand-gap, .62rem);
+    gap: var(--brand-gap, .65rem);
     color: inherit;
+    font-family: var(--font-sans);
     white-space: nowrap;
   }
 
   .brand-lockup-stacked {
     flex-direction: column;
     text-align: center;
+    gap: var(--brand-gap, 1.15rem);
   }
 
   .brand-symbol {
     flex: none;
     width: auto;
-    height: var(--brand-symbol-height, 2.65rem);
+    height: var(--brand-symbol-height, 2.35rem);
+    object-fit: contain;
   }
 
   .brand-type {
-    display: grid;
-    gap: var(--brand-type-gap, .3rem);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--brand-type-gap, .75rem);
     line-height: 1;
     text-transform: uppercase;
   }
 
+  .brand-lockup-stacked .brand-type {
+    display: grid;
+    justify-items: center;
+    gap: var(--brand-type-gap, .65rem);
+  }
+
   .brand-name {
-    font-family: var(--font-editorial);
-    font-size: calc(var(--brand-name-size, 1rem) * 1.6);
-    font-style: italic;
-    font-weight: 400;
-    line-height: .9;
-    letter-spacing: -.03em;
-    text-transform: none;
+    font-family: var(--font-sans);
+    font-size: var(--brand-name-size, 1.0625rem);
+    font-weight: 300;
+    letter-spacing: .28em;
+    line-height: 1;
+  }
+
+  .brand-divider {
+    width: 1px;
+    height: 1.5rem;
+    background: currentColor;
+    opacity: .26;
+  }
+
+  .brand-lockup-stacked .brand-divider {
+    display: none;
   }
 
   .brand-descriptor {
-    font-size: var(--brand-descriptor-size, .5625rem);
-    font-weight: 500;
+    display: grid;
+    gap: .22rem;
+    font-family: var(--font-sans);
+    font-size: var(--brand-descriptor-size, .52rem);
+    font-weight: 400;
     letter-spacing: .16em;
+    line-height: 1.15;
+    opacity: .84;
+  }
+
+  .brand-lockup-stacked .brand-descriptor {
+    gap: .36rem;
+    font-size: var(--brand-descriptor-size, .75rem);
+    letter-spacing: .24em;
+  }
+
+  @media (max-width: 1220px) {
+    .brand-lockup:not(.brand-lockup-stacked) .brand-divider,
+    .brand-lockup:not(.brand-lockup-stacked) .brand-descriptor {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1050px) {
+    .brand-lockup:not(.brand-lockup-stacked) .brand-type {
+      display: grid;
+      gap: .24rem;
+    }
+
+    .brand-lockup:not(.brand-lockup-stacked) .brand-descriptor {
+      display: flex;
+      gap: .35ch;
+      font-size: .48rem;
+      letter-spacing: .12em;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .brand-lockup:not(.brand-lockup-stacked) .brand-descriptor {
+      display: none;
+    }
   }
 </style>

@@ -1,0 +1,246 @@
+{
+  "hero": [
+    {
+      "width": 960,
+      "height": 540,
+      "avif": "/images/redesign/hero-960.avif",
+      "webp": "/images/redesign/hero-960.webp"
+    },
+    {
+      "width": 1440,
+      "height": 810,
+      "avif": "/images/redesign/hero-1440.avif",
+      "webp": "/images/redesign/hero-1440.webp"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "avif": "/images/redesign/hero-1920.avif",
+      "webp": "/images/redesign/hero-1920.webp"
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "avif": "/images/redesign/hero-2560.avif",
+      "webp": "/images/redesign/hero-2560.webp"
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "avif": "/images/redesign/hero-3840.avif",
+      "webp": "/images/redesign/hero-3840.webp"
+    }
+  ],
+  "why": [
+    {
+      "width": 960,
+      "height": 540,
+      "avif": "/images/redesign/why-960.avif",
+      "webp": "/images/redesign/why-960.webp"
+    },
+    {
+      "width": 1440,
+      "height": 810,
+      "avif": "/images/redesign/why-1440.avif",
+      "webp": "/images/redesign/why-1440.webp"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "avif": "/images/redesign/why-1920.avif",
+      "webp": "/images/redesign/why-1920.webp"
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "avif": "/images/redesign/why-2560.avif",
+      "webp": "/images/redesign/why-2560.webp"
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "avif": "/images/redesign/why-3840.avif",
+      "webp": "/images/redesign/why-3840.webp"
+    }
+  ],
+  "services": [
+    {
+      "width": 960,
+      "height": 540,
+      "avif": "/images/redesign/services-960.avif",
+      "webp": "/images/redesign/services-960.webp"
+    },
+    {
+      "width": 1440,
+      "height": 810,
+      "avif": "/images/redesign/services-1440.avif",
+      "webp": "/images/redesign/services-1440.webp"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "avif": "/images/redesign/services-1920.avif",
+      "webp": "/images/redesign/services-1920.webp"
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "avif": "/images/redesign/services-2560.avif",
+      "webp": "/images/redesign/services-2560.webp"
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "avif": "/images/redesign/services-3840.avif",
+      "webp": "/images/redesign/services-3840.webp"
+    }
+  ],
+  "process": [
+    {
+      "width": 960,
+      "height": 540,
+      "avif": "/images/redesign/process-960.avif",
+      "webp": "/images/redesign/process-960.webp"
+    },
+    {
+      "width": 1440,
+      "height": 810,
+      "avif": "/images/redesign/process-1440.avif",
+      "webp": "/images/redesign/process-1440.webp"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "avif": "/images/redesign/process-1920.avif",
+      "webp": "/images/redesign/process-1920.webp"
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "avif": "/images/redesign/process-2560.avif",
+      "webp": "/images/redesign/process-2560.webp"
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "avif": "/images/redesign/process-3840.avif",
+      "webp": "/images/redesign/process-3840.webp"
+    }
+  ],
+  "projects": [
+    {
+      "width": 960,
+      "height": 540,
+      "avif": "/images/redesign/projects-960.avif",
+      "webp": "/images/redesign/projects-960.webp"
+    },
+    {
+      "width": 1440,
+      "height": 810,
+      "avif": "/images/redesign/projects-1440.avif",
+      "webp": "/images/redesign/projects-1440.webp"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "avif": "/images/redesign/projects-1920.avif",
+      "webp": "/images/redesign/projects-1920.webp"
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "avif": "/images/redesign/projects-2560.avif",
+      "webp": "/images/redesign/projects-2560.webp"
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "avif": "/images/redesign/projects-3840.avif",
+      "webp": "/images/redesign/projects-3840.webp"
+    }
+  ],
+  "projectsAngle2": [
+    {
+      "width": 960,
+      "height": 540,
+      "avif": "/images/redesign/projectsAngle2-960.avif",
+      "webp": "/images/redesign/projectsAngle2-960.webp"
+    },
+    {
+      "width": 1440,
+      "height": 810,
+      "avif": "/images/redesign/projectsAngle2-1440.avif",
+      "webp": "/images/redesign/projectsAngle2-1440.webp"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "avif": "/images/redesign/projectsAngle2-1920.avif",
+      "webp": "/images/redesign/projectsAngle2-1920.webp"
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "avif": "/images/redesign/projectsAngle2-2560.avif",
+      "webp": "/images/redesign/projectsAngle2-2560.webp"
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "avif": "/images/redesign/projectsAngle2-3840.avif",
+      "webp": "/images/redesign/projectsAngle2-3840.webp"
+    }
+  ],
+  "closing": [
+    {
+      "width": 960,
+      "height": 540,
+      "avif": "/images/redesign/closing-960.avif",
+      "webp": "/images/redesign/closing-960.webp"
+    },
+    {
+      "width": 1440,
+      "height": 810,
+      "avif": "/images/redesign/closing-1440.avif",
+      "webp": "/images/redesign/closing-1440.webp"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "avif": "/images/redesign/closing-1920.avif",
+      "webp": "/images/redesign/closing-1920.webp"
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "avif": "/images/redesign/closing-2560.avif",
+      "webp": "/images/redesign/closing-2560.webp"
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "avif": "/images/redesign/closing-3840.avif",
+      "webp": "/images/redesign/closing-3840.webp"
+    }
+  ],
+  "heroMobile": [
+    {
+      "width": 560,
+      "height": 1148,
+      "avif": "/images/redesign/hero-mobile-560.avif",
+      "webp": "/images/redesign/hero-mobile-560.webp"
+    },
+    {
+      "width": 840,
+      "height": 1722,
+      "avif": "/images/redesign/hero-mobile-840.avif",
+      "webp": "/images/redesign/hero-mobile-840.webp"
+    },
+    {
+      "width": 1120,
+      "height": 2296,
+      "avif": "/images/redesign/hero-mobile-1120.avif",
+      "webp": "/images/redesign/hero-mobile-1120.webp"
+    }
+  ]
+}

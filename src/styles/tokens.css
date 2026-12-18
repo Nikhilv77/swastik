@@ -4,6 +4,11 @@
   --color-ivory: #f4e9d5;
   --color-peach: #efb398;
   --color-muted: #e0d8ca;
+  --color-surface: #232626;
+  --color-border: rgb(244 233 213 / .16);
+  --field-background: #131617;
+  --field-hint: rgb(224 216 202 / .55);
+  --field-picker-shadow: 0 .85rem 2rem rgb(0 0 0 / .45);
   --font-sans: 'Manrope Variable', sans-serif;
   --font-editorial: 'Cormorant Garamond', Georgia, serif;
   --page-gutter: clamp(1.5rem, 7.5vw, 9rem);

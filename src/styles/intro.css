@@ -12,11 +12,11 @@ html[data-intro] .brand-intro {
 }
 .brand-intro:focus { outline: none; }
 .intro-lockup {
-  --brand-symbol-height: clamp(4.5rem, 13vw, 7rem);
-  --brand-gap: clamp(1.1rem, 3vw, 1.5rem);
-  --brand-type-gap: .6rem;
-  --brand-name-size: clamp(1.8rem, 5.7vw, 2.95rem);
-  --brand-descriptor-size: clamp(.65rem, 2.2vw, .81rem);
+  --brand-symbol-height: clamp(6rem, 15vw, 9.25rem);
+  --brand-gap: clamp(1.1rem, 2.8vw, 1.5rem);
+  --brand-type-gap: .85rem;
+  --brand-wordmark-height: clamp(1.5rem, 4.2vw, 2.25rem);
+  --brand-descriptor-size: clamp(.65rem, 1.6vw, .82rem);
 }
 .intro-lockup :is(.brand-symbol, .brand-type) { opacity: 0; }
 html[data-intro='revealing'] .intro-lockup .brand-symbol {

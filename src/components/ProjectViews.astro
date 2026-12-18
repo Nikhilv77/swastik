@@ -22,7 +22,7 @@ const isGrid = layout === 'grid';
               <img src={preview} srcset={`${preview} 640w, ${photo.webp} ${photo.width}w`}
                 {sizes} width={photo.width} height={photo.height} alt="" loading="lazy" decoding="async" />
             </picture>
-            <span class="project-card-caption">{title}{isGrid && <span aria-hidden="true">↗</span>}</span>
+            <span class="project-card-caption">{title}</span>
           </button>
         </li>
       );

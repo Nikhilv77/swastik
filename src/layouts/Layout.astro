@@ -1,6 +1,9 @@
 ---
 import '@fontsource-variable/manrope';
 import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import '@fontsource/cormorant-garamond/300.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/400-italic.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
@@ -19,7 +22,7 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
 import Modal from '../components/Modal.astro';
-import openingScenes from '../data/opening-scenes.json';
+import redesignImages from '../data/redesign-images.json';
 import { isCurrentRoute, routes } from '../data/routes';
 interface Props {
   title?: string;
@@ -32,26 +35,24 @@ const isHome = Astro.url.pathname === routes.home;
 const isProject = isCurrentRoute(Astro.url.pathname, routes.projects)
   || Astro.url.pathname.startsWith(routes.projects)
   || isCurrentRoute(Astro.url.pathname, '/preview/project/');
-const isLightTheme = isHome || isProject || [routes.architects, routes.services, routes.process, routes.about, routes.contact].some(route => isCurrentRoute(Astro.url.pathname, route));
+const isLightTheme = isProject || [routes.architects, routes.services, routes.process, routes.about, routes.contact].some(route => isCurrentRoute(Astro.url.pathname, route));
 const {
-  title = 'Swastik — Execution Partners',
+  title = 'Swastik | Execution Partner for Architects',
   description = 'Execution partner for leading architects. From drawings to extraordinary spaces, with precision, transparency and on-site ownership.',
   contactHref = routes.contact,
   floatingWhatsApp = false,
-  legacyOpening = false,
 } = Astro.props;
-const desktopOpening = openingScenes.hero.desktop.at(-1)!;
-const mobileVariants = legacyOpening ? openingScenes.hero.mobile : openingScenes.hero.mobileLandscape;
-const mobileOpening = mobileVariants.at(-1)!;
-const desktopSrcset = openingScenes.hero.desktop.map((image) => `${image.avif} ${image.width}w`).join(', ');
-const mobileSrcset = mobileVariants.map((image) => `${image.avif} ${image.width}w`).join(', ');
+const heroPreload = redesignImages.hero.at(-1)!;
+const heroPreloadSrcset = redesignImages.hero.map((image) => `${image.avif} ${image.width}w`).join(', ');
+const heroMobilePreload = redesignImages.heroMobile.at(-1)!;
+const heroMobilePreloadSrcset = redesignImages.heroMobile.map((image) => `${image.avif} ${image.width}w`).join(', ');
 ---
 <!doctype html>
 <html lang="en" data-theme={isLightTheme ? 'light' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content={isLightTheme ? '#faf9f6' : '#191b1b'} />
+    <meta name="theme-color" content={isLightTheme ? '#dcc7af' : '#191b1b'} />
     {isHome && <script is:inline>
       (() => {
         try {
@@ -68,16 +69,18 @@ const mobileSrcset = mobileVariants.map((image) => `${image.avif} ${image.width}
     </script>}
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content={isHome ? 'Swastik — From drawings to extraordinary spaces' : title} />
+    <meta property="og:title" content={isHome ? 'Swastik | From drawings to extraordinary spaces' : title} />
     <meta property="og:description" content={isHome ? 'Thoughtful execution. Lasting spaces.' : description} />
     <meta property="og:type" content="website" />
     <link rel="icon" href="/favicon.ico?v=light" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon-96.png?v=light" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=light" sizes="180x180" />
-    {isHome && <>
-      <link rel="preload" as="image" type="image/avif" media="(width > 760px)" href={desktopOpening.avif} imagesrcset={desktopSrcset} imagesizes="100vw" fetchpriority="high" />
-      <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" href={mobileOpening.avif} imagesrcset={mobileSrcset} imagesizes="100vw" fetchpriority="high" />
-    </>}
+    {isHome && (
+      <>
+        <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" href={heroPreload.avif} imagesrcset={heroPreloadSrcset} imagesizes="100vw" fetchpriority="high" />
+        <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" href={heroMobilePreload.avif} imagesrcset={heroMobilePreloadSrcset} imagesizes="100vw" fetchpriority="high" />
+      </>
+    )}
     <link rel="preload" as="font" type="font/woff2" href={manropeLatin} crossorigin="anonymous" />
   </head>
   <body>
