@@ -18,7 +18,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
   document.querySelectorAll<HTMLImageElement>('main img').forEach(image => {
     // These layers already follow scroll position or slide changes via GSAP.
-    if (image.closest('.rd-hero-stage, .rd-backdrop, .rd-projects-slide, [data-phase-plate], dialog')) return;
+    if (image.closest('.rd-hero-stage, .rd-backdrop, .rd-projects-slide, .challenge-track, [data-phase-plate], dialog')) return;
     const ready = () => image.classList.add('photo-loaded');
     if (image.complete) ready();
     else image.addEventListener('load', ready, { once: true });

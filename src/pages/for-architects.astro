@@ -24,11 +24,11 @@ const serviceAreas = sharedSettings.serviceAreas.map(area => area.name);
 const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(serviceAreas);
 
 const challenges = [
-  { title: copy.challengeTitle1, detail: copy.challengeDetail1, photo: siteCall, icon: 'M3 4h18v13H9l-6 4z M7 9h10 M7 13h6' },
-  { title: copy.challengeTitle2, detail: copy.challengeDetail2, photo: unfinishedSite, icon: 'M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4 M8 15l3 3 5-5' },
-  { title: copy.challengeTitle3, detail: copy.challengeDetail3, photo: clientDiscussion, icon: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21a7 7 0 0 1 14 0 M16 4a4 4 0 0 1 0 7 M17 15q5 1 5 6' },
-  { title: copy.challengeTitle4, detail: copy.challengeDetail4, photo: finishSample, icon: 'M3 3h13v10H7l-4 3z M19 8h2v13l-4-3h-7v-2' },
-  { title: copy.challengeTitle5, detail: copy.challengeDetail5, photo: tileAlignment, icon: 'M12 2l10 5-10 5L2 7z M2 12l10 5 10-5 M2 17l10 5 10-5' },
+  { title: copy.challengeTitle1, detail: copy.challengeDetail1, photo: siteCall },
+  { title: copy.challengeTitle2, detail: copy.challengeDetail2, photo: unfinishedSite },
+  { title: copy.challengeTitle3, detail: copy.challengeDetail3, photo: clientDiscussion },
+  { title: copy.challengeTitle4, detail: copy.challengeDetail4, photo: finishSample },
+  { title: copy.challengeTitle5, detail: copy.challengeDetail5, photo: tileAlignment },
 ];
 
 const weeklyReport = [
@@ -77,39 +77,19 @@ const commercialSteps = [
       <h2 id="challenges-title"><span>{copy.challengeHeading}</span> <span><em>{copy.challengeEmphasis}</em></span></h2>
     </div>
     <div class="challenge-stage" role="group" aria-roledescription="carousel" aria-labelledby="challenges-title">
-      <div class="challenge-slider" tabindex="0" aria-label="Browse challenges">
-        <ol id="challenge-list" class="swiper-wrapper" role="list">
-          {challenges.map(({ title, detail, icon, photo }, index) => (
-            <li class="swiper-slide">
-              <CmsPicture src={photo} alt="" widths={[480, 800, 1200, 1440]} sizes="(max-width: 759px) 90vw, 47vw"
+      <div class="challenge-slider" tabindex="0" aria-label="Browse challenges. Press Space to pause or resume scrolling.">
+        <ol id="challenge-list" class="challenge-track" role="list">
+          {challenges.map(({ title, detail, photo }) => (
+            <li>
+              <CmsPicture src={photo} alt="" widths={[480, 800, 1200, 1440]} sizes="(max-width: 1000px) 82vw, 36vw"
                 formats={['avif']} fallbackFormat="webp" loading="lazy" />
               <div class="challenge-copy">
-                <div class="challenge-marker" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d={icon} /></svg>
-                  {String(index + 1).padStart(2, '0')} / {String(challenges.length).padStart(2, '0')}
-                </div>
                 <h3>{title}</h3>
                 <p>{detail}</p>
               </div>
             </li>
           ))}
         </ol>
-      </div>
-      <div class="challenge-controls" hidden>
-        {['Previous', 'Next'].map(direction => (
-          <button type="button" aria-label={direction + ' challenge'} aria-controls="challenge-list">
-            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M3 12h18m-7-7 7 7-7 7" />
-            </svg>
-          </button>
-        ))}
-        <div class="challenge-progress" aria-hidden="true"><span></span></div>
-        <button class="playback" type="button" aria-label="Pause slideshow" aria-controls="challenge-list">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M6 4h4v16H6zm8 0h4v16h-4z" />
-            <path d="M6 3v18l15-9z" />
-          </svg>
-        </button>
       </div>
     </div>
   </section>
@@ -204,69 +184,104 @@ const commercialSteps = [
 </Layout>
 
 <script>
-  import Swiper from 'swiper';
-
-  import { Autoplay, EffectFade } from 'swiper/modules';
-  import 'swiper/css/effect-fade';
-
   const slider = document.querySelector<HTMLElement>('.challenge-slider')!;
-  const controls = document.querySelector<HTMLElement>('.challenge-controls')!;
-  const previous = controls.querySelector<HTMLButtonElement>('button:first-of-type')!;
-  const next = controls.querySelector<HTMLButtonElement>('button:nth-of-type(2)')!;
-  const playback = controls.querySelector<HTMLButtonElement>('.playback')!;
-  const progress = controls.querySelector<HTMLElement>('.challenge-progress span')!;
+  const track = slider.querySelector('ol')!;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const count = track.children.length;
+  // Repeat the sequence once so the wrap always has identical content in view.
+  for (const item of Array.from(track.children)) {
+    const copy = item.cloneNode(true) as HTMLElement;
+    copy.setAttribute('aria-hidden', 'true');
+    track.append(copy);
+  }
+
   let playing = !motion.matches;
   let visible = false;
+  let dragging = false;
+  let lastX = 0;
+  let position = 0;
+  let target: number | null = null;
+  let frame = 0;
+  let previousTime = 0;
+  let step = 0;
 
-  function update(swiper: Swiper) {
-    swiper.slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== swiper.activeIndex)));
-    progress.style.width = (swiper.activeIndex + 1) / swiper.slides.length * 100 + '%';
+  function draw() {
+    const offset = ((position % count) + count) % count;
+    track.style.transform = 'translate3d(' + (-offset * step) + 'px,0,0)';
   }
 
-  const carousel = new Swiper(slider, {
-    modules: [Autoplay, EffectFade],
-    effect: 'fade',
-    fadeEffect: { crossFade: true },
-    rewind: true,
-    autoplay: { delay: 6500, disableOnInteraction: false },
-    speed: motion.matches ? 0 : 750,
-    grabCursor: true,
-    on: { init: update, slideChange: update },
-  });
-
-  function syncPlayback() {
-    if (visible && playing) carousel.autoplay.start();
-    else carousel.autoplay.stop();
-    playback.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
-    playback.classList.toggle('paused', !playing);
-    slider.setAttribute('aria-live', playing ? 'off' : 'polite');
+  function tick(time: number) {
+    frame = 0;
+    const seconds = Math.min(time - previousTime, 50) / 1000;
+    previousTime = time;
+    if (target !== null) {
+      position += (target - position) * (1 - Math.exp(-10 * seconds));
+      if (motion.matches || Math.abs(target - position) < .001) {
+        position = target;
+        target = null;
+      }
+    } else {
+      position += seconds / (slider.clientWidth < 760 ? 20 : 23);
+    }
+    draw();
+    schedule(time);
   }
 
-  controls.hidden = false;
-  syncPlayback();
-  new IntersectionObserver(([entry]) => {
-    visible = entry!.intersectionRatio >= .25;
-    syncPlayback();
-  }, { threshold: .25 }).observe(slider);
-  motion.addEventListener('change', () => {
-    carousel.params.speed = motion.matches ? 0 : 750;
-    playing = !motion.matches;
-    syncPlayback();
-  });
-  playback.onclick = () => {
-    playing = !playing;
-    syncPlayback();
-  };
-  previous.onclick = () => carousel.slidePrev();
-  next.onclick = () => carousel.slideNext();
+  function schedule(start = performance.now()) {
+    if (!visible || dragging || (!playing && target === null)) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    } else if (!frame) {
+      previousTime = start;
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  function setPlaying(value: boolean) {
+    playing = value;
+    schedule();
+  }
+
+  function move(direction: number) {
+    target = Math.round(target ?? position) + direction;
+    schedule();
+  }
+
+  slider.classList.add('running');
+  setPlaying(playing);
+  new ResizeObserver(() => {
+    step = track.children[1]!.getBoundingClientRect().left - track.children[0]!.getBoundingClientRect().left;
+    draw();
+  }).observe(slider);
+  new IntersectionObserver(entries => {
+    visible = entries.some(entry => entry.isIntersecting);
+    schedule();
+  }).observe(slider);
+  motion.addEventListener('change', () => setPlaying(!motion.matches));
   slider.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') carousel.slidePrev();
-    else if (event.key === 'ArrowRight') carousel.slideNext();
-    else if (event.key === 'Home') carousel.slideTo(0);
-    else if (event.key === 'End') carousel.slideTo(carousel.slides.length - 1);
+    if (event.key === 'ArrowLeft') move(-1);
+    else if (event.key === 'ArrowRight') move(1);
+    else if (event.key === ' ') setPlaying(!playing);
     else return;
     event.preventDefault();
+  });
+  slider.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    slider.setPointerCapture(event.pointerId);
+    dragging = true;
+    target = null;
+    lastX = event.clientX;
+    schedule();
+  });
+  slider.addEventListener('pointermove', event => {
+    if (!dragging || !slider.hasPointerCapture(event.pointerId) || !step) return;
+    position += (lastX - event.clientX) / step;
+    lastX = event.clientX;
+    draw();
+  });
+  slider.addEventListener('lostpointercapture', () => {
+    dragging = false;
+    schedule();
   });
 </script>
 
@@ -291,7 +306,7 @@ const commercialSteps = [
     padding: clamp(3rem, 5vw, 6rem) var(--page-gutter);
   }
   .challenges .section-copy { width: 100%; }
-  .challenge-label, .challenge-marker {
+  .challenge-label {
     text-transform: uppercase;
     font-size: .75rem;
     font-weight: 600;
@@ -307,28 +322,31 @@ const commercialSteps = [
   .challenges h2 { font-size: clamp(2.4rem, 3.35vw, 4.2rem); line-height: 1.06; text-wrap: balance; }
   .challenges h2 span { display: inline; }
   .challenge-stage { position: relative; min-width: 0; }
-  .challenge-slider { overflow: hidden; touch-action: pan-y pinch-zoom; }
+  .challenge-slider { overflow-x: auto; margin-inline: calc(-1 * var(--page-gutter)); }
+  .challenge-slider.running { overflow: clip; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; }
+  .challenge-slider.running:active { cursor: grabbing; }
+  .challenge-slider :global(img) { pointer-events: none; }
   .challenges ol {
     display: flex;
     margin: 0;
-    padding: 0;
+    padding: 0 var(--page-gutter);
+    gap: max(3rem, var(--page-gutter));
     list-style: none;
   }
   .challenges li {
     display: grid;
-    grid-template-columns: 52% 42%;
+    grid-template-columns: 50% 45%;
     justify-content: space-between;
     align-items: center;
     flex: none;
-    width: 100%;
-    transition-property: opacity;
+    width: min(82%, 76rem);
   }
-  .challenges li :global(picture) { width: 100%; height: 100%; min-height: 20rem; position: relative; overflow: hidden; }
+  .challenges li :global(picture) { width: 100%; height: 100%; min-height: 17rem; position: relative; overflow: hidden; }
   .challenges li :global(picture)::before { content: ''; display: block; aspect-ratio: 1.52; }
   .challenges li :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .challenge-copy { padding-block: 1rem 6rem; }
+  .challenge-copy { padding-block: 1rem; }
   .challenges h3 {
-    font-size: clamp(2rem, 3vw, 3.85rem);
+    font-size: clamp(1.8rem, 2.55vw, 3.25rem);
     font-weight: 400;
     letter-spacing: -.05em;
     line-height: 1.08;
@@ -342,43 +360,11 @@ const commercialSteps = [
     color: var(--color-muted);
     text-wrap: pretty;
   }
-  .challenge-controls {
-    position: absolute;
-    inset: auto 0 1rem 58%;
-    display: flex;
-    align-items: center;
-    gap: .7rem;
-  }
-  .challenge-progress { flex: 1; height: 2px; margin-left: 1rem; background: var(--color-border); }
-  .challenge-progress span {
-    display: block;
-    height: 100%;
-    background: var(--color-peach);
-    transition: width .75s ease;
-  }
-  .challenge-controls button {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    color: var(--color-background);
-    background: var(--color-ivory);
-    transition: background .2s, color .2s;
-  }
-  .challenge-controls button:first-of-type svg { transform: rotate(180deg); }
-  .challenge-controls .playback { color: var(--color-ivory); background: transparent; }
-  .playback.paused path:first-child, .playback:not(.paused) path:last-child { display: none; }
-  @media (hover: hover) {
-    .challenge-controls button:hover { color: var(--color-background); background: var(--color-peach); }
-  }
-  .challenge-slider:not(.swiper-initialized) ol { display: grid; gap: 3rem; }
-  .challenge-slider:not(.swiper-initialized) .challenge-copy { padding-bottom: 0; }
-  @media (max-width: 759px) {
-    .challenges li { grid-template-columns: 100%; grid-template-rows: auto 1fr; align-items: start; }
+  @media (max-width: 1000px) {
+    .challenges ol { gap: max(1.5rem, var(--page-gutter)); }
+    .challenges li { width: min(84%, 27rem); grid-template-columns: 100%; grid-template-rows: auto 1fr; align-items: start; }
     .challenges li :global(picture) { min-height: 0; height: auto; }
     .challenge-copy { padding-block: 1.5rem 0; }
-    .challenge-controls { position: static; margin-top: 1.5rem; }
     .challenges li p { margin-top: .85rem; }
   }
   .partnership {
@@ -449,7 +435,8 @@ const commercialSteps = [
   .scope-items {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     margin: clamp(1.85rem, 3vw, 3.75rem) 0 0;
-    padding: 0;
+    padding: 0 var(--page-gutter);
+    gap: max(3rem, var(--page-gutter));
     list-style: none;
   }
   .scope-items h3 {
