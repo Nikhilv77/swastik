@@ -1,9 +1,12 @@
 ---
 import Brand from './Brand.astro';
-import { isCurrentRoute, navigation, routes } from '../data/routes';
+import { isCurrentRoute, routes } from '../data/routes';
+import { defaultSiteSettings } from '../lib/site-content';
 interface Props { contactHref: string; }
 const { contactHref } = Astro.props;
 const pathname = Astro.url.pathname;
+const settings = Astro.locals.siteSettings ?? defaultSiteSettings;
+const navigation = settings.navigation.map(item => ({ label: item.label, href: routes[item.page] }));
 const currentContact = isCurrentRoute(pathname, routes.contact) ? 'page' : undefined;
 ---
 <header class="site-header" data-header>
@@ -13,9 +16,9 @@ const currentContact = isCurrentRoute(pathname, routes.contact) ? 'page' : undef
       <a href={href} aria-current={isCurrentRoute(pathname, href) ? 'page' : undefined}>{label}</a>
     ))}
   </nav>
-  <a class="button button-filled header-cta" href={contactHref} aria-current={currentContact}>Discuss a project</a>
+  <a class="button button-filled header-cta" href={contactHref} aria-current={currentContact}>{settings.primaryCtaLabel}</a>
   <details class="mobile-navigation" data-mobile-menu>
-    <summary aria-label="Toggle navigation">
+    <summary aria-label="Menu">
       <span class="menu-label">Menu</span>
       <span class="menu-symbol" aria-hidden="true"><i></i><i></i></span>
     </summary>
@@ -26,7 +29,7 @@ const currentContact = isCurrentRoute(pathname, routes.contact) ? 'page' : undef
         ))}
       </ul>
       <div class="mobile-navigation-action">
-        <a class="button button-filled" href={contactHref} aria-current={currentContact}>Discuss a project</a>
+        <a class="button button-filled" href={contactHref} aria-current={currentContact}>{settings.primaryCtaLabel}</a>
       </div>
     </nav>
   </details>

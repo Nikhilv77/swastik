@@ -1,4 +1,5 @@
 import { briefFields } from '../data/enquiries';
+import { EnquiryTimeoutError, sendEnquiry } from '../lib/enquiry-request';
 
 const form = document.querySelector<HTMLFormElement>('#brief-form');
 const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -80,8 +81,10 @@ function saveBrief(form: HTMLFormElement) {
 }
 
 if (form && submit) {
+  const draftPreview = form.dataset.cmsPreview === 'true';
   if (form.dataset.audience !== 'home') useInlineValidation(form);
-  submit.disabled = false;
+  submit.disabled = draftPreview;
+  if (draftPreview) report('Draft preview: online submissions are disabled.');
   if (download) {
     download.disabled = false;
     download.addEventListener('click', () => saveBrief(form));
@@ -89,6 +92,7 @@ if (form && submit) {
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (draftPreview) return;
     if (form.dataset.audience === 'home') {
       saveBrief(form);
       return;
@@ -99,17 +103,13 @@ if (form && submit) {
     form.setAttribute('aria-busy', 'true');
     report('Sending your enquiry…');
     try {
-      const response = await fetch('/api/enquiries/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), audience: form.dataset.audience }),
-      });
-      const result = await response.json();
-      if (typeof result.message !== 'string') throw new Error('Unexpected enquiry response');
-      report(result.message, !response.ok);
-      if (response.ok) form.reset();
-    } catch {
-      report('We couldn’t submit the enquiry. Please try again or download your brief.', true);
+      const result = await sendEnquiry({ ...Object.fromEntries(new FormData(form)), audience: form.dataset.audience });
+      report(result.message, !result.ok);
+      if (result.ok) form.reset();
+    } catch (error) {
+      report(error instanceof EnquiryTimeoutError
+        ? 'The request took longer than expected. Your enquiry may have reached us. Please wait before retrying, or contact us on WhatsApp.'
+        : 'We couldn’t confirm delivery. Your details are still here. Please try again or download your brief.', true);
     } finally {
       submit.disabled = false;
       form.removeAttribute('aria-busy');

@@ -1,0 +1,366 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "heroKicker": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroLineOne": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroButton": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "valuesLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "valuesLineOne": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "valuesLineTwo": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "valuesEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "valueOneLineOne": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "valueOneLineTwo": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "valueTwoLineOne": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "valueTwoLineTwo": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "valueThreeLineOne": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "valueThreeLineTwo": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "valueFourLineOne": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "valueFourLineTwo": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "servicesLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "servicesHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "servicesEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "servicesIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "servicesButton": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processLineOne": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processLineTwo": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "showcaseLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "showcaseLineOne": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "showcaseLineTwo": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "showcaseLineThree": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "showcaseButton": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingButton": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroLineTwo": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "servicesHeadingSecond": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processStepTitle1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processStepTitle2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processStepTitle3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processStepTitle4": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processStepDescription1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processStepDescription2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processStepDescription3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processStepDescription4": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "showcaseImageTitle1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "showcaseImageTitle2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "showcaseImageAlt1": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "showcaseImageAlt2": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "serviceCardTitle1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceCardTitle2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceCardTitle3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceCardTitle4": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "enquiryHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "enquiryEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "enquiryDescription": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "heroMobileImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "valuesImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "servicesImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "processImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "showcaseImage1": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "showcaseImage2": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "serviceCardImage1": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "serviceCardImage2": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "serviceCardImage3": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "serviceCardImage4": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

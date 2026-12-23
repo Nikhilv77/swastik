@@ -1,6 +1,6 @@
 # Swastik project status
 
-All seven pages in the [client brief](client-requirements.md) are built. The remaining launch work is client approval, live enquiries, owner editing, SEO, hosting and handover.
+All seven pages in the [client brief](client-requirements.md) are built and editable in the local CMS. The remaining launch work covers client approval, live verification, hosting and handover.
 
 ## Built
 
@@ -15,14 +15,18 @@ All seven pages in the [client brief](client-requirements.md) are built. The rem
 | Contact | `/contact/` | Enquiry form, brief download, service areas and configurable public contact links |
 
 - **Enquiries** — Both forms passed browser checks for validation and submission feedback. Spam protection includes a honeypot and rate limiting. A production build delivered a test enquiry to a local SMTP server over TLS. The For Architects and Services pages have prefilled WhatsApp links.
-- **Projects editor** — Author drafts and previews, plus owner publishing and unpublishing, were tested locally. [CMS setup](../cms/README.md)
+- **Content editor** — All seven pages and shared Site settings support editing, draft previews and publishing. Portfolio entries support project details and galleries. [CMS progress](cms-progress.md) · [CMS setup](../cms/README.md)
 - **Site and performance** — Shared navigation, the Swastik monogram and favicons, page titles and descriptions, responsive AVIF and WebP images, high-priority hero loading, and lazy loading for below-the-fold images. Local Home page transfers fell from 1,178 to 834 KiB on mobile and from 2,029 to 1,217 KiB on desktop.
-- **Verification** — All seven pages were checked in Chromium and WebKit at widths from 320 to 1920 px, with phone landscape and keyboard navigation checks. `npm run check` and `npm run build` passed on 9 December 2026.
+- **Verification** — Earlier Chromium/WebKit checks predate the homepage redesign. The [20 December quality review](quality-review-2026-12-20.md) records the current results: 27 automated tests plus a disposable-Redis concurrency integration, diagnostics, Node/Vercel builds, seven production routes, 66 internal links and 224 assets passed. Motion controls, dynamic reduced motion, shared rate limiting, request timeout and scroll offsets are implemented. The subsequent [browser review](browser-quality-2026-12-20.md) passed 49 page/viewport combinations, 122 interaction/motion/landscape/error checks and a slow-network check in Chromium/WebKit after fixes. Physical-device/screen-reader/live-deployment verification, remaining upstream dependency advisories are still open.
+
+Redis has been postponed at the owner's request. Enquiries retain basic process-local rate limiting and the honeypot, and no longer require hosted Redis. The current content is accepted as the launch baseline.
 
 ## Left before launch
 
-1. **Approve content.** Confirm the architect no-bypass wording, service areas, trade capabilities, subcontracting arrangements and verified business and team details. Keep the concept gallery available as the launch fallback until approved project material is ready.
-2. **Connect live enquiries.** Confirm the business phone, inbox, authorised sender, WhatsApp number and Instagram. Configure SMTP, route the Home “Discuss a project” buttons to the live enquiry form, and verify inbox delivery and contact links on staging. The floating WhatsApp button is off for now. Confirm its launch setting with the client.
-3. **Expand owner editing.** Add editing for page copy and images, services, contact details and service areas. Extend project entries with type, location where permitted, multiple photos and execution challenges as approved work becomes available.
-4. **Finish SEO and analytics.** Add the public sitemap, `robots.txt`, canonical URLs where needed and local business structured data. Set up Search Console and analytics, including successful enquiry submissions and WhatsApp clicks.
-5. **Verify launch and hand over.** Set up the domain, HTTPS, production CMS access, media storage and automated backups. Address CMS dependency findings and test recovery. Run final real-device, mobile-network, keyboard, contrast and broken-link checks. Transfer account access, document maintenance and recovery, train the owner, and confirm costs and post-launch support terms.
+1. **Prepare the production CMS.** Configure hosting, media storage, least-privilege editor access, automated backups and a recovery test.
+2. **Address dependency advisories.** Review the remaining upstream website and CMS advisories before public deployment.
+3. **Finish device verification.** Automated Chromium/WebKit desktop and mobile-layout checks pass. Real iPhone/Android keyboard, native select and touch behaviour, screen-reader checks and WhatsApp app handoff remain.
+4. **Deploy and activate services when ready.** Configure the final domain, HTTPS and Vercel's private SMTP/public-contact settings. Verify deployed enquiry delivery and inbox receipt. Activate configured SEO, verify Search Console and submit the sitemap. Deployment remains on hold until requested. [Enquiry setup](live-enquiries.md) · [SEO setup](seo.md)
+5. **Hand over.** Transfer account access and provide owner editing, maintenance and recovery instructions, with costs and support arrangements documented.
+
+Analytics and enquiry/WhatsApp conversion tracking are optional additions. Shared Redis spam protection is deferred, not a current launch prerequisite.

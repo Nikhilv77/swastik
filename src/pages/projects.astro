@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getEditorialPage } from '../server/editorial';
+const { copy, images } = await getEditorialPage('projects-page', Astro.locals);
 import ProjectViews from '../components/ProjectViews.astro';
 import { routes } from '../data/routes';
 import sceneImages from '../data/scene-images.json';
@@ -19,30 +21,30 @@ const avifSources = heroImages.map(image => `${image.avif} ${image.width}w`).joi
 const webpSources = heroImages.map(image => `${image.webp} ${image.width}w`).join(', ');
 ---
 
-<Layout title="Projects & Execution Studies | Swastik" description="Explore Swastik’s project portfolio and the execution details behind the Courtyard House architectural concept.">
+<Layout title={copy.seoTitle} description={copy.seoDescription}>
   <section class="projects-opening" aria-labelledby="page-title" data-section>
     <div class="projects-heading section-copy">
-      <h1 id="page-title"><span>Projects &</span> <span><em>execution studies.</em></span></h1>
+      <h1 id="page-title"><span>{copy.heroHeading}</span> <span><em>{copy.heroEmphasis}</em></span></h1>
       <div class="projects-intro">
         <p>{hasProjects
-          ? 'Explore our portfolio and see how materials, trades and site decisions shape each space.'
-          : 'Explore Courtyard House, from the poolside pavilion to the junctions between stone, glazing and joinery.'}</p>
+          ? copy.portfolioIntroduction
+          : copy.studyIntroduction}</p>
         <a class="button button-filled" href={hasProjects ? '#portfolio' : '#project-gallery'}>
-          {hasProjects ? 'Explore the projects' : 'Explore Courtyard House'} <span aria-hidden="true">↓</span>
+          {hasProjects ? copy.portfolioButton : copy.studyButton} <span aria-hidden="true">↓</span>
         </a>
       </div>
     </div>
     <picture class="projects-panorama">
-      <source type="image/avif" srcset={avifSources} sizes={heroSizes} />
-      <img src={hero.webp} srcset={webpSources} sizes={heroSizes} width={hero.width} height={hero.height}
-        alt="Courtyard House concept rendering with a glazed living pavilion beside a reflecting pool" loading="eager" fetchpriority="high" />
+      {!images.heroImage && <source type="image/avif" srcset={avifSources} sizes={heroSizes} />}
+      <img src={images.heroImage?.src ?? hero.webp} srcset={images.heroImage ? images.heroImage.srcset : webpSources} sizes={heroSizes} width={images.heroImage?.width ?? hero.width} height={images.heroImage?.height ?? hero.height}
+        alt={images.heroImage?.alt || copy.heroImageAlt} loading="eager" fetchpriority="high" />
     </picture>
   </section>
 
   <section class="projects-collection" id="portfolio" aria-labelledby="portfolio-title" data-section>
     {hasProjects && <>
       <div class="collection-heading section-copy">
-        <h2 id="portfolio-title">Selected <em>projects.</em></h2>
+        <h2 id="portfolio-title">{copy.portfolioHeading} <em>{copy.portfolioEmphasis}</em></h2>
       </div>
       <ul class="portfolio-list" role="list">
         {projects.map(project => (
@@ -61,34 +63,34 @@ const webpSources = heroImages.map(image => `${image.webp} ${image.width}w`).joi
     <div class="courtyard-study" id="project-gallery">
       <div class="collection-heading section-copy">
         {hasProjects
-          ? <h3 class="study-heading">The <em>Courtyard House.</em></h3>
-          : <h2 id="portfolio-title">The <em>Courtyard House.</em></h2>}
-        <p>Four views of an architectural concept, from its open courtyard to the limestone stair and timber-lined pavilion.</p>
+          ? <h3 class="study-heading">{copy.conceptHeading} <em>{copy.conceptEmphasis}</em></h3>
+          : <h2 id="portfolio-title">{copy.conceptHeading} <em>{copy.conceptEmphasis}</em></h2>}
+        <p>{copy.conceptIntroduction}</p>
       </div>
-      <ProjectViews layout="grid" />
+      <ProjectViews layout="grid" editorial={{ copy, images }} />
     </div>
   </section>
 
   <section class="execution-study" id="execution-methodology" aria-labelledby="execution-study-title" data-section>
     <div class="section-copy">
-      <h2 id="execution-study-title"><span>How we’d</span> <span><em>build it.</em></span></h2>
+      <h2 id="execution-study-title"><span>{copy.studyHeading}</span> <span><em>{copy.studyEmphasis}</em></span></h2>
     </div>
     <div>
       <ul class="execution-details" role="list">
         <li>
-          <h3>Stone meets glass</h3>
-          <p>Agree on where the glazing frame sits and how the limestone meets it before measuring the poolside threshold.</p>
+          <h3>{copy.studyStoneTitle}</h3>
+          <p>{copy.studyStoneDescription}</p>
         </li>
         <li>
-          <h3>Timber ceiling</h3>
-          <p>Lay out the timber joints, light fittings and access panels together before cutting the ceiling panels.</p>
+          <h3>{copy.studyTimberTitle}</h3>
+          <p>{copy.studyTimberDescription}</p>
         </li>
         <li>
-          <h3>Recessed stair lighting</h3>
-          <p>Agree on the light channel and cable routes before cutting the limestone treads.</p>
+          <h3>{copy.studyStairsTitle}</h3>
+          <p>{copy.studyStairsDescription}</p>
         </li>
       </ul>
-      <a class="text-link" href={routes.process}>Explore our execution process</a>
+      <a class="text-link" href={routes.process}>{copy.processLink}</a>
     </div>
   </section>
 </Layout>

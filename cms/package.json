@@ -10,18 +10,25 @@
     "dev": "strapi develop",
     "develop": "strapi develop",
     "start": "strapi start",
+    "seed": "node scripts/seed.cjs",
+    "setup:local": "node scripts/setup-local.cjs",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },
   "dependencies": {
-    "@strapi/database": "5.65.0",
-    "@strapi/strapi": "5.65.0",
+    "@strapi/database": "5.67.0",
+    "@strapi/strapi": "5.67.0",
     "better-sqlite3": "12.11.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.30.3",
     "styled-components": "^6.0.0"
+  },
+  "overrides": {
+    "semver@^7.0.0": "7.8.6",
+    "ws@^8.0.0": "8.23.4",
+    "dompurify@^3.0.0": "3.5.1"
   },
   "engines": {
     "node": ">=22.0.0 <=26.x.x",

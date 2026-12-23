@@ -1,7 +1,9 @@
 ---
 import BrandLockup from './BrandLockup.astro';
+import { defaultSiteSettings } from '../lib/site-content';
+const settings = Astro.locals.siteSettings ?? defaultSiteSettings;
 ---
-<section class="brand-intro" data-brand-intro role="dialog" aria-modal="true" aria-label="Welcome to Swastik" tabindex="-1">
+<section class="brand-intro" data-brand-intro role="dialog" aria-modal="true" aria-label={`Welcome to ${settings.brandName}`} tabindex="-1">
   <div class="intro-lockup">
     <BrandLockup stacked />
   </div>

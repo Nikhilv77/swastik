@@ -1,0 +1,22 @@
+---
+import { Picture } from 'astro:assets';
+import type { ComponentProps } from 'astro/types';
+import type { CmsImage } from '../lib/site-content';
+
+type PictureProps = ComponentProps<typeof Picture>;
+type Props = { media?: CmsImage; decorative?: boolean } & (
+  PictureProps | { src?: undefined; alt: string; sizes?: string; loading?: 'eager' | 'lazy' }
+);
+const { media, decorative = false, ...original } = Astro.props;
+const picture = original.src ? original as PictureProps : undefined;
+const className = 'class' in original ? original.class : undefined;
+const priority = 'fetchpriority' in original ? original.fetchpriority : undefined;
+const scope = Object.fromEntries(Object.entries(original).filter(([key]) => key.startsWith('data-astro-cid-')));
+---
+{media ? (
+  <picture>
+    <img {...scope} class={className} src={media.src} srcset={media.srcset} width={media.width} height={media.height}
+      alt={decorative ? '' : media.alt || original.alt} sizes={original.sizes}
+      loading={original.loading} fetchpriority={priority} decoding="async" />
+  </picture>
+) : picture && <Picture {...picture} />}

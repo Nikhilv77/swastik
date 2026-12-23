@@ -1,0 +1,214 @@
+{
+  "kind": "singleType",
+  "collectionName": "projects_pages",
+  "info": {
+    "singularName": "projects-page",
+    "pluralName": "projects-pages",
+    "displayName": "Projects landing page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seoTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "seoDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "heroHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "portfolioEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "conceptEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "conceptIntroduction": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "studyHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "studyEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "studyStoneTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "studyStoneDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "studyTimberTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "studyTimberDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "studyStairsTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "studyStairsDescription": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "processLink": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "portfolioHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "conceptHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "portfolioIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "studyIntroduction": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "portfolioButton": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "studyButton": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroImageAlt": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "conceptNote": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "conceptButton": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "conceptTitle1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "conceptAlt1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    },
+    "conceptTitle2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "conceptAlt2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    },
+    "conceptTitle3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "conceptAlt3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    },
+    "conceptTitle4": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "conceptAlt4": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    },
+    "conceptImage1": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "conceptImage2": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "conceptImage3": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "conceptImage4": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

@@ -1,15 +1,19 @@
 ---
+export const prerender = false;
 import Layout from '../layouts/Layout.astro';
+import { getEditorialPage } from '../server/editorial';
+const content = await getEditorialPage('home-page', Astro.locals);
+const { copy, images } = content;
 import HomeRedesign from '../components/HomeRedesign.astro';
 import ProjectBriefForm from '../components/ProjectBriefForm.astro';
 import Modal from '../components/Modal.astro';
 ---
-<Layout>
-  <HomeRedesign />
+<Layout heroImages={{ desktop: images.heroImage, mobile: images.heroMobileImage }}>
+  <HomeRedesign content={content} />
 
   <Modal id="brief-dialog" labelledby="brief-title" describedby="brief-description" closeLabel="Close project brief">
-    <h2 id="brief-title">Tell us about your <em>space.</em></h2>
-    <p id="brief-description">Prepare a brief to share with your architect or execution partner.</p>
-    <ProjectBriefForm />
+    <h2 id="brief-title">{copy.enquiryHeading} <em>{copy.enquiryEmphasis}</em></h2>
+    <p id="brief-description">{copy.enquiryDescription}</p>
+    <ProjectBriefForm variant="contact" />
   </Modal>
 </Layout>

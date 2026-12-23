@@ -1,13 +1,15 @@
 import type { APIRoute } from 'astro';
+import { getSecret } from 'astro:env/server';
 import { deliverEnquiry, enquirySchema, getEnquiryMode } from '../../server/enquiries';
+import { createEnquiryLimiter } from '../../server/enquiry-rate-limit';
 
 export const prerender = false;
 
 const maxBytes = 16 * 1024;
-const windowSize = 10 * 60 * 1000;
-const maxAttempts = 5;
-const attempts = new Map<string, number>();
-let expiresAt = Date.now() + windowSize;
+// Redis is optional for the initial launch. Without it, retain the five-attempt
+// process-local limit; its counters are not shared across Vercel instances.
+const limitEnquiry = createEnquiryLimiter({ read: getSecret, allowMemory: true });
+const limitLocalPreview = createEnquiryLimiter({ read: () => undefined, allowMemory: true });
 
 function reply(status: number, message: string, headers?: Record<string, string>) {
   return Response.json({ message }, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
@@ -28,18 +30,16 @@ export const POST: APIRoute = async ({ request, url, clientAddress }) => {
     return reply(503, 'Test enquiries are available on localhost.');
   }
 
-  const now = Date.now();
-  if (now >= expiresAt) {
-    attempts.clear();
-    expiresAt = now + windowSize;
+  try {
+    const decision = await (mode === 'preview' ? limitLocalPreview : limitEnquiry)(clientAddress);
+    if (!decision.allowed) {
+      return reply(429, 'Too many attempts. Please wait a few minutes or download your brief.', {
+        'Retry-After': String(decision.retryAfter),
+      });
+    }
+  } catch {
+    return reply(503, 'Online submission is temporarily unavailable. Please contact us on WhatsApp or download your brief.');
   }
-  const count = attempts.get(clientAddress) ?? 0;
-  if (count >= maxAttempts) {
-    return reply(429, 'Too many attempts. Please wait a few minutes or download your brief.', {
-      'Retry-After': String(Math.ceil((expiresAt - now) / 1000)),
-    });
-  }
-  attempts.set(clientAddress, count + 1);
 
   if (Number(request.headers.get('Content-Length')) > maxBytes) {
     return reply(413, 'Please shorten the project brief and try again.');

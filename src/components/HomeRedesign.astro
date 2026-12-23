@@ -3,8 +3,13 @@ import '../styles/home-redesign.css';
 import redesignImages from '../data/redesign-images.json';
 import { routes } from '../data/routes';
 import { services } from '../data/site';
+import type { EditorialPage } from '../lib/editorial';
 
-const pictureSources = (items: { width: number; height: number; avif: string; webp: string }[]) => {
+interface Props { content: EditorialPage<'home-page'> }
+const { copy, images } = Astro.props.content;
+
+const pictureSources = (items: { width: number; height: number; avif: string; webp: string }[], image?: EditorialPage<'home-page'>['images'][string]) => {
+  if (image) return { avif: undefined, webp: image.srcset || image.src, src: image.src, width: image.width, height: image.height };
   const largest = items.at(-1)!;
   return {
     avif: items.map((i) => `${i.avif} ${i.width}w`).join(', '),
@@ -15,25 +20,27 @@ const pictureSources = (items: { width: number; height: number; avif: string; we
   };
 };
 
-const heroPic = pictureSources(redesignImages.hero);
-const heroMobilePic = pictureSources(redesignImages.heroMobile);
-const whyPic = pictureSources(redesignImages.why);
-const servicesPic = pictureSources(redesignImages.services);
-const processPic = pictureSources(redesignImages.process);
-const projectsPic = pictureSources(redesignImages.projects);
-const projectsAngle2Pic = pictureSources(redesignImages.projectsAngle2);
+const heroPic = pictureSources(redesignImages.hero, images.heroImage);
+const heroMobilePic = pictureSources(redesignImages.heroMobile, images.heroMobileImage);
+const whyPic = pictureSources(redesignImages.why, images.valuesImage);
+const servicesPic = pictureSources(redesignImages.services, images.servicesImage);
+const processPic = pictureSources(redesignImages.process, images.processImage);
+const projectsPic = pictureSources(redesignImages.projects, images.showcaseImage1);
+const projectsAngle2Pic = pictureSources(redesignImages.projectsAngle2, images.showcaseImage2);
+
+const serviceLabels = [copy.serviceCardTitle1, copy.serviceCardTitle2, copy.serviceCardTitle3, copy.serviceCardTitle4];
 
 const processSteps = [
-  { num: '01', title: 'Understand', detail: 'Vision, scope and constraints.' },
-  { num: '02', title: 'Plan', detail: 'Detailing, BOQs and execution strategy.' },
-  { num: '03', title: 'Execute', detail: 'On-site delivery with tight control.' },
-  { num: '04', title: 'Deliver', detail: 'Handover with complete transparency.' },
+  { num: '01', title: copy.processStepTitle1, detail: copy.processStepDescription1 },
+  { num: '02', title: copy.processStepTitle2, detail: copy.processStepDescription2 },
+  { num: '03', title: copy.processStepTitle3, detail: copy.processStepDescription3 },
+  { num: '04', title: copy.processStepTitle4, detail: copy.processStepDescription4 },
 ] as const;
 
 const showcaseSlides = [
   {
-    title: 'Courtyard House, Living Pavilion',
-    alt: 'Warm walnut-lined living pavilion with ivory linen sectional sofa and glossy mirror-reflective concrete floor overlooking sunlit gardens.',
+    title: copy.showcaseImageTitle1,
+    alt: copy.showcaseImageAlt1,
     avif: projectsPic.avif,
     webp: projectsPic.webp,
     src: projectsPic.src,
@@ -41,8 +48,8 @@ const showcaseSlides = [
     height: projectsPic.height,
   },
   {
-    title: 'Courtyard House, Garden Terrace',
-    alt: 'Sunlit glass living room opening onto terraced gardens with dark reflective poured-concrete flooring.',
+    title: copy.showcaseImageTitle2,
+    alt: copy.showcaseImageAlt2,
     avif: projectsAngle2Pic.avif,
     webp: projectsAngle2Pic.webp,
     src: projectsAngle2Pic.src,
@@ -53,13 +60,14 @@ const showcaseSlides = [
 ---
 
 <div class="rd-page">
+  <button class="rd-motion-toggle" type="button" data-motion-toggle aria-pressed="false" hidden>Pause motion</button>
   <!-- 1. HERO (Crystal-clear full-bleed sky & twilight villa + Discuss a Project over lower water) -->
   <section class="rd-band rd-hero" id="about" aria-labelledby="hero-title" data-motion-section>
     <div class="rd-hero-stage" aria-hidden="true">
       <picture>
-        <source media="(max-width: 760px)" type="image/avif" srcset={heroMobilePic.avif} sizes="100vw" />
-        <source media="(max-width: 760px)" type="image/webp" srcset={heroMobilePic.webp} sizes="100vw" />
-        <source type="image/avif" srcset={heroPic.avif} sizes="100vw" />
+        {heroMobilePic.avif && <source media="(max-width: 760px)" type="image/avif" srcset={heroMobilePic.avif} sizes="100vw" />}
+        <source media="(max-width: 760px)" type={images.heroMobileImage ? undefined : "image/webp"} srcset={heroMobilePic.webp} sizes="100vw" />
+        {heroPic.avif && <source type="image/avif" srcset={heroPic.avif} sizes="100vw" />}
         <img
           src={heroPic.src}
           srcset={heroPic.webp}
@@ -76,16 +84,16 @@ const showcaseSlides = [
     <canvas class="rd-hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
 
     <div class="rd-hero-content">
-      <span class="rd-hero-kicker">Execution Partner for Architects</span>
+      <span class="rd-hero-kicker">{copy.heroKicker}</span>
       <h1 class="rd-heading rd-hero-title" id="hero-title" data-split-heading>
-        <span>Your Design,</span>
-        <span>Executed to <em>Life.</em></span>
+        <span>{copy.heroLineOne}</span>
+        <span>{copy.heroLineTwo} <em>{copy.heroEmphasis}</em></span>
       </h1>
     </div>
 
     <div class="rd-hero-cta-wrap">
       <button type="button" class="rd-hero-cta" data-open-brief data-magnetic>
-        <span>Discuss a Project</span>
+        <span>{copy.heroButton}</span>
       </button>
     </div>
   </section>
@@ -94,7 +102,7 @@ const showcaseSlides = [
   <section class="rd-band rd-why" id="why-swastik" aria-labelledby="why-title" data-motion-section>
     <div class="rd-backdrop rd-why-backdrop" aria-hidden="true">
       <picture>
-        <source type="image/avif" srcset={whyPic.avif} sizes="100vw" />
+        {whyPic.avif && <source type="image/avif" srcset={whyPic.avif} sizes="100vw" />}
         <img
           src={whyPic.src}
           srcset={whyPic.webp}
@@ -110,11 +118,11 @@ const showcaseSlides = [
 
     <div class="rd-why-grid">
       <div class="rd-why-copy">
-        <span class="rd-eyebrow">Why Swastik</span>
+        <span class="rd-eyebrow">{copy.valuesLabel}</span>
         <h2 class="rd-heading rd-why-title" id="why-title" data-split-heading>
-          <span>Execution</span>
-          <span>that respects</span>
-          <span><em>design.</em></span>
+          <span>{copy.valuesLineOne}</span>
+          <span>{copy.valuesLineTwo}</span>
+          <span><em>{copy.valuesEmphasis}</em></span>
         </h2>
       </div>
 
@@ -127,7 +135,7 @@ const showcaseSlides = [
               <path d="m5 21.5 11 5.5 11-5.5" />
             </svg>
           </span>
-          <span class="rd-value-label"><span>Design</span><span>Alignment</span></span>
+          <span class="rd-value-label"><span>{copy.valueOneLineOne}</span><span>{copy.valueOneLineTwo}</span></span>
         </li>
         <li class="rd-value-item">
           <span class="rd-value-icon" aria-hidden="true">
@@ -137,7 +145,7 @@ const showcaseSlides = [
               <circle cx="16" cy="16" r="1.5" fill="currentColor" stroke="none" />
             </svg>
           </span>
-          <span class="rd-value-label"><span>Process-led</span><span>Delivery</span></span>
+          <span class="rd-value-label"><span>{copy.valueTwoLineOne}</span><span>{copy.valueTwoLineTwo}</span></span>
         </li>
         <li class="rd-value-item">
           <span class="rd-value-icon" aria-hidden="true">
@@ -146,7 +154,7 @@ const showcaseSlides = [
               <path d="m11.8 16 2.8 2.8 5.6-5.8" />
             </svg>
           </span>
-          <span class="rd-value-label"><span>Quality</span><span>&amp; Precision</span></span>
+          <span class="rd-value-label"><span>{copy.valueThreeLineOne}</span><span>{copy.valueThreeLineTwo}</span></span>
         </li>
         <li class="rd-value-item">
           <span class="rd-value-icon" aria-hidden="true">
@@ -159,7 +167,7 @@ const showcaseSlides = [
               <path d="M27.5 24.5c0-2.2-1.8-3.8-4-3.8" />
             </svg>
           </span>
-          <span class="rd-value-label"><span>Reliable</span><span>Partnership</span></span>
+          <span class="rd-value-label"><span>{copy.valueFourLineOne}</span><span>{copy.valueFourLineTwo}</span></span>
         </li>
       </ul>
     </div>
@@ -169,7 +177,7 @@ const showcaseSlides = [
   <section class="rd-band rd-services" id="services" aria-labelledby="services-title" data-motion-section>
     <div class="rd-backdrop rd-services-backdrop" aria-hidden="true">
       <picture>
-        <source type="image/avif" srcset={servicesPic.avif} sizes="100vw" />
+        {servicesPic.avif && <source type="image/avif" srcset={servicesPic.avif} sizes="100vw" />}
         <img
           src={servicesPic.src}
           srcset={servicesPic.webp}
@@ -185,19 +193,21 @@ const showcaseSlides = [
 
     <div class="rd-services-grid">
       <div class="rd-services-copy">
-        <span class="rd-eyebrow">Our Services</span>
+        <span class="rd-eyebrow">{copy.servicesLabel}</span>
         <h2 class="rd-heading rd-services-title" id="services-title" data-split-heading>
-          <span>End-to-end</span>
-          <span>interior <em>execution.</em></span>
+          <span>{copy.servicesHeading}</span>
+          <span>{copy.servicesHeadingSecond} <em>{copy.servicesEmphasis}</em></span>
         </h2>
-        <p class="rd-lead">A single-point partner for complete, design-led spaces.</p>
+        <p class="rd-lead">{copy.servicesIntroduction}</p>
         <a class="rd-arrow-link" href={routes.services}>
-          <span>Explore Services</span>
+          <span>{copy.servicesButton}</span>
         </a>
       </div>
 
       <ul class="rd-service-cards" role="list">
-        {services.map((service) => {
+        {services.map((service, index) => {
+          const image = images[`serviceCardImage${index + 1}`];
+          const title = serviceLabels[index] ?? service.title;
           const base = service.image.replace(/\.webp$/, '');
           const thumbAvif = [320, 480].map((w) => `${base}-${w}.avif ${w}w`).join(', ');
           return (
@@ -205,12 +215,12 @@ const showcaseSlides = [
               <a class="rd-service-card" href={routes.services}>
                 <span class="rd-service-thumb">
                   <picture>
-                    <source type="image/avif" srcset={thumbAvif} sizes="96px" />
-                    <img src={service.image} width="720" height="720" alt="" loading="lazy" decoding="async" />
+                    {!image && <source type="image/avif" srcset={thumbAvif} sizes="96px" />}
+                    <img src={image?.src ?? service.image} srcset={image?.srcset} sizes={image ? "96px" : undefined} width={image?.width ?? 720} height={image?.height ?? 720} alt="" loading="lazy" decoding="async" />
                   </picture>
                 </span>
                 <span class="rd-service-row-label">
-                  <span class="rd-service-name">{service.title}</span>
+                  <span class="rd-service-name">{title}</span>
                 </span>
               </a>
             </li>
@@ -224,7 +234,7 @@ const showcaseSlides = [
   <section class="rd-band rd-process" id="process" aria-labelledby="process-title" data-motion-section>
     <div class="rd-backdrop rd-process-backdrop" aria-hidden="true">
       <picture>
-        <source type="image/avif" srcset={processPic.avif} sizes="100vw" />
+        {processPic.avif && <source type="image/avif" srcset={processPic.avif} sizes="100vw" />}
         <img
           src={processPic.src}
           srcset={processPic.webp}
@@ -240,13 +250,13 @@ const showcaseSlides = [
 
     <div class="rd-process-grid">
       <div class="rd-process-copy">
-        <span class="rd-eyebrow">Our Process</span>
+        <span class="rd-eyebrow">{copy.processLabel}</span>
         <h2 class="rd-heading rd-process-title" id="process-title" data-split-heading>
-          <span>A clear,</span>
-          <span>collaborative</span>
-          <span><em>workflow.</em></span>
+          <span>{copy.processLineOne}</span>
+          <span>{copy.processLineTwo}</span>
+          <span><em>{copy.processEmphasis}</em></span>
         </h2>
-        <p class="rd-lead">Structured, transparent and aligned at every stage.</p>
+        <p class="rd-lead">{copy.processIntroduction}</p>
       </div>
 
       <div class="rd-timeline">
@@ -275,7 +285,7 @@ const showcaseSlides = [
         {showcaseSlides.map((slide, index) => (
           <div class="swiper-slide rd-projects-slide" data-slide-title={slide.title}>
             <picture>
-              <source type="image/avif" srcset={slide.avif} sizes="100vw" />
+              {slide.avif && <source type="image/avif" srcset={slide.avif} sizes="100vw" />}
               <img
                 src={slide.src}
                 srcset={slide.webp}
@@ -295,14 +305,14 @@ const showcaseSlides = [
 
     <div class="rd-projects-inner">
       <div class="rd-projects-copy">
-        <span class="rd-eyebrow">Selected Projects</span>
+        <span class="rd-eyebrow">{copy.showcaseLabel}</span>
         <h2 class="rd-heading rd-projects-title" id="projects-title" data-split-heading>
-          <span>Spaces</span>
-          <span>that speak</span>
-          <span>design.</span>
+          <span>{copy.showcaseLineOne}</span>
+          <span>{copy.showcaseLineTwo}</span>
+          <span>{copy.showcaseLineThree}</span>
         </h2>
         <a class="rd-arrow-link" href={routes.projects}>
-          <span>View All Projects</span>
+          <span>{copy.showcaseButton}</span>
           <svg class="rd-inline-arrow" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" />
           </svg>
@@ -313,11 +323,11 @@ const showcaseSlides = [
     <div class="rd-closing-zone" id="contact" aria-labelledby="contact-title">
       <div class="rd-closing-content">
         <h2 class="rd-heading rd-closing-title" id="contact-title" data-split-heading>
-          Let’s Build Your Next Space.
+          {copy.closingHeading}
         </h2>
-        <p class="rd-lead">From concept to completion, we’re ready to execute your vision with precision.</p>
+        <p class="rd-lead">{copy.closingIntroduction}</p>
         <a href={routes.contact} class="rd-closing-cta" data-magnetic>
-          <span>Discuss a Project</span>
+          <span>{copy.closingButton}</span>
           <svg class="rd-inline-arrow" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" />
           </svg>

@@ -1,4 +1,3 @@
-import { projectViews } from '../data/site';
 import { showDialog, closeDialog } from './dialogs';
 
 const header = document.querySelector<HTMLElement>('[data-header]');
@@ -15,7 +14,7 @@ const closeMenu = (restoreFocus = false) => {
 
 mobileMenu?.addEventListener('toggle', () => {
   document.body.classList.toggle('menu-open', mobileMenu.open);
-  menuSummary?.setAttribute('aria-label', mobileMenu.open ? 'Close navigation' : 'Open navigation');
+  menuSummary?.setAttribute('aria-label', mobileMenu.open ? 'Close menu' : 'Menu');
   const label = menuSummary?.querySelector('.menu-label');
   if (label) label.textContent = mobileMenu.open ? 'Close' : 'Menu';
 });
@@ -52,14 +51,14 @@ window.addEventListener('pageshow', updateScroll);
 updateScroll();
 
 const dialog = (id: string) => document.getElementById(id) as HTMLDialogElement;
-const show = (id: string) => { closeMenu(); showDialog(id); };
-document.querySelectorAll('[data-open-brief]').forEach((button) => button.addEventListener('click', () => show('brief-dialog')));
+const show = (id: string, opener?: HTMLElement) => { closeMenu(); showDialog(id, opener); };
+document.querySelectorAll<HTMLElement>('[data-open-brief]').forEach((button) => button.addEventListener('click', () => show('brief-dialog', button)));
 const whatsappMessage = document.querySelector('[data-whatsapp-message]');
 if (whatsappMessage) {
   document.querySelectorAll<HTMLButtonElement>('[data-whatsapp-preview]').forEach(button => {
     button.addEventListener('click', () => {
       whatsappMessage.textContent = button.dataset.whatsappPreview ?? '';
-      show('whatsapp-preview');
+      show('whatsapp-preview', button);
     });
   });
 }
@@ -68,17 +67,21 @@ const projectSource = document.querySelector<HTMLSourceElement>('[data-project-s
 const projectLabel = document.querySelector<HTMLElement>('[data-project-view]');
 document.querySelectorAll<HTMLButtonElement>('[data-open-project]').forEach((button) => {
   button.addEventListener('click', () => {
-    const view = projectViews[Number(button.dataset.openProject)];
-    if (!view || !projectPhoto || !projectSource || !projectLabel) return;
-    const image = view.photo;
-    dialog('project-dialog').style.setProperty('--project-image-ratio', String(image.width / image.height));
-    projectPhoto.width = image.width;
-    projectPhoto.height = image.height;
-    projectPhoto.alt = view.alt;
-    projectSource.srcset = view.avifSrcset;
-    projectPhoto.src = image.webp;
-    projectLabel.textContent = view.title;
-    show('project-dialog');
+    const { photoSrc, photoAvif, photoSrcset, photoWidth, photoHeight, photoAlt, photoTitle } = button.dataset;
+    const width = Number(photoWidth), height = Number(photoHeight);
+    if (!photoSrc || !width || !height || !projectPhoto || !projectSource || !projectLabel) return;
+    dialog('project-dialog').style.setProperty('--project-image-ratio', String(width / height));
+    projectPhoto.width = width;
+    projectPhoto.height = height;
+    projectPhoto.alt = photoAlt ?? '';
+    if (photoAvif) projectSource.srcset = photoAvif;
+    else projectSource.removeAttribute('srcset');
+    if (photoSrcset) projectPhoto.srcset = photoSrcset;
+    else projectPhoto.removeAttribute('srcset');
+    projectPhoto.sizes = projectSource.sizes;
+    projectPhoto.src = photoSrc;
+    projectLabel.textContent = photoTitle ?? '';
+    show('project-dialog', button);
   });
 });
 document.querySelector('[data-project-brief]')?.addEventListener('click', async () => {

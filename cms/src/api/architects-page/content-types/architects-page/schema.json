@@ -1,0 +1,299 @@
+{
+  "kind": "singleType",
+  "collectionName": "architects_pages",
+  "info": {
+    "singularName": "architects-page",
+    "pluralName": "architects-pages",
+    "displayName": "For Architects page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seoTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "seoDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "heroHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroButton": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "partnershipLink": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "challengeLabel": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "challengeHeading": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "challengeEmphasis": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "challengeTitle1": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "challengeDetail1": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "challengeTitle2": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "challengeDetail2": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "challengeTitle3": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "challengeDetail3": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "challengeTitle4": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "challengeDetail4": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "challengeTitle5": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "challengeDetail5": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "partnershipHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "partnershipEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "partnershipIntroduction": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "designHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "designDescription": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "coordinationHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "coordinationDescription": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "reportHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "reportEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "reportIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "enquiryHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "enquiryEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "enquiryIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "enquiryWhatsAppMessage": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "reportItemTitle1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "reportItemTitle2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "reportItemTitle3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "reportItemTitle4": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "reportItemDescription1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "reportItemDescription2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "reportItemDescription3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "reportItemDescription4": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeItemTitle1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeItemTitle2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeItemTitle3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeItemEmphasis1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeItemEmphasis2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeItemEmphasis3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeItemDescription1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeItemDescription2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeItemDescription3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "partnershipImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "reportImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "enquiryImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

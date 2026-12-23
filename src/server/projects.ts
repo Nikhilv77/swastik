@@ -5,6 +5,14 @@ import { z } from 'astro/zod';
 const projectSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const documentIdPattern = /^[a-z0-9]{1,64}$/;
 const previewLifetime = 10 * 60 * 1000;
+const projectImageSchema = z.object({
+  url: z.string(),
+  alternativeText: z.string().nullish(),
+  caption: z.string().nullish(),
+  width: z.number().int().positive().nullish(),
+  height: z.number().int().positive().nullish(),
+  formats: z.unknown().optional(),
+});
 const projectSchema = z.object({
   title: z.string().trim().min(1),
   slug: z.string().regex(projectSlug),
@@ -13,13 +21,11 @@ const projectSchema = z.object({
   scope: z.string().nullish(),
   swastikRole: z.string().nullish(),
   coverCaption: z.string().nullish(),
-  cover: z.object({
-    url: z.string(),
-    alternativeText: z.string().nullish(),
-    width: z.number().int().positive().nullish(),
-    height: z.number().int().positive().nullish(),
-    formats: z.unknown().optional(),
-  }).nullish(),
+  cover: projectImageSchema.nullish(),
+  projectType: z.string().trim().nullish(),
+  location: z.string().trim().nullish(),
+  executionChallenges: z.string().trim().nullish(),
+  gallery: z.array(projectImageSchema).nullish(),
 });
 const coverFormats = z.record(z.string(), z.unknown());
 const coverVariant = z.object({
@@ -61,10 +67,11 @@ export function getCmsOrigin() {
   return url.origin;
 }
 
-async function readProjects(path: string, query: URLSearchParams, origin: string) {
+async function readProjects(path: string, query: URLSearchParams, origin: string, includeGallery = false) {
   const token = getSecret('SWASTIK_CMS_READ_TOKEN');
   if (!token) throw new Error('SWASTIK_CMS_READ_TOKEN is required when the CMS is enabled.');
-  query.set('populate', 'cover');
+  query.set('populate[0]', 'cover');
+  if (includeGallery) query.set('populate[1]', 'gallery');
   const url = new URL(path, origin);
   url.search = query.toString();
   const response = await fetch(url, {
@@ -85,6 +92,13 @@ function parseProject(input: unknown, origin: string): PortfolioProject {
       throw new Error('Project images must come from the configured CMS.');
     }
     project.cover.url = image.href;
+  }
+  if (project.gallery) {
+    project.gallery = project.gallery.flatMap(photo => {
+      const image = URL.parse(photo.url, origin);
+      if (!image || image.origin !== origin || image.username || image.password) return [];
+      return [{ ...photo, url: image.href }];
+    });
   }
   return project;
 }
@@ -115,7 +129,7 @@ export async function findPublishedProject(slug: string) {
   const origin = getCmsOrigin();
   if (!origin || !projectSlug.test(slug)) return null;
   const query = new URLSearchParams({ status: 'published', 'filters[slug][$eq]': slug, 'pagination[pageSize]': '1' });
-  const result = projectListSchema.parse(await readProjects('/api/portfolio-projects', query, origin));
+  const result = projectListSchema.parse(await readProjects('/api/portfolio-projects', query, origin, true));
   return result.data.length ? parseProject(result.data[0], origin) : null;
 }
 
@@ -133,7 +147,7 @@ export function verifyProjectPreview(query: URLSearchParams) {
 
 export async function findDraftProject(id: string, origin: string) {
   const query = new URLSearchParams({ status: 'draft' });
-  const result = await readProjects(`/api/portfolio-projects/${id}`, query, origin);
+  const result = await readProjects(`/api/portfolio-projects/${id}`, query, origin, true);
   if (result === null) return null;
   return parseProject(z.object({ data: z.unknown() }).parse(result).data, origin);
 }

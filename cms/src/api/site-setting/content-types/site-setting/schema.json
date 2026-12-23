@@ -1,0 +1,113 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site settings",
+    "description": "Edit a draft, preview it, then publish. The website keeps its existing layout."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "brandName": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "brandDescriptorFirst": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "brandDescriptorSecond": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "primaryCtaLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "footerDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 300
+    },
+    "footerExploreLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "footerWorkLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "contactLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "copyrightText": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "whatsappLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "phone": {
+      "type": "string",
+      "required": false,
+      "maxLength": 40
+    },
+    "email": {
+      "type": "email",
+      "required": false,
+      "maxLength": 254
+    },
+    "whatsappNumber": {
+      "type": "string",
+      "required": false,
+      "maxLength": 15,
+      "regex": "^[1-9][0-9]{6,14}$"
+    },
+    "instagramHandle": {
+      "type": "string",
+      "required": false,
+      "maxLength": 30,
+      "regex": "^[a-zA-Z0-9._]{1,30}$"
+    },
+    "serviceAreas": {
+      "type": "component",
+      "component": "shared.service-area",
+      "repeatable": true,
+      "required": true,
+      "min": 1,
+      "max": 20
+    },
+    "navigation": {
+      "type": "component",
+      "component": "shared.navigation-item",
+      "repeatable": true,
+      "required": true,
+      "min": 6,
+      "max": 6
+    },
+    "defaultSeoTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "defaultSeoDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 320
+    }
+  }
+}

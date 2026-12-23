@@ -1,9 +1,11 @@
 ---
 import { routes } from '../data/routes';
 import BrandLockup from './BrandLockup.astro';
+import { defaultSiteSettings } from '../lib/site-content';
 interface Props { class?: string; }
 const { class: className } = Astro.props;
+const settings = Astro.locals.siteSettings ?? defaultSiteSettings;
 ---
-<a class:list={['brand', className]} href={Astro.url.pathname === routes.home ? '#about' : routes.home} aria-label="Swastik Execution Partner for Architects — home">
+<a class:list={['brand', className]} href={Astro.url.pathname === routes.home ? '#about' : routes.home} aria-label={`${settings.brandName} ${settings.brandDescriptorFirst} ${settings.brandDescriptorSecond} — home`}>
   <BrandLockup />
 </a>

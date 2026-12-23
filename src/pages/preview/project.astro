@@ -21,6 +21,6 @@ const project = await findDraftProject(id, origin).catch(error => {
 if (project === undefined) return new Response('Project preview is temporarily unavailable.', { status: 503, headers });
 if (!project) return new Response('Project not found.', { status: 404, headers });
 ---
-<Layout title={`Preview · ${project.title} — Swastik`}>
+<Layout title={`Preview · ${project.title} — Swastik`} noindex>
   <PortfolioProject project={project} preview />
 </Layout>

@@ -1,42 +1,54 @@
 ---
-import { Picture } from 'astro:assets';
+export const prerender = false;
+import CmsPicture from '../components/CmsPicture.astro';
 import courtyard from '../../assets/site-images/architects-courtyard.png';
 import materialStudy from '../../assets/site-images/architects-material-study.png';
 import siteReview from '../../assets/site-images/architects-site-review.png';
 import enquiryCourtyard from '../../assets/site-images/architects-enquiry-courtyard.png';
+import '../styles/execution-hero.css';
 import Layout from '../layouts/Layout.astro';
+import { getEditorialPage } from '../server/editorial';
+const { copy, images } = await getEditorialPage('architects-page', Astro.locals);
 import ProjectBriefForm from '../components/ProjectBriefForm.astro';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
-import { serviceAreas } from '../data/site';
+import { getSiteSettings } from '../server/site-content';
+const sharedSettings = await getSiteSettings();
+Astro.locals.siteSettings = sharedSettings;
+const serviceAreas = sharedSettings.serviceAreas.map(area => area.name);
 
 const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(serviceAreas);
 
+const challenges = [
+  { title: copy.challengeTitle1, detail: copy.challengeDetail1, icon: 'M3 4h18v13H9l-6 4z M7 9h10 M7 13h6' },
+  { title: copy.challengeTitle2, detail: copy.challengeDetail2, icon: 'M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4 M8 15l3 3 5-5' },
+  { title: copy.challengeTitle3, detail: copy.challengeDetail3, icon: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21a7 7 0 0 1 14 0 M16 4a4 4 0 0 1 0 7 M17 15q5 1 5 6' },
+  { title: copy.challengeTitle4, detail: copy.challengeDetail4, icon: 'M3 3h13v10H7l-4 3z M19 8h2v13l-4-3h-7v-2' },
+  { title: copy.challengeTitle5, detail: copy.challengeDetail5, icon: 'M12 2l10 5-10 5L2 7z M2 12l10 5 10-5 M2 17l10 5 10-5' },
+];
+
 const weeklyReport = [
-  { title: 'Site progress', detail: 'Completed work with dated site photos.' },
-  { title: 'Next on site', detail: 'Upcoming trades, deliveries and work areas.' },
-  { title: 'Studio decisions', detail: 'Drawing queries, finish selections and due dates.' },
-  { title: 'Approved drawings', detail: 'Current revisions and site instructions.' },
+  { title: copy.reportItemTitle1, detail: copy.reportItemDescription1 },
+  { title: copy.reportItemTitle2, detail: copy.reportItemDescription2 },
+  { title: copy.reportItemTitle3, detail: copy.reportItemDescription3 },
+  { title: copy.reportItemTitle4, detail: copy.reportItemDescription4 },
 ];
 
 const commercialSteps = [
-  { title: 'Scope &', accent: 'pricing', detail: 'Our quote sets out what’s included, what’s excluded and who handles each trade.' },
-  { title: 'Written', accent: 'approval', detail: 'We document how changes affect cost and schedule, then get written approval before work proceeds.' },
-  { title: 'Payments &', accent: 'handover', detail: 'We track payment milestones and list outstanding work and documents for handover.' },
+  { title: copy.scopeItemTitle1, accent: copy.scopeItemEmphasis1, detail: copy.scopeItemDescription1 },
+  { title: copy.scopeItemTitle2, accent: copy.scopeItemEmphasis2, detail: copy.scopeItemDescription2 },
+  { title: copy.scopeItemTitle3, accent: copy.scopeItemEmphasis3, detail: copy.scopeItemDescription3 },
 ];
 ---
-<Layout
-  title="For Architects & Interior Designers | Swastik"
-  description="Work with Swastik on drawing-led execution, weekly site reporting and documented approvals across Mumbai, Thane and Navi Mumbai."
+<Layout title={copy.seoTitle} description={copy.seoDescription}
   contactHref="#enquiry"
-  floatingWhatsApp={false}
 >
-  <section class="architects-hero" aria-labelledby="architects-title" data-section>
-    <div class="architects-hero-media">
-      <Picture
-        src={courtyard}
+  <section class="execution-hero" aria-labelledby="architects-title" data-section>
+    <div class="execution-hero-media">
+      <CmsPicture
+        media={images.heroImage} src={courtyard}
         alt="Concept rendering of a sunlit limestone and timber residence around a tree-filled courtyard"
         widths={[480, 800, 1200, 1440, courtyard.width]}
-        sizes="(max-width: 850px) 88vw, 42vw"
+        sizes="100vw"
         formats={['avif']}
         fallbackFormat="webp"
         quality={82}
@@ -45,23 +57,42 @@ const commercialSteps = [
       />
     </div>
     <div class="section-copy">
-      <h1 id="architects-title"><span>For architects &amp;</span><span><em>interior designers.</em></span></h1>
-      <p class="architects-lead">From drawing review to handover, we keep site work aligned with your design.</p>
+      <h1 id="architects-title"><span>{copy.heroHeading}</span><span><em>{copy.heroEmphasis}</em></span></h1>
+      <p class="architects-lead">{copy.heroIntroduction}</p>
       <div class="architects-hero-actions">
-        <a class="button button-filled" href="#enquiry">Discuss a project</a>
-        <a class="text-link" href="#partnership">How we work</a>
+        <a class="button button-filled" href="#enquiry">{copy.heroButton}</a>
+        <a class="text-link" href="#partnership">{copy.partnershipLink}</a>
       </div>
     </div>
   </section>
 
+  <section class="challenges" id="challenges" aria-labelledby="challenges-title" data-section>
+    <div class="section-copy">
+      <span class="challenge-label">{copy.challengeLabel}</span>
+      <h2 id="challenges-title"><span>{copy.challengeHeading}</span> <span><em>{copy.challengeEmphasis}</em></span></h2>
+    </div>
+    <ol role="list">
+      {challenges.map(({ title, detail, icon }, index) => (
+        <li>
+          <div class="challenge-marker" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d={icon} /></svg>
+          </div>
+          <h3>{title}</h3>
+          <p>{detail}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
   <section class="partnership" id="partnership" aria-labelledby="partnership-title" data-section>
     <div class="section-copy">
-      <h2 id="partnership-title"><span>Your studio leads.</span><span><em>We run the site.</em></span></h2>
-      <p class="architects-lead">Your studio stays the client’s point of contact. Before work starts, we agree how to share updates and get decisions signed off.</p>
+      <h2 id="partnership-title"><span>{copy.partnershipHeading}</span><span><em>{copy.partnershipEmphasis}</em></span></h2>
+      <p class="architects-lead">{copy.partnershipIntroduction}</p>
     </div>
     <figure class="partnership-photo">
-      <Picture
-        src={materialStudy}
+      <CmsPicture
+        media={images.partnershipImage} src={materialStudy}
         alt="An architectural section drawing laid beside walnut, limestone and bronze samples"
         widths={[480, 768, 1080, materialStudy.width]}
         sizes="(max-width: 850px) 88vw, 42vw"
@@ -73,24 +104,24 @@ const commercialSteps = [
     </figure>
     <div class="partnership-roles">
       <div>
-        <h3>Design decisions</h3>
-        <p>You issue drawings and sign off on finishes and revisions.</p>
+        <h3>{copy.designHeading}</h3>
+        <p>{copy.designDescription}</p>
       </div>
       <div>
-        <h3>Site coordination</h3>
-        <p>We schedule trades, check the work and bring site changes to you for approval.</p>
+        <h3>{copy.coordinationHeading}</h3>
+        <p>{copy.coordinationDescription}</p>
       </div>
     </div>
   </section>
 
   <section class="site-report" id="reporting" aria-labelledby="reporting-title" data-section>
     <div class="section-copy">
-      <h2 id="reporting-title"><span>Know where</span><span><em>the site stands.</em></span></h2>
-      <p class="architects-lead">A weekly update on what’s done, what’s next and what needs your decision.</p>
+      <h2 id="reporting-title"><span>{copy.reportHeading}</span><span><em>{copy.reportEmphasis}</em></span></h2>
+      <p class="architects-lead">{copy.reportIntroduction}</p>
     </div>
     <div class="site-report-photo">
-      <Picture
-        src={siteReview}
+      <CmsPicture
+        media={images.reportImage} src={siteReview}
         alt="Illustrative scene of two people reviewing a drawing beside a window on site"
         widths={[480, 768, 1120, siteReview.width]}
         sizes="(max-width: 850px) 88vw, 52vw"
@@ -109,8 +140,8 @@ const commercialSteps = [
 
   <section class="architects-scope" id="scope" aria-labelledby="scope-title" data-section>
     <div class="section-copy">
-      <h2 id="scope-title"><span>A clear scope.</span><span><em>Changes in writing.</em></span></h2>
-      <p class="architects-lead">We agree on scope, sign-offs and payment milestones before work starts.</p>
+      <h2 id="scope-title"><span>{copy.scopeHeading}</span><span><em>{copy.scopeEmphasis}</em></span></h2>
+      <p class="architects-lead">{copy.scopeIntroduction}</p>
     </div>
     <ul class="scope-items" role="list">
       {commercialSteps.map(({ title, accent, detail }) => (
@@ -121,16 +152,16 @@ const commercialSteps = [
 
   <section class="architects-enquiry" id="enquiry" aria-labelledby="enquiry-title" data-section>
     <div class="section-copy">
-      <h2 id="enquiry-title"><span>Let’s discuss</span><span><em>your project.</em></span></h2>
-      <p class="architects-lead">Share your project brief. We work across {areas}.</p>
-      <WhatsAppLink message="Hello Swastik, I’d like to discuss execution support for a project from my studio." />
+      <h2 id="enquiry-title"><span>{copy.enquiryHeading}</span><span><em>{copy.enquiryEmphasis}</em></span></h2>
+      <p class="architects-lead">{copy.enquiryIntroduction} {areas}.</p>
+      <WhatsAppLink message={copy.enquiryWhatsAppMessage} />
     </div>
     <div class="enquiry-form">
       <ProjectBriefForm variant="architects" />
     </div>
     <div class="enquiry-photo">
-      <Picture
-        src={enquiryCourtyard}
+      <CmsPicture
+        media={images.enquiryImage} decorative src={enquiryCourtyard}
         alt=""
         widths={[480, 768, 1120, enquiryCourtyard.width]}
         sizes="(max-width: 960px) 85vw, (max-width: 1600px) 44vw, 44rem"
@@ -144,27 +175,6 @@ const commercialSteps = [
 </Layout>
 
 <style>
-  .architects-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-    grid-template-areas: 'copy photo';
-    align-items: center;
-    gap: clamp(2.5rem, 4vw, 4.5rem);
-    padding: calc(var(--header-height) + clamp(2.5rem, 3vw, 3rem)) var(--page-gutter) clamp(2rem, 2.5vw, 2.75rem);
-  }
-  .architects-hero-media {
-    grid-area: photo;
-    aspect-ratio: 1.5;
-    max-height: 32rem;
-    overflow: clip;
-    border-radius: .25rem;
-  }
-  .architects-hero-media :global(picture), .architects-hero-media :global(img) { display: block; width: 100%; height: 100%; }
-  .architects-hero-media :global(img) { object-fit: cover; object-position: 61% center; }
-  .architects-hero .section-copy { grid-area: copy; width: 100%; min-width: 0; }
-  .architects-hero h1 { font-size: clamp(3rem, 4.5vw, 5.125rem); line-height: 1.02; }
-  .architects-hero h1 span { display: block; }
-  .architects-hero h1 em { font-size: 1.16em; }
   .section-copy > .architects-lead {
     max-width: 36ch;
     margin-top: clamp(.9rem, 1.6vw, 1.5rem);
@@ -174,11 +184,57 @@ const commercialSteps = [
     letter-spacing: -.018em;
     line-height: 1.5;
   }
-  .architects-hero .section-copy > .architects-lead { max-width: 32ch; }
   .architects-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem clamp(1rem, 2vw, 1.8rem); margin-top: 1.75rem; }
   .architects-hero-actions .button { background: var(--color-ivory); color: var(--color-background); }
   .architects-hero-actions .button:hover { background: var(--color-ivory); border-color: transparent; }
   .architects-hero-actions .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .25rem 0 0; border: 0; font-size: 1rem; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .35em; }
+  .challenges {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 5rem);
+    padding: clamp(3rem, 5vw, 6rem) var(--page-gutter);
+  }
+  .challenges .section-copy { width: 100%; }
+  .challenge-label, .challenge-marker {
+    text-transform: uppercase;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .15em;
+    color: var(--color-peach);
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    min-height: 25px;
+    margin-bottom: 1rem;
+  }
+  .challenge-label::before { content: ''; width: 2rem; height: 1px; background: currentColor; }
+  .challenges h2 { font-size: clamp(2.4rem, 3.35vw, 4.2rem); line-height: 1.06; text-wrap: balance; }
+  .challenges ol {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2.6rem clamp(1.4rem, 2vw, 3rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .challenges h3 { text-wrap: balance; font-size: clamp(1.16rem, 1.4vw, 1.6rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.25; }
+  .challenges li p { margin-top: .65rem; font-size: 1rem; line-height: 1.6; color: var(--color-muted); text-wrap: pretty; }
+  /* Align the descriptions even when headings wrap to different lengths. */
+  @media (min-width: 581px) {
+    .challenges li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  }
+  .challenges h2 span { display: inline; }
+  @media (max-width: 1199px) {
+    .challenges ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 850px) {
+    .challenges ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 580px) {
+    .challenges ol { grid-template-columns: 1fr; gap: 1.7rem; }
+    .challenges li { display: grid; grid-template-columns: 2.75rem 1fr; }
+    .challenge-marker { grid-row: span 2; flex-direction: column-reverse; justify-content: flex-end; align-items: start; gap: .5rem; }
+  }
   .partnership {
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
@@ -314,8 +370,6 @@ const commercialSteps = [
     }
   }
   @media (max-width: 850px) {
-    .architects-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'photo'; gap: 1.75rem; }
-    .architects-hero-media { aspect-ratio: 1.52; }
     .partnership { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'introduction' 'photo' 'roles'; }
     .partnership-photo { aspect-ratio: 1.52; }
     .site-report {
@@ -326,10 +380,7 @@ const commercialSteps = [
     .site-report-photo { border-radius: .25rem; }
   }
   @media (max-width: 760px) {
-    .architects-hero { padding: calc(var(--header-height) + 2.125rem) var(--page-gutter) 2rem; }
-    .architects-hero h1 { font-size: clamp(2.35rem, 9.9vw, 4.2rem); }
     .architects-hero-actions { margin-top: 1.2rem; }
-    .architects-hero-media :global(img) { object-position: 82% center; }
     .partnership { padding-block: 2rem 3rem; }
     .site-report { padding-block: 2.25rem 3rem; }
     .architects-scope { padding-block: 2.75rem 3rem; }

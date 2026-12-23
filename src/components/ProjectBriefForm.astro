@@ -4,9 +4,8 @@ import EnquiryFields from './EnquiryFields.astro';
 interface Props { variant?: 'home' | 'architects' | 'contact'; }
 const { variant = 'home' } = Astro.props;
 const includeContact = variant !== 'home';
-const preview = import.meta.env.DEV;
 ---
-<form class:list={['brief-form', { 'enquiry-brief': includeContact }]} id="brief-form" method="post" data-audience={variant} aria-describedby="brief-message">
+<form class:list={['brief-form', { 'enquiry-brief': includeContact }]} id="brief-form" method="post" data-audience={variant} data-cms-preview={Astro.locals.cmsPreview ? 'true' : undefined} aria-describedby="brief-message">
   {variant !== 'home' ? <EnquiryFields audience={variant} /> : <>
     <label>Project type<select name="type">
       {projectTypes.map(type => <option>{type}</option>)}
@@ -18,7 +17,7 @@ const preview = import.meta.env.DEV;
     ? <>
       <div hidden><input name="website" tabindex="-1" autocomplete="off" /></div>
       <div class="brief-actions">
-        <button class="button button-filled" type="submit" disabled>{preview ? 'Send test enquiry' : 'Send enquiry'}</button>
+        <button class="button button-filled" type="submit" disabled>Send enquiry</button>
         <button class="text-link" type="button" data-download-brief disabled>Download brief</button>
       </div>
     </>

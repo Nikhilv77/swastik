@@ -1,15 +1,17 @@
 ---
 interface Props { stacked?: boolean; }
+import { defaultSiteSettings } from '../lib/site-content';
 const { stacked = false } = Astro.props;
+const settings = Astro.locals.siteSettings ?? defaultSiteSettings;
 ---
 <span class:list={['brand-lockup', { 'brand-lockup-stacked': stacked }]}>
   <img class="brand-symbol" src="/brand/swastik-mark.webp" alt="" width="151" height="320" decoding="async" />
   <span class="brand-type">
-    <span class="brand-name">Swastik</span>
+    <span class="brand-name">{settings.brandName}</span>
     <span class="brand-divider" aria-hidden="true"></span>
     <span class="brand-descriptor">
-      <span>Execution Partner</span>
-      <span>For Architects</span>
+      <span>{settings.brandDescriptorFirst}</span>
+      <span>{settings.brandDescriptorSecond}</span>
     </span>
   </span>
 </span>

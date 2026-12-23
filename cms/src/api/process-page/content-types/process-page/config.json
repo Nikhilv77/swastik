@@ -1,0 +1,595 @@
+{
+  "metadatas": {
+    "seoTitle": {
+      "edit": {
+        "label": "Seo Title"
+      }
+    },
+    "seoDescription": {
+      "edit": {
+        "label": "Seo Description"
+      }
+    },
+    "heroHeading": {
+      "edit": {
+        "label": "Hero Heading"
+      }
+    },
+    "heroEmphasis": {
+      "edit": {
+        "label": "Hero Emphasis"
+      }
+    },
+    "heroIntroduction": {
+      "edit": {
+        "label": "Hero Introduction"
+      }
+    },
+    "heroStagesLink": {
+      "edit": {
+        "label": "Hero Stages Link"
+      }
+    },
+    "heroEnquiryLink": {
+      "edit": {
+        "label": "Hero Enquiry Link"
+      }
+    },
+    "stagesHeading": {
+      "edit": {
+        "label": "Stages Heading"
+      }
+    },
+    "stagesEmphasis": {
+      "edit": {
+        "label": "Stages Emphasis"
+      }
+    },
+    "recordsHeading": {
+      "edit": {
+        "label": "Records Heading"
+      }
+    },
+    "recordsEmphasis": {
+      "edit": {
+        "label": "Records Emphasis"
+      }
+    },
+    "recordsIntroduction": {
+      "edit": {
+        "label": "Records Introduction"
+      }
+    },
+    "closingEmphasis": {
+      "edit": {
+        "label": "Closing Emphasis"
+      }
+    },
+    "closingEnquiryLink": {
+      "edit": {
+        "label": "Closing Enquiry Link"
+      }
+    },
+    "closingArchitectsLink": {
+      "edit": {
+        "label": "Closing Architects Link"
+      }
+    },
+    "closingHeading": {
+      "edit": {
+        "label": "Closing Heading"
+      }
+    },
+    "closingAreasPrefix": {
+      "edit": {
+        "label": "Closing Areas Prefix"
+      }
+    },
+    "closingIntroduction": {
+      "edit": {
+        "label": "Closing Introduction"
+      }
+    },
+    "phaseTitle1": {
+      "edit": {
+        "label": "Phase Title 1"
+      }
+    },
+    "phaseTitle2": {
+      "edit": {
+        "label": "Phase Title 2"
+      }
+    },
+    "phaseTitle3": {
+      "edit": {
+        "label": "Phase Title 3"
+      }
+    },
+    "phaseDescription1": {
+      "edit": {
+        "label": "Phase Description 1"
+      }
+    },
+    "phaseDescription2": {
+      "edit": {
+        "label": "Phase Description 2"
+      }
+    },
+    "phaseDescription3": {
+      "edit": {
+        "label": "Phase Description 3"
+      }
+    },
+    "phaseImageAlt1": {
+      "edit": {
+        "label": "Phase Image Alt 1"
+      }
+    },
+    "phaseImageAlt2": {
+      "edit": {
+        "label": "Phase Image Alt 2"
+      }
+    },
+    "phaseImageAlt3": {
+      "edit": {
+        "label": "Phase Image Alt 3"
+      }
+    },
+    "recordTitle1": {
+      "edit": {
+        "label": "Record Title 1"
+      }
+    },
+    "recordTitle2": {
+      "edit": {
+        "label": "Record Title 2"
+      }
+    },
+    "recordTitle3": {
+      "edit": {
+        "label": "Record Title 3"
+      }
+    },
+    "recordEmphasis1": {
+      "edit": {
+        "label": "Record Emphasis 1"
+      }
+    },
+    "recordEmphasis2": {
+      "edit": {
+        "label": "Record Emphasis 2"
+      }
+    },
+    "recordEmphasis3": {
+      "edit": {
+        "label": "Record Emphasis 3"
+      }
+    },
+    "recordTiming1": {
+      "edit": {
+        "label": "Record Timing 1"
+      }
+    },
+    "recordTiming2": {
+      "edit": {
+        "label": "Record Timing 2"
+      }
+    },
+    "recordTiming3": {
+      "edit": {
+        "label": "Record Timing 3"
+      }
+    },
+    "recordDescription1": {
+      "edit": {
+        "label": "Record Description 1"
+      }
+    },
+    "recordDescription2": {
+      "edit": {
+        "label": "Record Description 2"
+      }
+    },
+    "recordDescription3": {
+      "edit": {
+        "label": "Record Description 3"
+      }
+    },
+    "stageTitle1": {
+      "edit": {
+        "label": "Stage Title 1"
+      }
+    },
+    "stageDescription1": {
+      "edit": {
+        "label": "Stage Description 1"
+      }
+    },
+    "stageTitle2": {
+      "edit": {
+        "label": "Stage Title 2"
+      }
+    },
+    "stageDescription2": {
+      "edit": {
+        "label": "Stage Description 2"
+      }
+    },
+    "stageTitle3": {
+      "edit": {
+        "label": "Stage Title 3"
+      }
+    },
+    "stageDescription3": {
+      "edit": {
+        "label": "Stage Description 3"
+      }
+    },
+    "stageTitle4": {
+      "edit": {
+        "label": "Stage Title 4"
+      }
+    },
+    "stageDescription4": {
+      "edit": {
+        "label": "Stage Description 4"
+      }
+    },
+    "stageTitle5": {
+      "edit": {
+        "label": "Stage Title 5"
+      }
+    },
+    "stageDescription5": {
+      "edit": {
+        "label": "Stage Description 5"
+      }
+    },
+    "stageTitle6": {
+      "edit": {
+        "label": "Stage Title 6"
+      }
+    },
+    "stageDescription6": {
+      "edit": {
+        "label": "Stage Description 6"
+      }
+    },
+    "stageTitle7": {
+      "edit": {
+        "label": "Stage Title 7"
+      }
+    },
+    "stageDescription7": {
+      "edit": {
+        "label": "Stage Description 7"
+      }
+    },
+    "phaseImage1": {
+      "edit": {
+        "label": "Phase Image 1",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "phaseImage2": {
+      "edit": {
+        "label": "Phase Image 2",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "phaseImage3": {
+      "edit": {
+        "label": "Phase Image 3",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "heroImage": {
+      "edit": {
+        "label": "Hero Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    }
+  },
+  "layouts": {
+    "edit": [
+      [
+        {
+          "name": "heroHeading",
+          "size": 6
+        },
+        {
+          "name": "heroEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "heroIntroduction",
+          "size": 6
+        },
+        {
+          "name": "heroStagesLink",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "heroEnquiryLink",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "heroImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "stagesHeading",
+          "size": 6
+        },
+        {
+          "name": "stagesEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "phaseTitle1",
+          "size": 6
+        },
+        {
+          "name": "phaseTitle2",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "phaseTitle3",
+          "size": 6
+        },
+        {
+          "name": "phaseDescription1",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "phaseDescription2",
+          "size": 6
+        },
+        {
+          "name": "phaseDescription3",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "phaseImageAlt1",
+          "size": 6
+        },
+        {
+          "name": "phaseImageAlt2",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "phaseImageAlt3",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "phaseImage1",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "phaseImage2",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "phaseImage3",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "stageTitle1",
+          "size": 6
+        },
+        {
+          "name": "stageDescription1",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "stageTitle2",
+          "size": 6
+        },
+        {
+          "name": "stageDescription2",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "stageTitle3",
+          "size": 6
+        },
+        {
+          "name": "stageDescription3",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "stageTitle4",
+          "size": 6
+        },
+        {
+          "name": "stageDescription4",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "stageTitle5",
+          "size": 6
+        },
+        {
+          "name": "stageDescription5",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "stageTitle6",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "stageDescription6",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "stageTitle7",
+          "size": 6
+        },
+        {
+          "name": "stageDescription7",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "recordsHeading",
+          "size": 6
+        },
+        {
+          "name": "recordsEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "recordsIntroduction",
+          "size": 6
+        },
+        {
+          "name": "recordTitle1",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "recordTitle2",
+          "size": 6
+        },
+        {
+          "name": "recordTitle3",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "recordEmphasis1",
+          "size": 6
+        },
+        {
+          "name": "recordEmphasis2",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "recordEmphasis3",
+          "size": 6
+        },
+        {
+          "name": "recordTiming1",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "recordTiming2",
+          "size": 6
+        },
+        {
+          "name": "recordTiming3",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "recordDescription1",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "recordDescription2",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "recordDescription3",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "closingEmphasis",
+          "size": 6
+        },
+        {
+          "name": "closingEnquiryLink",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "closingArchitectsLink",
+          "size": 6
+        },
+        {
+          "name": "closingHeading",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "closingAreasPrefix",
+          "size": 6
+        },
+        {
+          "name": "closingIntroduction",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "seoTitle",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "seoDescription",
+          "size": 12
+        }
+      ]
+    ]
+  }
+}

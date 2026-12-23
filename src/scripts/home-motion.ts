@@ -1,47 +1,41 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { animate as motionAnimate, spring } from 'motion';
 import SplitType from 'split-type';
 import Swiper from 'swiper';
+import { bindScrollLock } from './smooth-scroll-lock';
 import { EffectFade, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 const isMobile = () => window.innerWidth <= 760;
+let heroEntrancePlayed = false;
 
 /* --------------------------------------------------------------------------
    1. Selected Projects Showcase (Subtle Automatic Swiper EffectFade)
    -------------------------------------------------------------------------- */
 const swiperEl = document.querySelector<HTMLElement>('[data-projects-swiper]');
 
-if (swiperEl) {
-  new Swiper(swiperEl, {
+const showcase = document.querySelector<HTMLElement>('.rd-showcase');
+const swiper = swiperEl ? new Swiper(swiperEl, {
     modules: [EffectFade, Autoplay],
     effect: 'fade',
     fadeEffect: { crossFade: true },
-    speed: prefersReducedMotion ? 0 : 1400,
+    speed: motionPreference.matches ? 0 : 1400,
     loop: true,
     allowTouchMove: true,
-    autoplay: prefersReducedMotion
-      ? false
-      : {
-          delay: 4600,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        },
-  });
-}
+    autoplay: { delay: 4600, disableOnInteraction: false },
+  }) : null;
+swiper?.autoplay.stop();
 
 /* --------------------------------------------------------------------------
    2. Natural Twilight Sky & Background Shooting Star Pathway (Behind Villa)
    -------------------------------------------------------------------------- */
 function initNaturalStarSky() {
-  if (prefersReducedMotion) return;
   const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -215,24 +209,32 @@ function initNaturalStarSky() {
   });
   io.observe(canvas);
   rafId = requestAnimationFrame(render);
+  return () => {
+    cancelAnimationFrame(rafId);
+    ro.disconnect();
+    io.disconnect();
+    ctx.clearRect(0, 0, width, height);
+  };
 }
 
 /* --------------------------------------------------------------------------
-   3. GSAP + Lenis + SplitType + Motion + VanillaTilt Natural Choreography
+   3. GSAP + Lenis + SplitType Natural Choreography
    -------------------------------------------------------------------------- */
-function initMultiLibraryMotion() {
-  if (prefersReducedMotion) return;
+function initMultiLibraryMotion(context: gsap.Context) {
+  const events = new AbortController();
+  const eventOptions = { signal: events.signal };
+  let introObserver: MutationObserver | undefined;
 
   const lenis = new Lenis({
     duration: 1.25,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
   });
+  const unbindScrollLock = bindScrollLock(lenis);
 
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => {
-    lenis.raf(time * 1000);
-  });
+  const tick = (time: number) => lenis.raf(time * 1000);
+  gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
@@ -242,8 +244,9 @@ function initMultiLibraryMotion() {
       const target = document.querySelector<HTMLElement>(targetId);
       if (!target) return;
       event.preventDefault();
-      lenis.scrollTo(target, { offset: -64 });
-    });
+      const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
+      lenis.scrollTo(target, { offset: -headerHeight });
+    }, eventOptions);
   });
 
   const heroTitle = document.querySelector<HTMLElement>('#hero-title[data-split-heading]');
@@ -256,6 +259,8 @@ function initMultiLibraryMotion() {
 
   // Hero entrance choreography
   const playHeroEntrance = () => {
+    if (heroEntrancePlayed) return;
+    heroEntrancePlayed = true;
     const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     const heroImg = document.querySelector('.rd-hero-stage img');
     if (heroImg) {
@@ -296,13 +301,13 @@ function initMultiLibraryMotion() {
   };
 
   if (document.documentElement.dataset.intro) {
-    const observer = new MutationObserver(() => {
+    introObserver = new MutationObserver(() => {
       if (!document.documentElement.dataset.intro || document.documentElement.dataset.intro === 'leaving') {
-        observer.disconnect();
-        playHeroEntrance();
+        introObserver?.disconnect();
+        context.add(playHeroEntrance);
       }
     });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-intro'] });
+    introObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-intro'] });
   } else {
     playHeroEntrance();
   }
@@ -376,11 +381,11 @@ function initMultiLibraryMotion() {
 
   document.querySelectorAll<HTMLElement>('.rd-value-item').forEach((item) => {
     item.addEventListener('pointerenter', () => {
-      motionAnimate(item, { y: -4 }, { type: spring, stiffness: 320, damping: 24 });
-    });
+      context.add(() => gsap.to(item, { y: -4, duration: 0.3, ease: 'power2.out' }));
+    }, eventOptions);
     item.addEventListener('pointerleave', () => {
-      motionAnimate(item, { y: 0 }, { type: spring, stiffness: 280, damping: 24 });
-    });
+      context.add(() => gsap.to(item, { y: 0, duration: 0.4, ease: 'power2.out' }));
+    }, eventOptions);
   });
 
   // Our Services
@@ -521,14 +526,83 @@ function initMultiLibraryMotion() {
         const rect = btn.getBoundingClientRect();
         const relX = (event.clientX - rect.left - rect.width / 2) * 0.14;
         const relY = (event.clientY - rect.top - rect.height / 2) * 0.2;
-        gsap.to(btn, { x: relX, y: relY, duration: 0.3, ease: 'power2.out' });
-      });
+        context.add(() => gsap.to(btn, { x: relX, y: relY, duration: 0.3, ease: 'power2.out' }));
+      }, eventOptions);
       btn.addEventListener('pointerleave', () => {
-        gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: 'elastic.out(1, 0.45)' });
-      });
+        context.add(() => gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: 'elastic.out(1, 0.45)' }));
+      }, eventOptions);
     });
+  }
+  return () => {
+    events.abort();
+    introObserver?.disconnect();
+    gsap.ticker.remove(tick);
+    unbindScrollLock();
+    lenis.destroy();
+    heroSplit?.revert();
+    sectionSplits.forEach(split => split.revert());
+  };
+}
+
+const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
+let paused = false;
+let stopMotion: (() => void) | undefined;
+let hoveringShowcase = false;
+let focusingShowcase = false;
+
+function syncSlideshow() {
+  if (!swiper) return;
+  const stopped = paused || motionPreference.matches || document.hidden || hoveringShowcase || focusingShowcase;
+  if (stopped) {
+    swiper.autoplay.stop();
+    // Finish an in-flight fade immediately when motion is disabled.
+    swiper.setTransition(0);
+    swiper.slideTo(swiper.activeIndex, 0, false);
+    swiper.transitionEnd(false);
+  } else {
+    swiper.params.speed = 1400;
+    swiper.autoplay.start();
   }
 }
 
-initNaturalStarSky();
-initMultiLibraryMotion();
+function syncMotion() {
+  stopMotion?.();
+  stopMotion = undefined;
+  const stopped = paused || motionPreference.matches || document.hidden;
+  document.documentElement.toggleAttribute('data-motion-paused', paused);
+  if (!stopped) {
+    const stopSky = initNaturalStarSky();
+    const context = gsap.context(() => {});
+    let cleanup: (() => void) | undefined;
+    context.add(() => { cleanup = initMultiLibraryMotion(context); });
+    stopMotion = () => {
+      context.revert();
+      cleanup?.();
+      stopSky?.();
+    };
+  }
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.disabled = motionPreference.matches;
+    toggle.setAttribute('aria-pressed', String(paused || motionPreference.matches));
+    toggle.textContent = motionPreference.matches ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion';
+  }
+  syncSlideshow();
+}
+
+toggle?.addEventListener('click', () => {
+  paused = !paused;
+  syncMotion();
+});
+motionPreference.addEventListener('change', syncMotion);
+// Pause in background tabs, and on pointer/keyboard engagement with the showcase.
+// The decorative Swiper itself deliberately does not intercept pointer events.
+document.addEventListener('visibilitychange', syncMotion);
+showcase?.addEventListener('mouseenter', () => { hoveringShowcase = true; syncSlideshow(); });
+showcase?.addEventListener('mouseleave', () => { hoveringShowcase = false; syncSlideshow(); });
+showcase?.addEventListener('focusin', () => { focusingShowcase = true; syncSlideshow(); });
+showcase?.addEventListener('focusout', event => {
+  focusingShowcase = event.relatedTarget instanceof Node && Boolean(showcase?.contains(event.relatedTarget));
+  syncSlideshow();
+});
+syncMotion();

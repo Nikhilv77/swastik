@@ -1,33 +1,34 @@
 ---
+export const prerender = false;
 import Layout from '../layouts/Layout.astro';
 import ProjectBriefForm from '../components/ProjectBriefForm.astro';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
 import { routes } from '../data/routes';
-import { serviceAreas } from '../data/site';
+import { getContactPage, getSiteSettings } from '../server/site-content';
 import sceneImages from '../data/scene-images.json';
 
-const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(serviceAreas);
-const phone = import.meta.env.PUBLIC_SWASTIK_PHONE?.trim();
-const email = import.meta.env.PUBLIC_SWASTIK_EMAIL?.trim();
-const instagram = import.meta.env.PUBLIC_SWASTIK_INSTAGRAM_HANDLE?.trim();
+const [settings, content] = await Promise.all([Astro.locals.siteSettings ?? getSiteSettings(), Astro.locals.contactPage ?? getContactPage()]);
+Astro.locals.siteSettings = settings;
+const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(settings.serviceAreas.map(area => area.name));
+const { phone, email, instagramHandle: instagram } = settings;
 const phoneNumber = phone?.replace(/[\s().-]/g, '');
 const photo = sceneImages.contact.at(-1)!;
 const photoAvif = sceneImages.contact.map(({ avif, width }) => `${avif} ${width}w`).join(', ');
 const photoWebp = sceneImages.contact.map(({ webp, width }) => `${webp} ${width}w`).join(', ');
 const photoSizes = 'auto, (max-width: 760px) 88vw, (max-width: 860px) 31rem, (max-width: 1600px) 36vw, 36rem';
 ---
-<Layout title="Contact & Project Enquiries | Swastik" description={`Discuss your project with Swastik. We work across ${areas}.`} contactHref="#enquiry">
+<Layout title={content.seoTitle} description={content.seoDescription || `Discuss your project with ${settings.brandName}. We work across ${areas}.`} contactHref="#enquiry">
   <section class="contact-enquiry" id="enquiry" aria-labelledby="contact-title">
     <div class="contact-intro">
-      <h1 id="contact-title">Let’s discuss<br /><em>your project.</em></h1>
-      <p>Tell us where your project stands and what you’d like us to handle.</p>
-      <p class="contact-areas">Working across {areas}.</p>
+      <h1 id="contact-title">{content.heading}<br /><em>{content.headingEmphasis}</em></h1>
+      <p>{content.introduction}</p>
+      <p class="contact-areas">{content.serviceAreasPrefix} {areas}.</p>
       <div class="contact-links">
         {phoneNumber && /^\+?\d{7,15}$/.test(phoneNumber) && <a href={`tel:${phoneNumber}`}>{phone}</a>}
         {email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && <a href={`mailto:${email}`}>{email}</a>}
-        <WhatsAppLink message="Hello Swastik, I’m reaching out from your Contact page to discuss a project." />
-        {instagram && /^[a-z0-9._]{1,30}$/i.test(instagram) && <a href={`https://www.instagram.com/${instagram}/`}>Instagram</a>}
-        <a href={routes.architects}>For Architects</a>
+        <WhatsAppLink message={content.whatsappMessage} />
+        {instagram && /^[a-z0-9._]{1,30}$/i.test(instagram) && <a href={`https://www.instagram.com/${instagram}/`}>{content.instagramLinkLabel}</a>}
+        <a href={routes.architects}>{content.architectsLinkLabel}</a>
       </div>
     </div>
 
@@ -36,8 +37,8 @@ const photoSizes = 'auto, (max-width: 760px) 88vw, (max-width: 860px) 31rem, (ma
     </div>
 
     <picture class="contact-photo">
-      <source type="image/avif" srcset={photoAvif} sizes={photoSizes} />
-      <img src={photo.webp} srcset={photoWebp} sizes={photoSizes} width={photo.width} height={photo.height} alt="Architectural concept of a stone pavilion beside a reflecting pool" loading="lazy" decoding="async" />
+      {!content.image && <source type="image/avif" srcset={photoAvif} sizes={photoSizes} />}
+      <img src={content.image?.src ?? photo.webp} srcset={content.image?.srcset ?? photoWebp} sizes={photoSizes} width={content.image?.width ?? photo.width} height={content.image?.height ?? photo.height} alt={content.imageAlt} loading="lazy" decoding="async" />
     </picture>
   </section>
 </Layout>

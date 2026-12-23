@@ -3,18 +3,19 @@ type DialogState = {
   animation: Animation | null;
   closing: Promise<boolean> | null;
   settleClose: ((closed: boolean) => void) | null;
+  opener: HTMLElement | null;
 };
 const states = new WeakMap<HTMLDialogElement, DialogState>();
 const stateFor = (element: HTMLDialogElement) => {
   let state = states.get(element);
   if (!state) {
-    state = { animation: null, closing: null, settleClose: null };
+    state = { animation: null, closing: null, settleClose: null, opener: null };
     states.set(element, state);
   }
   return state;
 };
 
-export function showDialog(id: string) {
+export function showDialog(id: string, opener?: HTMLElement) {
   const element = document.getElementById(id);
   if (!(element instanceof HTMLDialogElement)) return;
   const state = stateFor(element);
@@ -24,6 +25,9 @@ export function showDialog(id: string) {
   state.settleClose = null;
   delete element.dataset.closing;
   if (element.open) return;
+  // Safari does not focus pointer-clicked buttons. Remember the actual trigger
+  // rather than relying only on the browser's previously focused element.
+  state.opener = opener ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
   element.showModal();
   if (motion.matches) return;
   const animation = element.animate([
@@ -71,6 +75,9 @@ document.querySelectorAll<HTMLDialogElement>('.dialog').forEach(element => {
     state.closing = null;
     state.settleClose = null;
     delete element.dataset.closing;
+    const opener = state.opener;
+    state.opener = null;
+    if (!document.querySelector('dialog[open]') && opener?.isConnected) opener.focus({ preventScroll: true });
   });
 });
 motion.addEventListener('change', () => {

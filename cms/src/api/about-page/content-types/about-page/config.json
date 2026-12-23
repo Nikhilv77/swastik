@@ -1,0 +1,238 @@
+{
+  "metadatas": {
+    "seoTitle": {
+      "edit": {
+        "label": "Seo Title"
+      }
+    },
+    "seoDescription": {
+      "edit": {
+        "label": "Seo Description"
+      }
+    },
+    "heroHeading": {
+      "edit": {
+        "label": "Hero Heading"
+      }
+    },
+    "heroEmphasis": {
+      "edit": {
+        "label": "Hero Emphasis"
+      }
+    },
+    "heroIntroduction": {
+      "edit": {
+        "label": "Hero Introduction"
+      }
+    },
+    "storyHeading": {
+      "edit": {
+        "label": "Story Heading"
+      }
+    },
+    "storyEmphasis": {
+      "edit": {
+        "label": "Story Emphasis"
+      }
+    },
+    "storyDescription": {
+      "edit": {
+        "label": "Story Description"
+      }
+    },
+    "collaborationHeading": {
+      "edit": {
+        "label": "Collaboration Heading"
+      }
+    },
+    "collaborationEmphasis": {
+      "edit": {
+        "label": "Collaboration Emphasis"
+      }
+    },
+    "designTeamHeading": {
+      "edit": {
+        "label": "Design Team Heading"
+      }
+    },
+    "designTeamDescription": {
+      "edit": {
+        "label": "Design Team Description"
+      }
+    },
+    "siteTeamHeading": {
+      "edit": {
+        "label": "Site Team Heading"
+      }
+    },
+    "siteTeamDescription": {
+      "edit": {
+        "label": "Site Team Description"
+      }
+    },
+    "processLink": {
+      "edit": {
+        "label": "Process Link"
+      }
+    },
+    "closingEmphasis": {
+      "edit": {
+        "label": "Closing Emphasis"
+      }
+    },
+    "closingButton": {
+      "edit": {
+        "label": "Closing Button"
+      }
+    },
+    "closingHeading": {
+      "edit": {
+        "label": "Closing Heading"
+      }
+    },
+    "closingAreasPrefix": {
+      "edit": {
+        "label": "Closing Areas Prefix"
+      }
+    },
+    "closingIntroduction": {
+      "edit": {
+        "label": "Closing Introduction"
+      }
+    },
+    "heroImage": {
+      "edit": {
+        "label": "Hero Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "collaborationImage": {
+      "edit": {
+        "label": "Collaboration Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    }
+  },
+  "layouts": {
+    "edit": [
+      [
+        {
+          "name": "heroHeading",
+          "size": 6
+        },
+        {
+          "name": "heroEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "heroIntroduction",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "heroImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "storyHeading",
+          "size": 6
+        },
+        {
+          "name": "storyEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "storyDescription",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "collaborationHeading",
+          "size": 6
+        },
+        {
+          "name": "collaborationEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "collaborationImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "designTeamHeading",
+          "size": 6
+        },
+        {
+          "name": "designTeamDescription",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "siteTeamHeading",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "siteTeamDescription",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "processLink",
+          "size": 6
+        },
+        {
+          "name": "closingEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "closingButton",
+          "size": 6
+        },
+        {
+          "name": "closingHeading",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "closingAreasPrefix",
+          "size": 6
+        },
+        {
+          "name": "closingIntroduction",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "seoTitle",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "seoDescription",
+          "size": 12
+        }
+      ]
+    ]
+  }
+}

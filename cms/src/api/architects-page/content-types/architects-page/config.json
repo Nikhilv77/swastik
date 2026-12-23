@@ -1,0 +1,614 @@
+{
+  "metadatas": {
+    "seoTitle": {
+      "edit": {
+        "label": "Seo Title"
+      }
+    },
+    "seoDescription": {
+      "edit": {
+        "label": "Seo Description"
+      }
+    },
+    "heroHeading": {
+      "edit": {
+        "label": "Hero Heading"
+      }
+    },
+    "heroEmphasis": {
+      "edit": {
+        "label": "Hero Emphasis"
+      }
+    },
+    "heroIntroduction": {
+      "edit": {
+        "label": "Hero Introduction"
+      }
+    },
+    "heroButton": {
+      "edit": {
+        "label": "Hero Button"
+      }
+    },
+    "partnershipLink": {
+      "edit": {
+        "label": "Partnership Link"
+      }
+    },
+    "challengeLabel": {
+      "edit": {
+        "label": "Challenge label"
+      }
+    },
+    "challengeHeading": {
+      "edit": {
+        "label": "Challenge heading"
+      }
+    },
+    "challengeEmphasis": {
+      "edit": {
+        "label": "Challenge emphasis"
+      }
+    },
+    "challengeTitle1": {
+      "edit": {
+        "label": "Challenge title 1"
+      }
+    },
+    "challengeDetail1": {
+      "edit": {
+        "label": "Challenge detail 1"
+      }
+    },
+    "challengeTitle2": {
+      "edit": {
+        "label": "Challenge title 2"
+      }
+    },
+    "challengeDetail2": {
+      "edit": {
+        "label": "Challenge detail 2"
+      }
+    },
+    "challengeTitle3": {
+      "edit": {
+        "label": "Challenge title 3"
+      }
+    },
+    "challengeDetail3": {
+      "edit": {
+        "label": "Challenge detail 3"
+      }
+    },
+    "challengeTitle4": {
+      "edit": {
+        "label": "Challenge title 4"
+      }
+    },
+    "challengeDetail4": {
+      "edit": {
+        "label": "Challenge detail 4"
+      }
+    },
+    "challengeTitle5": {
+      "edit": {
+        "label": "Challenge title 5"
+      }
+    },
+    "challengeDetail5": {
+      "edit": {
+        "label": "Challenge detail 5"
+      }
+    },
+    "partnershipHeading": {
+      "edit": {
+        "label": "Partnership Heading"
+      }
+    },
+    "partnershipEmphasis": {
+      "edit": {
+        "label": "Partnership Emphasis"
+      }
+    },
+    "partnershipIntroduction": {
+      "edit": {
+        "label": "Partnership Introduction"
+      }
+    },
+    "designHeading": {
+      "edit": {
+        "label": "Design Heading"
+      }
+    },
+    "designDescription": {
+      "edit": {
+        "label": "Design Description"
+      }
+    },
+    "coordinationHeading": {
+      "edit": {
+        "label": "Coordination Heading"
+      }
+    },
+    "coordinationDescription": {
+      "edit": {
+        "label": "Coordination Description"
+      }
+    },
+    "reportHeading": {
+      "edit": {
+        "label": "Report Heading"
+      }
+    },
+    "reportEmphasis": {
+      "edit": {
+        "label": "Report Emphasis"
+      }
+    },
+    "reportIntroduction": {
+      "edit": {
+        "label": "Report Introduction"
+      }
+    },
+    "scopeHeading": {
+      "edit": {
+        "label": "Scope Heading"
+      }
+    },
+    "scopeEmphasis": {
+      "edit": {
+        "label": "Scope Emphasis"
+      }
+    },
+    "scopeIntroduction": {
+      "edit": {
+        "label": "Scope Introduction"
+      }
+    },
+    "enquiryHeading": {
+      "edit": {
+        "label": "Enquiry Heading"
+      }
+    },
+    "enquiryEmphasis": {
+      "edit": {
+        "label": "Enquiry Emphasis"
+      }
+    },
+    "enquiryIntroduction": {
+      "edit": {
+        "label": "Enquiry Introduction"
+      }
+    },
+    "enquiryWhatsAppMessage": {
+      "edit": {
+        "label": "Enquiry WhatsApp Message"
+      }
+    },
+    "reportItemTitle1": {
+      "edit": {
+        "label": "Report Item Title 1"
+      }
+    },
+    "reportItemTitle2": {
+      "edit": {
+        "label": "Report Item Title 2"
+      }
+    },
+    "reportItemTitle3": {
+      "edit": {
+        "label": "Report Item Title 3"
+      }
+    },
+    "reportItemTitle4": {
+      "edit": {
+        "label": "Report Item Title 4"
+      }
+    },
+    "reportItemDescription1": {
+      "edit": {
+        "label": "Report Item Description 1"
+      }
+    },
+    "reportItemDescription2": {
+      "edit": {
+        "label": "Report Item Description 2"
+      }
+    },
+    "reportItemDescription3": {
+      "edit": {
+        "label": "Report Item Description 3"
+      }
+    },
+    "reportItemDescription4": {
+      "edit": {
+        "label": "Report Item Description 4"
+      }
+    },
+    "scopeItemTitle1": {
+      "edit": {
+        "label": "Scope Item Title 1"
+      }
+    },
+    "scopeItemTitle2": {
+      "edit": {
+        "label": "Scope Item Title 2"
+      }
+    },
+    "scopeItemTitle3": {
+      "edit": {
+        "label": "Scope Item Title 3"
+      }
+    },
+    "scopeItemEmphasis1": {
+      "edit": {
+        "label": "Scope Item Emphasis 1"
+      }
+    },
+    "scopeItemEmphasis2": {
+      "edit": {
+        "label": "Scope Item Emphasis 2"
+      }
+    },
+    "scopeItemEmphasis3": {
+      "edit": {
+        "label": "Scope Item Emphasis 3"
+      }
+    },
+    "scopeItemDescription1": {
+      "edit": {
+        "label": "Scope Item Description 1"
+      }
+    },
+    "scopeItemDescription2": {
+      "edit": {
+        "label": "Scope Item Description 2"
+      }
+    },
+    "scopeItemDescription3": {
+      "edit": {
+        "label": "Scope Item Description 3"
+      }
+    },
+    "heroImage": {
+      "edit": {
+        "label": "Hero Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "partnershipImage": {
+      "edit": {
+        "label": "Partnership Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "reportImage": {
+      "edit": {
+        "label": "Report Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "enquiryImage": {
+      "edit": {
+        "label": "Enquiry Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    }
+  },
+  "layouts": {
+    "edit": [
+      [
+        {
+          "name": "heroHeading",
+          "size": 6
+        },
+        {
+          "name": "heroEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "heroIntroduction",
+          "size": 6
+        },
+        {
+          "name": "heroButton",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "heroImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "partnershipLink",
+          "size": 6
+        },
+        {
+          "name": "partnershipHeading",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "challengeLabel",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "challengeHeading",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "challengeEmphasis",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "challengeTitle1",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "challengeDetail1",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "challengeTitle2",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "challengeDetail2",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "challengeTitle3",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "challengeDetail3",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "challengeTitle4",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "challengeDetail4",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "challengeTitle5",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "challengeDetail5",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "partnershipEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "partnershipIntroduction",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "partnershipImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "designHeading",
+          "size": 6
+        },
+        {
+          "name": "designDescription",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "coordinationHeading",
+          "size": 6
+        },
+        {
+          "name": "coordinationDescription",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "reportHeading",
+          "size": 6
+        },
+        {
+          "name": "reportEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "reportIntroduction",
+          "size": 6
+        },
+        {
+          "name": "reportItemTitle1",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "reportItemTitle2",
+          "size": 6
+        },
+        {
+          "name": "reportItemTitle3",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "reportItemTitle4",
+          "size": 6
+        },
+        {
+          "name": "reportItemDescription1",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "reportItemDescription2",
+          "size": 6
+        },
+        {
+          "name": "reportItemDescription3",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "reportItemDescription4",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "reportImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "scopeHeading",
+          "size": 6
+        },
+        {
+          "name": "scopeEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "scopeIntroduction",
+          "size": 6
+        },
+        {
+          "name": "scopeItemTitle1",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "scopeItemTitle2",
+          "size": 6
+        },
+        {
+          "name": "scopeItemTitle3",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "scopeItemEmphasis1",
+          "size": 6
+        },
+        {
+          "name": "scopeItemEmphasis2",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "scopeItemEmphasis3",
+          "size": 6
+        },
+        {
+          "name": "scopeItemDescription1",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "scopeItemDescription2",
+          "size": 6
+        },
+        {
+          "name": "scopeItemDescription3",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "enquiryHeading",
+          "size": 6
+        },
+        {
+          "name": "enquiryEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "enquiryIntroduction",
+          "size": 6
+        },
+        {
+          "name": "enquiryWhatsAppMessage",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "enquiryImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "seoTitle",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "seoDescription",
+          "size": 12
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,695 @@
+{
+  "metadatas": {
+    "heroKicker": {
+      "edit": {
+        "label": "Hero Kicker"
+      }
+    },
+    "heroLineOne": {
+      "edit": {
+        "label": "Hero Line One"
+      }
+    },
+    "heroEmphasis": {
+      "edit": {
+        "label": "Hero Emphasis"
+      }
+    },
+    "heroButton": {
+      "edit": {
+        "label": "Hero Button"
+      }
+    },
+    "valuesLabel": {
+      "edit": {
+        "label": "Values Label"
+      }
+    },
+    "valuesLineOne": {
+      "edit": {
+        "label": "Values Line One"
+      }
+    },
+    "valuesLineTwo": {
+      "edit": {
+        "label": "Values Line Two"
+      }
+    },
+    "valuesEmphasis": {
+      "edit": {
+        "label": "Values Emphasis"
+      }
+    },
+    "valueOneLineOne": {
+      "edit": {
+        "label": "Value One Line One"
+      }
+    },
+    "valueOneLineTwo": {
+      "edit": {
+        "label": "Value One Line Two"
+      }
+    },
+    "valueTwoLineOne": {
+      "edit": {
+        "label": "Value Two Line One"
+      }
+    },
+    "valueTwoLineTwo": {
+      "edit": {
+        "label": "Value Two Line Two"
+      }
+    },
+    "valueThreeLineOne": {
+      "edit": {
+        "label": "Value Three Line One"
+      }
+    },
+    "valueThreeLineTwo": {
+      "edit": {
+        "label": "Value Three Line Two"
+      }
+    },
+    "valueFourLineOne": {
+      "edit": {
+        "label": "Value Four Line One"
+      }
+    },
+    "valueFourLineTwo": {
+      "edit": {
+        "label": "Value Four Line Two"
+      }
+    },
+    "servicesLabel": {
+      "edit": {
+        "label": "Services Label"
+      }
+    },
+    "servicesHeading": {
+      "edit": {
+        "label": "Services Heading"
+      }
+    },
+    "servicesEmphasis": {
+      "edit": {
+        "label": "Services Emphasis"
+      }
+    },
+    "servicesIntroduction": {
+      "edit": {
+        "label": "Services Introduction"
+      }
+    },
+    "servicesButton": {
+      "edit": {
+        "label": "Services Button"
+      }
+    },
+    "processLabel": {
+      "edit": {
+        "label": "Process Label"
+      }
+    },
+    "processLineOne": {
+      "edit": {
+        "label": "Process Line One"
+      }
+    },
+    "processLineTwo": {
+      "edit": {
+        "label": "Process Line Two"
+      }
+    },
+    "processEmphasis": {
+      "edit": {
+        "label": "Process Emphasis"
+      }
+    },
+    "processIntroduction": {
+      "edit": {
+        "label": "Process Introduction"
+      }
+    },
+    "showcaseLabel": {
+      "edit": {
+        "label": "Showcase Label"
+      }
+    },
+    "showcaseLineOne": {
+      "edit": {
+        "label": "Showcase Line One"
+      }
+    },
+    "showcaseLineTwo": {
+      "edit": {
+        "label": "Showcase Line Two"
+      }
+    },
+    "showcaseLineThree": {
+      "edit": {
+        "label": "Showcase Line Three"
+      }
+    },
+    "showcaseButton": {
+      "edit": {
+        "label": "Showcase Button"
+      }
+    },
+    "closingHeading": {
+      "edit": {
+        "label": "Closing Heading"
+      }
+    },
+    "closingIntroduction": {
+      "edit": {
+        "label": "Closing Introduction"
+      }
+    },
+    "closingButton": {
+      "edit": {
+        "label": "Closing Button"
+      }
+    },
+    "heroLineTwo": {
+      "edit": {
+        "label": "Hero Line Two"
+      }
+    },
+    "servicesHeadingSecond": {
+      "edit": {
+        "label": "Services Heading Second"
+      }
+    },
+    "processStepTitle1": {
+      "edit": {
+        "label": "Process Step Title 1"
+      }
+    },
+    "processStepTitle2": {
+      "edit": {
+        "label": "Process Step Title 2"
+      }
+    },
+    "processStepTitle3": {
+      "edit": {
+        "label": "Process Step Title 3"
+      }
+    },
+    "processStepTitle4": {
+      "edit": {
+        "label": "Process Step Title 4"
+      }
+    },
+    "processStepDescription1": {
+      "edit": {
+        "label": "Process Step Description 1"
+      }
+    },
+    "processStepDescription2": {
+      "edit": {
+        "label": "Process Step Description 2"
+      }
+    },
+    "processStepDescription3": {
+      "edit": {
+        "label": "Process Step Description 3"
+      }
+    },
+    "processStepDescription4": {
+      "edit": {
+        "label": "Process Step Description 4"
+      }
+    },
+    "showcaseImageTitle1": {
+      "edit": {
+        "label": "Showcase Image Title 1"
+      }
+    },
+    "showcaseImageTitle2": {
+      "edit": {
+        "label": "Showcase Image Title 2"
+      }
+    },
+    "showcaseImageAlt1": {
+      "edit": {
+        "label": "Showcase Image Alt 1"
+      }
+    },
+    "showcaseImageAlt2": {
+      "edit": {
+        "label": "Showcase Image Alt 2"
+      }
+    },
+    "serviceCardTitle1": {
+      "edit": {
+        "label": "Service Card Title 1"
+      }
+    },
+    "serviceCardTitle2": {
+      "edit": {
+        "label": "Service Card Title 2"
+      }
+    },
+    "serviceCardTitle3": {
+      "edit": {
+        "label": "Service Card Title 3"
+      }
+    },
+    "serviceCardTitle4": {
+      "edit": {
+        "label": "Service Card Title 4"
+      }
+    },
+    "enquiryHeading": {
+      "edit": {
+        "label": "Enquiry Heading"
+      }
+    },
+    "enquiryEmphasis": {
+      "edit": {
+        "label": "Enquiry Emphasis"
+      }
+    },
+    "enquiryDescription": {
+      "edit": {
+        "label": "Enquiry Description"
+      }
+    },
+    "heroImage": {
+      "edit": {
+        "label": "Hero Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "heroMobileImage": {
+      "edit": {
+        "label": "Hero Mobile Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "valuesImage": {
+      "edit": {
+        "label": "Values Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "servicesImage": {
+      "edit": {
+        "label": "Services Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "processImage": {
+      "edit": {
+        "label": "Process Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "showcaseImage1": {
+      "edit": {
+        "label": "Showcase Image 1",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "showcaseImage2": {
+      "edit": {
+        "label": "Showcase Image 2",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "serviceCardImage1": {
+      "edit": {
+        "label": "Service Card Image 1",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "serviceCardImage2": {
+      "edit": {
+        "label": "Service Card Image 2",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "serviceCardImage3": {
+      "edit": {
+        "label": "Service Card Image 3",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "serviceCardImage4": {
+      "edit": {
+        "label": "Service Card Image 4",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    }
+  },
+  "layouts": {
+    "edit": [
+      [
+        {
+          "name": "heroKicker",
+          "size": 6
+        },
+        {
+          "name": "heroLineOne",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "heroEmphasis",
+          "size": 6
+        },
+        {
+          "name": "heroButton",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "heroLineTwo",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "heroImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "heroMobileImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "valuesLabel",
+          "size": 6
+        },
+        {
+          "name": "valuesLineOne",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "valuesLineTwo",
+          "size": 6
+        },
+        {
+          "name": "valuesEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "valuesImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "valueOneLineOne",
+          "size": 6
+        },
+        {
+          "name": "valueOneLineTwo",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "valueTwoLineOne",
+          "size": 6
+        },
+        {
+          "name": "valueTwoLineTwo",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "valueThreeLineOne",
+          "size": 6
+        },
+        {
+          "name": "valueThreeLineTwo",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "valueFourLineOne",
+          "size": 6
+        },
+        {
+          "name": "valueFourLineTwo",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "servicesLabel",
+          "size": 6
+        },
+        {
+          "name": "servicesHeading",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "servicesEmphasis",
+          "size": 6
+        },
+        {
+          "name": "servicesIntroduction",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "servicesButton",
+          "size": 6
+        },
+        {
+          "name": "servicesHeadingSecond",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "servicesImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "serviceCardTitle1",
+          "size": 6
+        },
+        {
+          "name": "serviceCardTitle2",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "serviceCardTitle3",
+          "size": 6
+        },
+        {
+          "name": "serviceCardTitle4",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "serviceCardImage1",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "serviceCardImage2",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "serviceCardImage3",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "serviceCardImage4",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "processLabel",
+          "size": 6
+        },
+        {
+          "name": "processLineOne",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "processLineTwo",
+          "size": 6
+        },
+        {
+          "name": "processEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "processIntroduction",
+          "size": 6
+        },
+        {
+          "name": "processStepTitle1",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "processStepTitle2",
+          "size": 6
+        },
+        {
+          "name": "processStepTitle3",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "processStepTitle4",
+          "size": 6
+        },
+        {
+          "name": "processStepDescription1",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "processStepDescription2",
+          "size": 6
+        },
+        {
+          "name": "processStepDescription3",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "processStepDescription4",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "processImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "showcaseLabel",
+          "size": 6
+        },
+        {
+          "name": "showcaseLineOne",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "showcaseLineTwo",
+          "size": 6
+        },
+        {
+          "name": "showcaseLineThree",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "showcaseButton",
+          "size": 6
+        },
+        {
+          "name": "showcaseImageTitle1",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "showcaseImageTitle2",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "showcaseImageAlt1",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "showcaseImageAlt2",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "showcaseImage1",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "showcaseImage2",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "closingHeading",
+          "size": 6
+        },
+        {
+          "name": "closingIntroduction",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "closingButton",
+          "size": 6
+        },
+        {
+          "name": "enquiryHeading",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "enquiryEmphasis",
+          "size": 6
+        },
+        {
+          "name": "enquiryDescription",
+          "size": 6
+        }
+      ]
+    ]
+  }
+}

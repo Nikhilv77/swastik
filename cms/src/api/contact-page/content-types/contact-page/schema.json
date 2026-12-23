@@ -1,0 +1,72 @@
+{
+  "kind": "singleType",
+  "collectionName": "contact_pages",
+  "info": {
+    "singularName": "contact-page",
+    "pluralName": "contact-pages",
+    "displayName": "Contact page",
+    "description": "Edit a draft, preview it, then publish. The website keeps its existing layout."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "headingEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "introduction": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "serviceAreasPrefix": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "architectsLinkLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "instagramLinkLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "whatsappMessage": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "imageAlt": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    },
+    "seoTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "seoDescription": {
+      "type": "text",
+      "required": false,
+      "maxLength": 320
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

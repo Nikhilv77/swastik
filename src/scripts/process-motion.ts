@@ -1,10 +1,12 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { bindScrollLock } from './smooth-scroll-lock';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let prefersReducedMotion = motionPreference.matches;
 
 const stageRows = Array.from(document.querySelectorAll<HTMLElement>('[data-stage-row]'));
 const phaseSwitches = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-phase-switch]'));
@@ -13,7 +15,11 @@ const phaseNoteEl = document.querySelector<HTMLElement>('[data-active-phase-note
 const stagesSpineEl = document.querySelector<HTMLElement>('[data-stages-spine]');
 
 let lenisInstance: Lenis | null = null;
+let unbindScrollLock: (() => void) | undefined;
 let currentPhaseIndex = 0;
+let recordsReveal: gsap.core.Tween | undefined;
+const records = Array.from(document.querySelectorAll<HTMLElement>('[data-record-row]'));
+const tickSmoothScroll = (time: number) => lenisInstance?.raf(time * 1000);
 
 function getHeaderOffset(): number {
   const header = document.querySelector<HTMLElement>('header');
@@ -22,18 +28,17 @@ function getHeaderOffset(): number {
 }
 
 function initSmoothScroll() {
-  if (prefersReducedMotion) return;
+  if (prefersReducedMotion || lenisInstance) return;
 
   lenisInstance = new Lenis({
     lerp: 0.09,
     smoothWheel: true,
     wheelMultiplier: 0.95,
   });
+  unbindScrollLock = bindScrollLock(lenisInstance);
 
   lenisInstance.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => {
-    lenisInstance?.raf(time * 1000);
-  });
+  gsap.ticker.add(tickSmoothScroll);
   gsap.ticker.lagSmoothing(0);
 }
 
@@ -95,7 +100,8 @@ function setActiveStage(row: HTMLElement) {
     phaseSwitches.forEach((btn, idx) => {
       const selected = idx === nextPhaseIndex;
       btn.classList.toggle('is-active', selected);
-      btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+      if (selected) btn.setAttribute('aria-current', 'step');
+      else btn.removeAttribute('aria-current');
     });
 
     const nextNote = row.dataset.phaseNote ?? '';
@@ -146,9 +152,8 @@ function initProcessInteractions() {
   }
 
   if (!prefersReducedMotion) {
-    const records = Array.from(document.querySelectorAll<HTMLElement>('[data-record-row]'));
     if (records.length) {
-      gsap.fromTo(
+      recordsReveal = gsap.fromTo(
         records,
         { opacity: 0.45, y: 12 },
         {
@@ -194,6 +199,26 @@ function initProcessInteractions() {
 
 initSmoothScroll();
 initProcessInteractions();
+
+motionPreference.addEventListener('change', () => {
+  prefersReducedMotion = motionPreference.matches;
+  if (!prefersReducedMotion) {
+    initSmoothScroll();
+    return;
+  }
+  gsap.ticker.remove(tickSmoothScroll);
+  unbindScrollLock?.();
+  unbindScrollLock = undefined;
+  lenisInstance?.destroy();
+  lenisInstance = null;
+  recordsReveal?.scrollTrigger?.kill();
+  recordsReveal?.kill();
+  const images = phasePlates.flatMap(plate => Array.from(plate.querySelectorAll('img')));
+  const targets = [...phasePlates, ...images, ...records, ...(phaseNoteEl ? [phaseNoteEl] : [])];
+  gsap.killTweensOf(targets);
+  gsap.set([...images, ...records, ...(phaseNoteEl ? [phaseNoteEl] : [])], { clearProps: 'transform,opacity' });
+  updateActivePlate(currentPhaseIndex);
+});
 
 window.addEventListener(
   'resize',

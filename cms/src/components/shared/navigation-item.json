@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_navigation_items",
+  "info": {
+    "displayName": "Navigation label"
+  },
+  "attributes": {
+    "page": {
+      "type": "enumeration",
+      "enum": [
+        "home",
+        "architects",
+        "services",
+        "process",
+        "projects",
+        "about"
+      ],
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    }
+  }
+}

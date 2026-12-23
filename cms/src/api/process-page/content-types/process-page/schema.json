@@ -1,0 +1,307 @@
+{
+  "kind": "singleType",
+  "collectionName": "process_pages",
+  "info": {
+    "singularName": "process-page",
+    "pluralName": "process-pages",
+    "displayName": "Process page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seoTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "seoDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "heroHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroStagesLink": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroEnquiryLink": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stagesHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stagesEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordsHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordsEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordsIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingEnquiryLink": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingArchitectsLink": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingAreasPrefix": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "phaseTitle1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "phaseTitle2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "phaseTitle3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "phaseDescription1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "phaseDescription2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "phaseDescription3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "phaseImageAlt1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "phaseImageAlt2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "phaseImageAlt3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordTitle1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordTitle2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordTitle3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordEmphasis1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordEmphasis2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordEmphasis3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordTiming1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordTiming2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordTiming3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordDescription1": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "recordDescription2": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "recordDescription3": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "stageTitle1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stageDescription1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stageTitle2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stageDescription2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stageTitle3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stageDescription3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stageTitle4": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stageDescription4": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stageTitle5": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stageDescription5": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stageTitle6": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stageDescription6": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "stageTitle7": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "stageDescription7": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "phaseImage1": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "phaseImage2": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "phaseImage3": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

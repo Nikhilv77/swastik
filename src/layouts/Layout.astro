@@ -24,24 +24,57 @@ import WhatsAppLink from '../components/WhatsAppLink.astro';
 import Modal from '../components/Modal.astro';
 import redesignImages from '../data/redesign-images.json';
 import { isCurrentRoute, routes } from '../data/routes';
+import { getSiteSettings } from '../server/site-content';
+import type { CmsImage } from '../lib/site-content';
+import { canIndex, canonicalUrl, defaultSocialImage, isPrivatePath, jsonLd, structuredData, type SocialImage } from '../lib/seo';
 interface Props {
   title?: string;
   description?: string;
   contactHref?: string;
   floatingWhatsApp?: boolean;
   legacyOpening?: boolean;
+  socialImage?: SocialImage;
+  noindex?: boolean;
+  heroImages?: { desktop?: CmsImage; mobile?: CmsImage };
 }
 const isHome = Astro.url.pathname === routes.home;
+const settings = Astro.locals.siteSettings ?? await getSiteSettings();
+Astro.locals.siteSettings = settings;
+const serviceAreas = settings.serviceAreas.map(area => area.name);
 const isProject = isCurrentRoute(Astro.url.pathname, routes.projects)
   || Astro.url.pathname.startsWith(routes.projects)
   || isCurrentRoute(Astro.url.pathname, '/preview/project/');
 const isLightTheme = isProject || [routes.architects, routes.services, routes.process, routes.about, routes.contact].some(route => isCurrentRoute(Astro.url.pathname, route));
 const {
-  title = 'Swastik | Execution Partner for Architects',
-  description = 'Execution partner for leading architects. From drawings to extraordinary spaces, with precision, transparency and on-site ownership.',
+  title = settings.defaultSeoTitle,
+  description = settings.defaultSeoDescription,
   contactHref = routes.contact,
-  floatingWhatsApp = false,
+  floatingWhatsApp = true,
+  socialImage = defaultSocialImage,
+  noindex = false,
+  heroImages,
 } = Astro.props;
+const privatePage = noindex || Boolean(Astro.locals.cmsPreview) || isPrivatePath(Astro.url.pathname);
+const indexable = !privatePage && canIndex({ site: Astro.site, development: import.meta.env.DEV,
+  deploymentEnvironment: import.meta.env.VERCEL_ENV, forceNoindex: import.meta.env.SWASTIK_SEO_NOINDEX });
+const canonical = Astro.site && !privatePage ? canonicalUrl(Astro.url.pathname, Astro.site) : undefined;
+const socialImageUrl = Astro.site && !privatePage ? new URL(socialImage.src, Astro.site).href : undefined;
+const searchConsoleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const schema = Astro.site && !privatePage ? structuredData({ site: Astro.site, pathname: Astro.url.pathname,
+  title, description, areas: serviceAreas, business: {
+    name: settings.brandName,
+    phone: settings.phone,
+    email: settings.email,
+    instagram: settings.instagramHandle,
+    address: {
+      street: import.meta.env.PUBLIC_SWASTIK_ADDRESS_STREET?.trim(),
+      city: import.meta.env.PUBLIC_SWASTIK_ADDRESS_CITY?.trim(),
+      region: import.meta.env.PUBLIC_SWASTIK_ADDRESS_REGION?.trim(),
+      postcode: import.meta.env.PUBLIC_SWASTIK_ADDRESS_POSTCODE?.trim(),
+      country: import.meta.env.PUBLIC_SWASTIK_ADDRESS_COUNTRY?.trim(),
+    },
+  },
+}) : undefined;
 const heroPreload = redesignImages.hero.at(-1)!;
 const heroPreloadSrcset = redesignImages.hero.map((image) => `${image.avif} ${image.width}w`).join(', ');
 const heroMobilePreload = redesignImages.heroMobile.at(-1)!;
@@ -69,16 +102,37 @@ const heroMobilePreloadSrcset = redesignImages.heroMobile.map((image) => `${imag
     </script>}
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content={isHome ? 'Swastik | From drawings to extraordinary spaces' : title} />
-    <meta property="og:description" content={isHome ? 'Thoughtful execution. Lasting spaces.' : description} />
+    {isHome && searchConsoleVerification && <meta name="google-site-verification" content={searchConsoleVerification} />}
+    <meta name="robots" content={indexable ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={settings.brandName} />
+    <meta property="og:locale" content="en_IN" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImageUrl && <>
+      <meta property="og:image" content={socialImageUrl} />
+      <meta property="og:image:alt" content={socialImage.alt} />
+      {socialImage.type && <meta property="og:image:type" content={socialImage.type} />}
+      {socialImage.width && <meta property="og:image:width" content={String(socialImage.width)} />}
+      {socialImage.height && <meta property="og:image:height" content={String(socialImage.height)} />}
+    </>}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImageUrl && <>
+      <meta name="twitter:image" content={socialImageUrl} />
+      <meta name="twitter:image:alt" content={socialImage.alt} />
+    </>}
+    {schema && <script type="application/ld+json" set:html={jsonLd(schema)} />}
     <link rel="icon" href="/favicon.ico?v=light" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon-96.png?v=light" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=light" sizes="180x180" />
     {isHome && (
       <>
-        <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" href={heroPreload.avif} imagesrcset={heroPreloadSrcset} imagesizes="100vw" fetchpriority="high" />
-        <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" href={heroMobilePreload.avif} imagesrcset={heroMobilePreloadSrcset} imagesizes="100vw" fetchpriority="high" />
+        <link rel="preload" as="image" type={heroImages?.desktop ? undefined : "image/avif"} media="(min-width: 761px)" href={heroImages?.desktop?.src ?? heroPreload.avif} imagesrcset={heroImages?.desktop ? heroImages.desktop.srcset : heroPreloadSrcset} imagesizes="100vw" fetchpriority="high" />
+        <link rel="preload" as="image" type={heroImages?.mobile ? undefined : "image/avif"} media="(max-width: 760px)" href={heroImages?.mobile?.src ?? heroMobilePreload.avif} imagesrcset={heroImages?.mobile ? heroImages.mobile.srcset : heroMobilePreloadSrcset} imagesizes="100vw" fetchpriority="high" />
       </>
     )}
     <link rel="preload" as="font" type="font/woff2" href={manropeLatin} crossorigin="anonymous" />
@@ -87,6 +141,7 @@ const heroMobilePreloadSrcset = redesignImages.heroMobile.map((image) => `${imag
     {isHome && <Intro />}
     <a class="skip-link" href="#main">Skip to content</a>
     <Navbar contactHref={contactHref} />
+    {Astro.locals.cmsPreview && <aside class="cms-preview-banner" role="status">Draft preview — changes aren’t published.</aside>}
     <main id="main"><slot /></main>
     <Footer />
     {floatingWhatsApp && <WhatsAppLink floating message="Hello Swastik, I’d like to discuss an execution project." />}
@@ -101,6 +156,11 @@ const heroMobilePreloadSrcset = redesignImages.heroMobile.map((image) => `${imag
       import '../scripts/intro';
       import '../scripts/site';
       import '../scripts/text-reveal';
+      import '../scripts/photo-reveal';
     </script>
   </body>
 </html>
+
+<style>
+  .cms-preview-banner { position: fixed; bottom: 1rem; left: 1rem; z-index: 29; max-width: calc(100% - 6rem); padding: .7rem 1rem; border-radius: 99px; background: var(--color-ivory); color: var(--color-background); font-size: .8rem; box-shadow: 0 .3rem 1.5rem #0002; }
+</style>

@@ -4,14 +4,14 @@
   --color-background: #dcc7af;
   --color-ivory: #231811;
   --color-muted: #4f3d30;
-  --color-peach: #884925;
+  --color-peach: #7b4020;
   --color-surface: #cfb599;
   --color-border: #b89c7e;
   --overlay-color: 220 199 175;
   --overlay-opacity: .92;
   --overlay-mid-opacity: .68;
   --field-label: var(--color-muted);
-  --field-hint: #6b5646;
+  --field-hint: #604b3a;
   --field-background: #d3bca1;
   --field-hover-background: var(--field-background);
   --field-border: transparent;

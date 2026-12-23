@@ -1,0 +1,316 @@
+{
+  "kind": "singleType",
+  "collectionName": "services_pages",
+  "info": {
+    "singularName": "services-page",
+    "pluralName": "services-pages",
+    "displayName": "Services page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seoTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "seoDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "heroHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeIntroduction": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "scopeLink": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "coordinationHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "coordinationEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "coordinationIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "includedHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "includedDescription": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "specialistsHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "specialistsDescription": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "changesHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "changesDescription": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "startHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "startEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "beforeHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "beforeDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "activeHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "activeDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "packageHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "packageDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "enquiryHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "enquiryEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "enquiryIntroduction": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "enquiryButton": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroLink": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "scopeWhatsAppMessage": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "serviceTitle1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceTitle2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceTitle3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceTitle4": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceDescription1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceDescription2": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "serviceDescription3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceDescription4": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceQuoteInputs1": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceQuoteInputs2": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceQuoteInputs3": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "serviceQuoteInputs4": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "checkHeading": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "quoteHeading": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "siteCheck1": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "siteFollowUp1": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "siteCheck2": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "siteFollowUp2": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "siteCheck3": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "siteFollowUp3": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "siteCheck4": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "siteFollowUp4": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "serviceImage1": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "serviceImage2": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "serviceImage3": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "serviceImage4": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "coordinationImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

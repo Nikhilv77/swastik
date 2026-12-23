@@ -1,0 +1,128 @@
+{
+  "kind": "singleType",
+  "collectionName": "about_pages",
+  "info": {
+    "singularName": "about-page",
+    "pluralName": "about-pages",
+    "displayName": "About page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seoTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "seoDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "heroHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroIntroduction": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "storyHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "storyEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "storyDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "collaborationHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "collaborationEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "designTeamHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "designTeamDescription": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "siteTeamHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "siteTeamDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600
+    },
+    "processLink": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingEmphasis": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingButton": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingAreasPrefix": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "closingIntroduction": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "collaborationImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

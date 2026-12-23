@@ -1,10 +1,13 @@
 ---
 import Brand from './Brand.astro';
 import LandscapeBridge from './LandscapeBridge.astro';
-import { isCurrentRoute, navigation, routes } from '../data/routes';
-import { serviceAreas } from '../data/site';
+import { isCurrentRoute, routes } from '../data/routes';
+import { defaultSiteSettings } from '../lib/site-content';
 
 const pathname = Astro.url.pathname;
+const settings = Astro.locals.siteSettings ?? defaultSiteSettings;
+const serviceAreas = settings.serviceAreas.map(area => area.name);
+const navigation = settings.navigation.map(item => ({ label: item.label, href: routes[item.page] }));
 const showPlantSeparator = ![routes.home, routes.architects, routes.services, routes.process, routes.projects, routes.about, routes.contact].some((route) => isCurrentRoute(pathname, route));
 const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(serviceAreas);
 ---
@@ -13,26 +16,26 @@ const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(servi
   <div class="footer-content">
     <div class="footer-brand">
       <Brand />
-      <p>Interior execution for architects and designers.</p>
+      <p>{settings.footerDescription}</p>
     </div>
     <nav aria-label="Footer navigation">
-      <h2>Explore</h2>
+      <h2>{settings.footerExploreLabel}</h2>
       <div class="footer-links footer-explore">
         {navigation.filter(({ href }) => href !== routes.architects).map(({ label, href }) => (
           <a href={href} aria-current={isCurrentRoute(pathname, href) ? 'page' : undefined}>{label}</a>
         ))}
       </div>
     </nav>
-    <nav aria-label="Work with Swastik">
-      <h2>Work with us</h2>
+    <nav aria-label={`Work with ${settings.brandName}`}>
+      <h2>{settings.footerWorkLabel}</h2>
       <div class="footer-links">
-        <a href={routes.architects} aria-current={isCurrentRoute(pathname, routes.architects) ? 'page' : undefined}>For Architects</a>
-        <a href={routes.contact} aria-current={isCurrentRoute(pathname, routes.contact) ? 'page' : undefined}>Contact</a>
+        <a href={routes.architects} aria-current={isCurrentRoute(pathname, routes.architects) ? 'page' : undefined}>{navigation.find(item => item.href === routes.architects)?.label}</a>
+        <a href={routes.contact} aria-current={isCurrentRoute(pathname, routes.contact) ? 'page' : undefined}>{settings.contactLabel}</a>
       </div>
     </nav>
   </div>
   <div class="footer-legal">
-    <p>© {new Date().getFullYear()} Swastik. All rights reserved.</p>
+    <p>© {new Date().getFullYear()} {settings.brandName}. {settings.copyrightText}</p>
     <p>{areas}</p>
   </div>
 </footer>

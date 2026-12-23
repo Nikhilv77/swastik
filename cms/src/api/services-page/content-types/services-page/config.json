@@ -1,0 +1,644 @@
+{
+  "metadatas": {
+    "seoTitle": {
+      "edit": {
+        "label": "Seo Title"
+      }
+    },
+    "seoDescription": {
+      "edit": {
+        "label": "Seo Description"
+      }
+    },
+    "heroHeading": {
+      "edit": {
+        "label": "Hero Heading"
+      }
+    },
+    "heroEmphasis": {
+      "edit": {
+        "label": "Hero Emphasis"
+      }
+    },
+    "heroIntroduction": {
+      "edit": {
+        "label": "Hero Introduction"
+      }
+    },
+    "scopeHeading": {
+      "edit": {
+        "label": "Scope Heading"
+      }
+    },
+    "scopeEmphasis": {
+      "edit": {
+        "label": "Scope Emphasis"
+      }
+    },
+    "scopeIntroduction": {
+      "edit": {
+        "label": "Scope Introduction"
+      }
+    },
+    "scopeLink": {
+      "edit": {
+        "label": "Scope Link"
+      }
+    },
+    "coordinationHeading": {
+      "edit": {
+        "label": "Coordination Heading"
+      }
+    },
+    "coordinationEmphasis": {
+      "edit": {
+        "label": "Coordination Emphasis"
+      }
+    },
+    "coordinationIntroduction": {
+      "edit": {
+        "label": "Coordination Introduction"
+      }
+    },
+    "includedHeading": {
+      "edit": {
+        "label": "Included Heading"
+      }
+    },
+    "includedDescription": {
+      "edit": {
+        "label": "Included Description"
+      }
+    },
+    "specialistsHeading": {
+      "edit": {
+        "label": "Specialists Heading"
+      }
+    },
+    "specialistsDescription": {
+      "edit": {
+        "label": "Specialists Description"
+      }
+    },
+    "changesHeading": {
+      "edit": {
+        "label": "Changes Heading"
+      }
+    },
+    "changesDescription": {
+      "edit": {
+        "label": "Changes Description"
+      }
+    },
+    "startHeading": {
+      "edit": {
+        "label": "Start Heading"
+      }
+    },
+    "startEmphasis": {
+      "edit": {
+        "label": "Start Emphasis"
+      }
+    },
+    "beforeHeading": {
+      "edit": {
+        "label": "Before Heading"
+      }
+    },
+    "beforeDescription": {
+      "edit": {
+        "label": "Before Description"
+      }
+    },
+    "activeHeading": {
+      "edit": {
+        "label": "Active Heading"
+      }
+    },
+    "activeDescription": {
+      "edit": {
+        "label": "Active Description"
+      }
+    },
+    "packageHeading": {
+      "edit": {
+        "label": "Package Heading"
+      }
+    },
+    "packageDescription": {
+      "edit": {
+        "label": "Package Description"
+      }
+    },
+    "enquiryHeading": {
+      "edit": {
+        "label": "Enquiry Heading"
+      }
+    },
+    "enquiryEmphasis": {
+      "edit": {
+        "label": "Enquiry Emphasis"
+      }
+    },
+    "enquiryIntroduction": {
+      "edit": {
+        "label": "Enquiry Introduction"
+      }
+    },
+    "enquiryButton": {
+      "edit": {
+        "label": "Enquiry Button"
+      }
+    },
+    "heroLink": {
+      "edit": {
+        "label": "Hero Link"
+      }
+    },
+    "scopeWhatsAppMessage": {
+      "edit": {
+        "label": "Scope WhatsApp Message"
+      }
+    },
+    "serviceTitle1": {
+      "edit": {
+        "label": "Service Title 1"
+      }
+    },
+    "serviceTitle2": {
+      "edit": {
+        "label": "Service Title 2"
+      }
+    },
+    "serviceTitle3": {
+      "edit": {
+        "label": "Service Title 3"
+      }
+    },
+    "serviceTitle4": {
+      "edit": {
+        "label": "Service Title 4"
+      }
+    },
+    "serviceDescription1": {
+      "edit": {
+        "label": "Service Description 1"
+      }
+    },
+    "serviceDescription2": {
+      "edit": {
+        "label": "Service Description 2"
+      }
+    },
+    "serviceDescription3": {
+      "edit": {
+        "label": "Service Description 3"
+      }
+    },
+    "serviceDescription4": {
+      "edit": {
+        "label": "Service Description 4"
+      }
+    },
+    "serviceQuoteInputs1": {
+      "edit": {
+        "label": "Service Quote Inputs 1"
+      }
+    },
+    "serviceQuoteInputs2": {
+      "edit": {
+        "label": "Service Quote Inputs 2"
+      }
+    },
+    "serviceQuoteInputs3": {
+      "edit": {
+        "label": "Service Quote Inputs 3"
+      }
+    },
+    "serviceQuoteInputs4": {
+      "edit": {
+        "label": "Service Quote Inputs 4"
+      }
+    },
+    "checkHeading": {
+      "edit": {
+        "label": "Check heading"
+      }
+    },
+    "quoteHeading": {
+      "edit": {
+        "label": "Quote heading"
+      }
+    },
+    "siteCheck1": {
+      "edit": {
+        "label": "Site check 1"
+      }
+    },
+    "siteFollowUp1": {
+      "edit": {
+        "label": "Site follow up 1"
+      }
+    },
+    "siteCheck2": {
+      "edit": {
+        "label": "Site check 2"
+      }
+    },
+    "siteFollowUp2": {
+      "edit": {
+        "label": "Site follow up 2"
+      }
+    },
+    "siteCheck3": {
+      "edit": {
+        "label": "Site check 3"
+      }
+    },
+    "siteFollowUp3": {
+      "edit": {
+        "label": "Site follow up 3"
+      }
+    },
+    "siteCheck4": {
+      "edit": {
+        "label": "Site check 4"
+      }
+    },
+    "siteFollowUp4": {
+      "edit": {
+        "label": "Site follow up 4"
+      }
+    },
+    "serviceImage1": {
+      "edit": {
+        "label": "Service Image 1",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "serviceImage2": {
+      "edit": {
+        "label": "Service Image 2",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "serviceImage3": {
+      "edit": {
+        "label": "Service Image 3",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "serviceImage4": {
+      "edit": {
+        "label": "Service Image 4",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "heroImage": {
+      "edit": {
+        "label": "Hero Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    },
+    "coordinationImage": {
+      "edit": {
+        "label": "Coordination Image",
+        "description": "Optional replacement. Add alternative text in the Media Library."
+      }
+    }
+  },
+  "layouts": {
+    "edit": [
+      [
+        {
+          "name": "heroHeading",
+          "size": 6
+        },
+        {
+          "name": "heroEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "heroIntroduction",
+          "size": 6
+        },
+        {
+          "name": "heroLink",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "heroImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "scopeHeading",
+          "size": 6
+        },
+        {
+          "name": "scopeEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "scopeIntroduction",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "scopeLink",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "scopeWhatsAppMessage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "serviceTitle1",
+          "size": 6
+        },
+        {
+          "name": "serviceTitle2",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "serviceTitle3",
+          "size": 6
+        },
+        {
+          "name": "serviceTitle4",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "serviceDescription1",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "serviceDescription2",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "serviceDescription3",
+          "size": 6
+        },
+        {
+          "name": "serviceDescription4",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "serviceQuoteInputs1",
+          "size": 6
+        },
+        {
+          "name": "serviceQuoteInputs2",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "serviceQuoteInputs3",
+          "size": 6
+        },
+        {
+          "name": "serviceQuoteInputs4",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "checkHeading",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "quoteHeading",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "siteCheck1",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "siteFollowUp1",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "siteCheck2",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "siteFollowUp2",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "siteCheck3",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "siteFollowUp3",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "siteCheck4",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "siteFollowUp4",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "serviceImage1",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "serviceImage2",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "serviceImage3",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "serviceImage4",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "coordinationHeading",
+          "size": 6
+        },
+        {
+          "name": "coordinationEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "coordinationIntroduction",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "coordinationImage",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "includedHeading",
+          "size": 6
+        },
+        {
+          "name": "includedDescription",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "specialistsHeading",
+          "size": 6
+        },
+        {
+          "name": "specialistsDescription",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "changesHeading",
+          "size": 6
+        },
+        {
+          "name": "changesDescription",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "startHeading",
+          "size": 6
+        },
+        {
+          "name": "startEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "beforeHeading",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "beforeDescription",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "activeHeading",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "activeDescription",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "packageHeading",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "packageDescription",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "enquiryHeading",
+          "size": 6
+        },
+        {
+          "name": "enquiryEmphasis",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "enquiryIntroduction",
+          "size": 12
+        }
+      ],
+      [
+        {
+          "name": "enquiryButton",
+          "size": 6
+        },
+        {
+          "name": "seoTitle",
+          "size": 6
+        }
+      ],
+      [
+        {
+          "name": "seoDescription",
+          "size": 12
+        }
+      ]
+    ]
+  }
+}

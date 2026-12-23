@@ -12,6 +12,10 @@ const project = await findPublishedProject(Astro.params.slug ?? '').catch(error 
 if (project === undefined) return new Response('Projects are temporarily unavailable.', { status: 503 });
 if (!project) return new Response('Project not found.', { status: 404 });
 ---
-<Layout title={`${project.title} — Swastik`} description={project.summary}>
+<Layout title={`${project.title} — Swastik`} description={project.summary}
+  socialImage={project.cover ? {
+    src: project.cover.url, alt: project.cover.alternativeText || `${project.title} — Swastik`,
+    width: project.cover.width ?? undefined, height: project.cover.height ?? undefined,
+  } : undefined}>
   <PortfolioProject project={project} />
 </Layout>

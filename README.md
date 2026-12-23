@@ -69,13 +69,19 @@ To prepare just the opening pictures and foreground joins, run `node scripts/pre
 
 ## Current behavior
 
-The header and footer link all seven pages. The Projects page explains the execution methodology using the labelled Courtyard House concept. Home offers a local brief download. Contact and For Architects offer submission and a download option.
+The header and footer link all seven pages. The Projects page explains the execution methodology using the labelled Courtyard House concept. Home, Contact and For Architects offer enquiry submission and a brief download option. Floating WhatsApp is enabled across the site when its public number is configured.
 
 Astro routes live in `src/pages/` and shared route paths in `src/data/routes.ts`. Dedicated pages share `Layout.astro`, `PageHero.astro` and `PageSection.astro`. See [client requirements](docs/client-requirements.md) and [project status](docs/project-status.md) for scope and next steps.
 
 Projects can also load published entries from the optional [Swastik content editor](cms/README.md). The Projects index and detail routes read current content when requested. The original Courtyard House gallery works with or without a CMS connection.
 
+## Browser quality checks
+
+Run `npm run build`, install the test browsers with `npx playwright install chromium webkit`, then run `npm run browser:check`. The checks start their own localhost preview server and send no external enquiry emails. See the [browser/mobile review](docs/browser-quality-2026-12-20.md) for results, coverage and physical-device checks still needed.
+
 ## Deploy to Vercel
+
+Technical SEO configuration and remaining domain / Search Console steps are documented in [SEO setup](docs/seo.md). Set the final `SWASTIK_SITE_HOST` before a public production build; unconfigured and preview builds remain `noindex`.
 
 Import this repository with the project root set to the repository root, the Astro framework preset and Node.js 24.x. Use `npm run build` and leave the Output Directory override disabled. `vercel.json` selects Astro, and `astro.config.mjs` selects the Vercel adapter when Vercel sets `VERCEL=1`. The adapter writes static pages and server functions to `.vercel/output`; local builds retain the standalone Node adapter.
 
@@ -83,17 +89,17 @@ Push changes to `main` to deploy. Redeploying an older commit will not include l
 
 To verify the Vercel output locally, run `VERCEL=1 npm run build`. It should generate `.vercel/output/static/index.html`, `.vercel/output/config.json` and `.vercel/output/functions/`.
 
-Set the contact and SMTP environment variables described below in Vercel before building if those features should be enabled. Without SMTP configuration, enquiry submission remains disabled. Set `SWASTIK_SITE_HOST=swastik-pied.vercel.app` for the current production hostname; update it if the public hostname changes. The optional CMS must have a deployed, reachable URL to serve published projects.
+Set the contact and SMTP environment variables described below in Vercel before building if those features should be enabled. Without SMTP configuration, enquiry submission remains disabled. Set `SWASTIK_SITE_HOST` to the confirmed public hostname. The older `swastik-pied.vercel.app` hostname should only be used if it is still the intended production site. The optional CMS must have a deployed, reachable URL to serve published projects.
 
 ## Enquiries
 
-- With `npm run dev`, send dummy enquiries from Contact or For Architects. Preview messages are stored in the ignored `.local/enquiries/` folder. The WhatsApp preview shows what the link would prefill.
-- For live delivery, see `.env.example`. Set `SWASTIK_ENQUIRY_MODE=smtp`, a business recipient, an authorised sender and a TLS-enabled SMTP connection URL. Store credentials in private environment variables. Set `PUBLIC_SWASTIK_WHATSAPP_NUMBER` before building to enable real WhatsApp links.
+- Without an explicit mode, `npm run dev` saves dummy enquiries in the ignored `.local/enquiries/` folder. If `SWASTIK_ENQUIRY_MODE=smtp` is set, development uses the real mail connection too. WhatsApp uses the configured public number, with a local preview only when no number is set.
+- For live delivery, follow [live enquiry setup](docs/live-enquiries.md) and `.env.example`. Set `SWASTIK_ENQUIRY_MODE=smtp`, a business recipient, an authorised sender, and either separate SMTP host/port/user/password settings or a TLS-enabled SMTP URL. Store credentials in private environment variables. `npm run enquiries:check` verifies authentication without sending email. Set `PUBLIC_SWASTIK_WHATSAPP_NUMBER` before building to enable real WhatsApp links.
 - Set `SWASTIK_SITE_HOST` in the build environment to the exact public or staging hostname. Run `npm run build` and `npm start` on a Node host. Astro prerenders the pages and serves the enquiry endpoint at runtime. Keep the Node server behind the HTTPS proxy and configure the proxy to replace incoming forwarded headers with trusted values. Keep preview mode on localhost.
 
 ## Previous project
 
-The previous source, Blender assets, Python environment, media, build and configuration snapshots were moved to `../swastik-archive/2026-12-03-before-image-rebuild`. The current project no longer depends on Blender, video rendering, Three.js or GSAP. `docs/legacy-archive.json` records what was preserved.
+The previous source, Blender assets, Python environment, media, build and configuration snapshots were moved to `../swastik-archive/2026-12-03-before-image-rebuild`. The current project no longer depends on Blender, video rendering or Three.js. Home and Process use GSAP/Lenis for motion. `docs/legacy-archive.json` records what was preserved.
 
 Workflow uses the same shared compact section height and desktop image mask as Services. Four smaller cards follow the stair on wide screens; tablets use a two-column grid beside the copy and phones use a two-column grid below the heading. A thin stone foreground covers the Services / Process boundary.
 

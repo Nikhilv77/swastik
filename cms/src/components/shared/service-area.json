@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_service_areas",
+  "info": {
+    "displayName": "Service area"
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    }
+  }
+}

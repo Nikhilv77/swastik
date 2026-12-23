@@ -1,8 +1,18 @@
 const { createHmac } = require('node:crypto');
 const { attributes } = require('../src/api/portfolio-project/content-types/portfolio-project/schema.json');
+const editorialPages = require('../src/editorial-pages.json');
 
 const projectType = 'api::portfolio-project.portfolio-project';
 const projectFields = Object.keys(attributes);
+const contentModels = {
+  'api::site-setting.site-setting': 'site-setting',
+  'api::contact-page.contact-page': 'contact-page',
+  ...Object.fromEntries(Object.keys(editorialPages).map(kind => [`api::${kind}.${kind}`, kind])),
+};
+const contentFields = Object.fromEntries(Object.keys(contentModels).map(uid => {
+  const name = uid.split('::')[1].split('.')[0];
+  return [uid, Object.keys(require(`../src/api/${name}/content-types/${name}/schema.json`).attributes)];
+}));
 
 module.exports = ({ env }) => {
   const siteUrl = env('SWASTIK_PREVIEW_SITE_URL');
@@ -19,7 +29,7 @@ module.exports = ({ env }) => {
       config: {
         allowedOrigins: siteUrl,
         async handler(uid, { documentId, status }) {
-          if (uid !== projectType || !/^[a-z0-9]{1,64}$/.test(documentId ?? '')) return null;
+          if ((uid !== projectType && !contentModels[uid]) || !/^[a-z0-9]{1,64}$/.test(documentId ?? '')) return null;
 
           const userAbility = strapi.requestContext.get()?.state.userAbility;
           if (!userAbility) return null;
@@ -32,15 +42,18 @@ module.exports = ({ env }) => {
           });
           if (!project || permissions.cannot.read(project)) return null;
 
-          if (status === 'published') return new URL(`/projects/${encodeURIComponent(project.slug)}/`, siteUrl).href;
+          const kind = contentModels[uid];
+          const pageRoute = editorialPages[kind]?.route ?? '/contact/';
+          if (status === 'published') return new URL(uid === projectType ? `/projects/${encodeURIComponent(project.slug)}/` : pageRoute, siteUrl).href;
 
           // The website renders the whole project, so require read access to each field.
-          if (projectFields.some(field => permissions.cannot.read(project, field))) return null;
+          if ((uid === projectType ? projectFields : contentFields[uid]).some(field => permissions.cannot.read(project, field))) return null;
 
           const expires = String(Date.now() + 10 * 60 * 1000);
-          const signature = createHmac('sha256', secret).update(`${documentId}.${expires}`).digest('hex');
-          const preview = new URL('/preview/project/', siteUrl);
+          const signature = createHmac('sha256', secret).update(kind ? `${kind}.${documentId}.${expires}` : `${documentId}.${expires}`).digest('hex');
+          const preview = new URL(kind ? pageRoute : '/preview/project/', siteUrl);
           preview.search = new URLSearchParams({ id: documentId, expires, signature }).toString();
+          if (kind) preview.searchParams.set('cmsPreview', kind);
           return preview.href;
         },
       },

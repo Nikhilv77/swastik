@@ -1,0 +1,41 @@
+{
+  "siteSettings": {
+    "brandName": "Swastik",
+    "brandDescriptorFirst": "Execution Partner",
+    "brandDescriptorSecond": "For Architects",
+    "primaryCtaLabel": "Discuss a project",
+    "footerDescription": "Interior execution for architects and designers.",
+    "footerExploreLabel": "Explore",
+    "footerWorkLabel": "Work with us",
+    "contactLabel": "Contact",
+    "copyrightText": "All rights reserved.",
+    "whatsappLabel": "WhatsApp",
+    "phone": "",
+    "email": "",
+    "whatsappNumber": "",
+    "instagramHandle": "",
+    "serviceAreas": [{ "name": "Mumbai" }, { "name": "Thane" }, { "name": "Navi Mumbai" }],
+    "navigation": [
+      { "page": "home", "label": "Home" },
+      { "page": "architects", "label": "For Architects" },
+      { "page": "services", "label": "Services" },
+      { "page": "process", "label": "Process" },
+      { "page": "projects", "label": "Projects" },
+      { "page": "about", "label": "About" }
+    ],
+    "defaultSeoTitle": "Swastik | Execution Partner for Architects",
+    "defaultSeoDescription": "Execution partner for leading architects. From drawings to extraordinary spaces, with precision, transparency and on-site ownership."
+  },
+  "contactPage": {
+    "heading": "Let’s discuss",
+    "headingEmphasis": "your project.",
+    "introduction": "Tell us where your project stands and what you’d like us to handle.",
+    "serviceAreasPrefix": "Working across",
+    "architectsLinkLabel": "For Architects",
+    "instagramLinkLabel": "Instagram",
+    "whatsappMessage": "Hello Swastik, I’m reaching out from your Contact page to discuss a project.",
+    "imageAlt": "Architectural concept of a stone pavilion beside a reflecting pool",
+    "seoTitle": "Contact & Project Enquiries | Swastik",
+    "seoDescription": ""
+  }
+}

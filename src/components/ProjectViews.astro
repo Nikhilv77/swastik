@@ -2,27 +2,41 @@
 import { routes } from '../data/routes';
 import { projectViews } from '../data/site';
 import Modal from './Modal.astro';
+import type { EditorialPage } from '../lib/editorial';
 
 interface Props {
   localBrief?: boolean;
   layout?: 'carousel' | 'grid';
+  editorial?: EditorialPage<'projects-page'>;
 }
-const { localBrief = false, layout = 'carousel' } = Astro.props;
+const { localBrief = false, layout = 'carousel', editorial } = Astro.props;
 const isGrid = layout === 'grid';
+const copy = editorial?.copy;
+const titles = [copy?.conceptTitle1, copy?.conceptTitle2, copy?.conceptTitle3, copy?.conceptTitle4];
+const altTexts = [copy?.conceptAlt1, copy?.conceptAlt2, copy?.conceptAlt3, copy?.conceptAlt4];
 ---
 <div class="gallery" data-gallery={!isGrid ? '' : undefined}>
   <ul class:list={['project-list', { 'project-view-grid': isGrid }]} id="courtyard-gallery" aria-label="Courtyard House views">
-    {projectViews.map(({ title, preview, photo, avifSrcset }, index) => {
+    {projectViews.map(({ title, alt, preview, photo, avifSrcset }, index) => {
       const sizes = isGrid ? `auto, (max-width: 900px) 46vw, ${index === 0 ? '31vw' : '19vw'}` : 'auto, (max-width: 760px) 64vw, 21vw';
+      const replacement = editorial?.images[`conceptImage${index + 1}`];
+      const label = titles[index] ?? title;
+      const description = replacement?.alt || altTexts[index] || alt;
+      const fullImage = replacement?.src ?? photo.webp;
+      const width = replacement?.width ?? photo.width;
+      const height = replacement?.height ?? photo.height;
       return (
         <li>
-          <button type="button" class="project-card" data-open-project={index} aria-haspopup="dialog" aria-controls="project-dialog">
+          <button type="button" class="project-card" data-open-project={index} aria-haspopup="dialog" aria-controls="project-dialog"
+            data-photo-src={fullImage} data-photo-avif={replacement ? undefined : avifSrcset}
+            data-photo-srcset={replacement?.srcset} data-photo-width={width} data-photo-height={height}
+            data-photo-alt={description} data-photo-title={label}>
             <picture class="project-card-image">
-              <source type="image/avif" srcset={avifSrcset} {sizes} />
-              <img src={preview} srcset={`${preview} 640w, ${photo.webp} ${photo.width}w`}
-                {sizes} width={photo.width} height={photo.height} alt="" loading="lazy" decoding="async" />
+              {!replacement && <source type="image/avif" srcset={avifSrcset} {sizes} />}
+              <img src={replacement?.src ?? preview} srcset={replacement ? replacement.srcset : `${preview} 640w, ${photo.webp} ${photo.width}w`}
+                {sizes} {width} {height} alt="" loading="lazy" decoding="async" />
             </picture>
-            <span class="project-card-caption">{title}</span>
+            <span class="project-card-caption">{label}</span>
           </button>
         </li>
       );
@@ -35,16 +49,16 @@ const isGrid = layout === 'grid';
 </div>
 
 <Modal class="project-dialog" id="project-dialog" labelledby="project-dialog-title" closeLabel="Close project">
-  <h2 id="project-dialog-title">The <em>Courtyard House.</em></h2>
+  <h2 id="project-dialog-title">{copy?.conceptHeading ?? 'The'} <em>{copy?.conceptEmphasis ?? 'Courtyard House.'}</em></h2>
   <p data-project-view></p>
   <picture>
     <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 5rem), min(calc(94vw - 5rem), 60rem)" data-project-source />
     <img alt="" decoding="async" data-project-photo />
   </picture>
-  <p class="project-note">An architectural design concept created for Swastik.</p>
+  <p class="project-note">{copy?.conceptNote ?? 'An architectural design concept created for Swastik.'}</p>
   {localBrief
     ? <button class="button button-filled" data-project-brief>Start with your vision</button>
-    : <a class="button button-filled" href={routes.contact}>Discuss a project</a>}
+    : <a class="button button-filled" href={routes.contact}>{copy?.conceptButton ?? 'Discuss a project'}</a>}
 </Modal>
 
 <style>

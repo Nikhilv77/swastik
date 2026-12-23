@@ -1,71 +1,89 @@
 ---
-import { Picture } from 'astro:assets';
+export const prerender = false;
+import CmsPicture from '../components/CmsPicture.astro';
 import siteInProgress from '../../assets/site-images/process-site-in-progress.png';
 import drawingReview from '../../assets/site-images/about-drawing-review.png';
 import materialStudy from '../../assets/site-images/architects-material-study.png';
 import siteReview from '../../assets/site-images/architects-site-review.png';
 import Layout from '../layouts/Layout.astro';
+import { getEditorialPage } from '../server/editorial';
+const { copy, images } = await getEditorialPage('process-page', Astro.locals);
 import { executionPhases } from '../data/execution';
-import { serviceAreas } from '../data/site';
+import { getSiteSettings } from '../server/site-content';
+const sharedSettings = await getSiteSettings();
+Astro.locals.siteSettings = sharedSettings;
+const serviceAreas = sharedSettings.serviceAreas.map(area => area.name);
 import { routes } from '../data/routes';
 
 const phaseMeta = [
   {
     index: '01',
-    title: 'Review',
-    note: 'Reviewing drawings, specifications and actual site dimensions before pricing.',
+    title: copy.phaseTitle1,
+    note: copy.phaseDescription1,
     plate: drawingReview,
-    plateAlt: 'Architect and execution engineer reviewing architectural drawings and site notes',
+    plateAlt: copy.phaseImageAlt1,
   },
   {
     index: '02',
-    title: 'Plan',
-    note: 'Setting out written inclusions, exclusions, trade split and material approvals.',
+    title: copy.phaseTitle2,
+    note: copy.phaseDescription2,
     plate: materialStudy,
-    plateAlt: 'Architectural stone, timber and metal samples arranged beside section drawings',
+    plateAlt: copy.phaseImageAlt2,
   },
   {
     index: '03',
-    title: 'Build & handover',
-    note: 'Running daily trade coordination with weekly updates through to closed snags.',
+    title: copy.phaseTitle3,
+    note: copy.phaseDescription3,
     plate: siteReview,
-    plateAlt: 'On-site timber and stair finish review beside architectural drawings',
+    plateAlt: copy.phaseImageAlt3,
   },
 ] as const;
+
+const phaseImages = [images.phaseImage1, images.phaseImage2, images.phaseImage3];
 
 const records = [
   {
     number: '01',
-    title: 'Written scope',
-    accent: '& quote',
-    timing: 'Before work starts',
-    detail: 'Inclusions, exclusions, trade split, milestone dates and payment schedule agreed before site mobilisation.',
+    title: copy.recordTitle1,
+    accent: copy.recordEmphasis1,
+    timing: copy.recordTiming1,
+    detail: copy.recordDescription1,
   },
   {
     number: '02',
-    title: 'Weekly site',
-    accent: 'update',
-    timing: 'During the build',
-    detail: 'Weekly progress notes, dated photographs and any approved change to cost or timing documented clearly.',
+    title: copy.recordTitle2,
+    accent: copy.recordEmphasis2,
+    timing: copy.recordTiming2,
+    detail: copy.recordDescription2,
   },
   {
     number: '03',
-    title: 'Handover',
-    accent: 'pack',
-    timing: 'At handover',
-    detail: 'Agreed snag completion notes, executed finishes schedules, warranties and product maintenance records.',
+    title: copy.recordTitle3,
+    accent: copy.recordEmphasis3,
+    timing: copy.recordTiming3,
+    detail: copy.recordDescription3,
   },
 ] as const;
 
 const areaLine = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(serviceAreas);
 
+const stageCopy = [
+  [copy.stageTitle1, copy.stageDescription1],
+  [copy.stageTitle2, copy.stageDescription2],
+  [copy.stageTitle3, copy.stageDescription3],
+  [copy.stageTitle4, copy.stageDescription4],
+  [copy.stageTitle5, copy.stageDescription5],
+  [copy.stageTitle6, copy.stageDescription6],
+  [copy.stageTitle7, copy.stageDescription7],
+];
 let runningStage = 0;
 const stageItems = executionPhases.flatMap((phase, phaseIndex) => {
   const meta = phaseMeta[phaseIndex] ?? phaseMeta[0];
   return phase.stages.map((stage) => {
     runningStage += 1;
     return {
-      ...stage,
+      title: stageCopy[runningStage - 1]?.[0] ?? stage.title,
+      detail: stageCopy[runningStage - 1]?.[1] ?? stage.detail,
       number: String(runningStage).padStart(2, '0'),
       index: runningStage,
       phaseIndex,
@@ -74,23 +92,21 @@ const stageItems = executionPhases.flatMap((phase, phaseIndex) => {
   });
 });
 ---
-<Layout
-  title="Process | Swastik"
-  description="How Swastik works from initial architectural briefing and written scope to weekly site reporting and handover."
+<Layout title={copy.seoTitle} description={copy.seoDescription}
 >
   <section class="process-hero" aria-labelledby="process-title" data-section>
     <div class="section-copy">
-      <h1 id="process-title"><span>How work</span><span><em>moves on site.</em></span></h1>
-      <p class="process-lead">From drawing review to key handover, every stage stays documented and aligned with your design.</p>
+      <h1 id="process-title"><span>{copy.heroHeading}</span><span><em>{copy.heroEmphasis}</em></span></h1>
+      <p class="process-lead">{copy.heroIntroduction}</p>
       <div class="process-hero-actions">
-        <a class="button button-filled" href="#execution-stages">See the seven stages</a>
-        <a class="text-link" href={`${routes.contact}#enquiry`}>Discuss a project</a>
+        <a class="button button-filled" href="#execution-stages">{copy.heroStagesLink}</a>
+        <a class="text-link" href={`${routes.contact}#enquiry`}>{copy.heroEnquiryLink}</a>
       </div>
     </div>
 
     <div class="process-hero-media">
-      <Picture
-        src={siteInProgress}
+      <CmsPicture
+        media={images.heroImage} src={siteInProgress}
         alt="Architectural concrete and timber structure in progress under site supervision"
         widths={[480, 800, 1200, siteInProgress.width]}
         sizes="(max-width: 850px) 88vw, 44vw"
@@ -105,7 +121,7 @@ const stageItems = executionPhases.flatMap((phase, phaseIndex) => {
 
   <section class="process-stages" id="execution-stages" aria-labelledby="stages-title" data-section>
     <div class="section-copy">
-      <h2 id="stages-title"><span>Seven stages,</span> <span><em>three phases.</em></span></h2>
+      <h2 id="stages-title"><span>{copy.stagesHeading}</span> <span><em>{copy.stagesEmphasis}</em></span></h2>
     </div>
 
     <div class="stages-layout">
@@ -117,8 +133,8 @@ const stageItems = executionPhases.flatMap((phase, phaseIndex) => {
               data-phase-plate={idx}
               aria-hidden={idx !== 0 ? 'true' : undefined}
             >
-              <Picture
-                src={phase.plate}
+              <CmsPicture
+                media={phaseImages[idx]} src={phase.plate}
                 alt={phase.plateAlt}
                 widths={[480, 768, 1080, phase.plate.width]}
                 sizes="(max-width: 850px) 88vw, 40vw"
@@ -132,19 +148,18 @@ const stageItems = executionPhases.flatMap((phase, phaseIndex) => {
           ))}
         </div>
 
-        <div class="stages-phase-nav" role="tablist" aria-label="Jump to execution phase">
+        <nav class="stages-phase-nav" aria-label="Jump to execution phase">
           {phaseMeta.map((phase, idx) => (
             <button
               type="button"
-              role="tab"
               class:list={['stages-phase-btn', { 'is-active': idx === 0 }]}
-              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-current={idx === 0 ? 'step' : undefined}
               data-phase-switch={idx}
             >
               <span>{phase.index}</span> {phase.title}
             </button>
           ))}
-        </div>
+        </nav>
 
         <p class="stages-phase-note" data-active-phase-note>{phaseMeta[0].note}</p>
       </aside>
@@ -179,8 +194,8 @@ const stageItems = executionPhases.flatMap((phase, phaseIndex) => {
 
   <section class="process-records" id="records" aria-labelledby="records-title" data-section>
     <div class="section-copy">
-      <h2 id="records-title"><span>What stays</span> <span><em>on record.</em></span></h2>
-      <p class="process-lead">Three plain records shared before work begins, through active execution and at handover.</p>
+      <h2 id="records-title"><span>{copy.recordsHeading}</span> <span><em>{copy.recordsEmphasis}</em></span></h2>
+      <p class="process-lead">{copy.recordsIntroduction}</p>
     </div>
 
     <ul class="records-list" role="list">
@@ -199,13 +214,13 @@ const stageItems = executionPhases.flatMap((phase, phaseIndex) => {
 
   <section class="process-closing" aria-labelledby="process-closing-title" data-section>
     <div class="section-copy">
-      <h2 id="process-closing-title"><span>Planning a <em>project?</em></span></h2>
+      <h2 id="process-closing-title"><span>{copy.closingHeading} <em>{copy.closingEmphasis}</em></span></h2>
     </div>
     <div class="process-closing-copy">
-      <p>We execute residential interiors, villas and finishing works across {areaLine}. Share your drawings or intended timeline to discuss scope.</p>
+      <p>{copy.closingAreasPrefix} {areaLine}. {copy.closingIntroduction}</p>
       <div class="process-closing-actions">
-        <a class="button button-filled" href={`${routes.contact}#enquiry`}>Discuss a project</a>
-        <a class="text-link" href={routes.architects}>For architects</a>
+        <a class="button button-filled" href={`${routes.contact}#enquiry`}>{copy.closingEnquiryLink}</a>
+        <a class="text-link" href={routes.architects}>{copy.closingArchitectsLink}</a>
       </div>
     </div>
   </section>
@@ -464,7 +479,7 @@ const stageItems = executionPhases.flatMap((phase, phaseIndex) => {
     font-weight: 400;
     line-height: 1;
     color: var(--color-muted);
-    opacity: .55;
+    opacity: .7;
     transition: color 220ms ease, opacity 220ms ease;
   }
 
