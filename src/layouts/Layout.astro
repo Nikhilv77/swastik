@@ -92,11 +92,20 @@ const heroMobilePreloadSrcset = redesignImages.heroMobile.map((image) => `${imag
           const key = 'swastik:intro:seen:v2';
           if (matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem(key)) return;
           localStorage.setItem(key, '1');
-          document.documentElement.dataset.intro = 'pending';
-          window.setTimeout(() => {
-            window.dispatchEvent(new Event('swastik:intro-timeout'));
-            delete document.documentElement.dataset.intro;
-          }, 4500);
+          const root = document.documentElement;
+          root.dataset.intro = 'revealing';
+          // Run alongside loading, without waiting for the animation bundle.
+          const finish = () => {
+            delete root.dataset.intro;
+            document.removeEventListener('keydown', finish);
+            document.removeEventListener('pointerdown', finish);
+          };
+          document.addEventListener('keydown', finish);
+          document.addEventListener('pointerdown', finish);
+          setTimeout(() => {
+            if (root.dataset.intro) root.dataset.intro = 'leaving';
+          }, 570);
+          setTimeout(finish, 800);
         } catch { /* If storage is unavailable, show the site immediately. */ }
       })();
     </script>}
@@ -153,7 +162,6 @@ const heroMobilePreloadSrcset = redesignImages.heroMobile.map((image) => `${imag
       </Modal>
     )}
     <script>
-      import '../scripts/intro';
       import '../scripts/site';
       import '../scripts/text-reveal';
       import '../scripts/photo-reveal';

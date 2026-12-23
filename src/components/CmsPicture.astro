@@ -1,4 +1,5 @@
 ---
+import { editorialFile, editorialWidths } from '../lib/editorial-images.mjs';
 import { Picture } from 'astro:assets';
 import type { ComponentProps } from 'astro/types';
 import type { CmsImage } from '../lib/site-content';
@@ -11,6 +12,10 @@ const { media, decorative = false, ...original } = Astro.props;
 const picture = original.src ? original as PictureProps : undefined;
 const className = 'class' in original ? original.class : undefined;
 const priority = 'fetchpriority' in original ? original.fetchpriority : undefined;
+const photo = import.meta.env.PROD && picture && typeof picture.src === 'object'
+  && 'src' in picture.src && picture.src.src.endsWith('.png') ? picture.src : undefined;
+const variants = (format: string) => photo && editorialWidths(photo.width)
+  .map(width => editorialFile(photo.src, width, format) + ' ' + width + 'w').join(', ');
 const scope = Object.fromEntries(Object.entries(original).filter(([key]) => key.startsWith('data-astro-cid-')));
 ---
 {media ? (
@@ -18,5 +23,12 @@ const scope = Object.fromEntries(Object.entries(original).filter(([key]) => key.
     <img {...scope} class={className} src={media.src} srcset={media.srcset} width={media.width} height={media.height}
       alt={decorative ? '' : media.alt || original.alt} sizes={original.sizes}
       loading={original.loading} fetchpriority={priority} decoding="async" />
+  </picture>
+) : photo ? (
+  <picture>
+    <source type="image/avif" srcset={variants('avif')} sizes={original.sizes} />
+    <img {...scope} class={className} src={editorialFile(photo.src, photo.width, 'webp')}
+      srcset={variants('webp')} sizes={original.sizes} width={photo.width} height={photo.height}
+      alt={original.alt} loading={original.loading} fetchpriority={priority} decoding="async" />
   </picture>
 ) : picture && <Picture {...picture} />}

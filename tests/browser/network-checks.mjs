@@ -7,6 +7,23 @@ if (new URL(origin).hostname !== '127.0.0.1') throw new Error('Browser checks re
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  // Static photo variants must exist even on the first request to a new deployment.
+  const architects = await context.request.get(origin + '/for-architects/');
+  assert.equal(architects.status(), 200);
+  assert.match(architects.headers()['vercel-cdn-cache-control'], /s-maxage=/);
+  const html = await architects.text();
+  assert.ok(!html.includes('/_image?'), 'Unexpected request-time image transformation');
+  const files = new Set(html.match(/\/_astro\/architects-courtyard[^" ,]+\.(?:avif|webp)/g));
+  assert.ok(files.size >= 2);
+  for (const file of files) {
+    const response = await context.request.head(origin + file);
+    assert.equal(response.status(), 200, file);
+    assert.match(response.headers()['content-type'], /^image\//);
+  }
+  const draft = await context.request.get(origin + '/for-architects/?cmsPreview=invalid');
+  assert.equal(draft.status(), 403);
+  assert.equal(draft.headers()['cache-control'], 'no-store');
+  assert.equal(draft.headers()['vercel-cdn-cache-control'], undefined);
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));

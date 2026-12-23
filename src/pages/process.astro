@@ -7,12 +7,9 @@ import materialStudy from '../../assets/site-images/architects-material-study.pn
 import siteReview from '../../assets/site-images/architects-site-review.png';
 import Layout from '../layouts/Layout.astro';
 import { getEditorialPage } from '../server/editorial';
-const { copy, images } = await getEditorialPage('process-page', Astro.locals);
+const { copy, images, settings } = await getEditorialPage('process-page', Astro.locals);
 import { executionPhases } from '../data/execution';
-import { getSiteSettings } from '../server/site-content';
-const sharedSettings = await getSiteSettings();
-Astro.locals.siteSettings = sharedSettings;
-const serviceAreas = sharedSettings.serviceAreas.map(area => area.name);
+const serviceAreas = settings.serviceAreas.map(area => area.name);
 import { routes } from '../data/routes';
 
 const phaseMeta = [

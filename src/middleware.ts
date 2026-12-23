@@ -1,3 +1,4 @@
+import { routes } from './data/routes';
 import { defineMiddleware } from 'astro:middleware';
 import { canIndex, isPrivatePath } from './lib/seo';
 import { getSecret } from 'astro:env/server';
@@ -28,6 +29,14 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (preview) {
     response.headers.set('Cache-Control', 'no-store');
     response.headers.set('Referrer-Policy', 'no-referrer');
+  }
+  // Only anonymous public pages. Never cache drafts, forms, APIs or error responses.
+  if (import.meta.env.PROD && !context.isPrerendered && context.request.method === 'GET' && response.status === 200
+    && !preview && !context.url.search && !context.request.headers.has('authorization')
+    && !context.request.headers.has('cookie') && !response.headers.has('set-cookie')
+    && !/private|no-store/i.test(response.headers.get('Cache-Control') ?? '')
+    && Object.values(routes).some(route => route === context.url.pathname)) {
+    response.headers.set('Vercel-CDN-Cache-Control', 'public, s-maxage=30, stale-while-revalidate=60');
   }
   return response;
 });

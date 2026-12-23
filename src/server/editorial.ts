@@ -1,3 +1,4 @@
+import { getSiteSettings } from './site-content';
 import { getSecret } from 'astro:env/server';
 import {
   editorialPages, parseEditorialPage, type EditorialKind, type EditorialPage,
@@ -6,7 +7,16 @@ import { createPublishedContentReader } from '../lib/site-content';
 
 const readers = new Map<EditorialKind, () => Promise<EditorialPage<EditorialKind> | null>>();
 
-export async function getEditorialPage<K extends EditorialKind>(
+export async function getEditorialPage<K extends EditorialKind>(kind: K, locals: App.Locals) {
+  const [content, settings] = await Promise.all([
+    readEditorialPage(kind, locals),
+    locals.siteSettings ?? getSiteSettings(),
+  ]);
+  locals.siteSettings = settings;
+  return { ...content, settings };
+}
+
+async function readEditorialPage<K extends EditorialKind>(
   kind: K, locals: App.Locals,
 ): Promise<EditorialPage<K>> {
   if (locals.editorialDraft?.kind === kind) {

@@ -13,13 +13,10 @@ import tileAlignment from '../../assets/site-images/challenge-tile-alignment.png
 import '../styles/execution-hero.css';
 import Layout from '../layouts/Layout.astro';
 import { getEditorialPage } from '../server/editorial';
-const { copy, images } = await getEditorialPage('architects-page', Astro.locals);
+const { copy, images, settings } = await getEditorialPage('architects-page', Astro.locals);
 import ProjectBriefForm from '../components/ProjectBriefForm.astro';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
-import { getSiteSettings } from '../server/site-content';
-const sharedSettings = await getSiteSettings();
-Astro.locals.siteSettings = sharedSettings;
-const serviceAreas = sharedSettings.serviceAreas.map(area => area.name);
+const serviceAreas = settings.serviceAreas.map(area => area.name);
 
 const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(serviceAreas);
 
@@ -72,25 +69,23 @@ const commercialSteps = [
   </section>
 
   <section class="challenges" id="challenges" aria-labelledby="challenges-title" data-section>
-    <div class="section-copy">
-      <span class="challenge-label">{copy.challengeLabel}</span>
-      <h2 id="challenges-title"><span>{copy.challengeHeading}</span> <span><em>{copy.challengeEmphasis}</em></span></h2>
-    </div>
-    <div class="challenge-stage" role="group" aria-roledescription="carousel" aria-labelledby="challenges-title">
-      <div class="challenge-slider" tabindex="0" aria-label="Browse challenges. Press Space to pause or resume scrolling.">
-        <ol id="challenge-list" class="challenge-track" role="list">
-          {challenges.map(({ title, detail, photo }) => (
-            <li>
-              <CmsPicture src={photo} alt="" widths={[480, 800, 1200, 1440]} sizes="(max-width: 1000px) 82vw, 36vw"
-                formats={['avif']} fallbackFormat="webp" loading="lazy" />
-              <div class="challenge-copy">
-                <h3>{title}</h3>
-                <p>{detail}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+    <div class="challenge-stage">
+      <div class="section-copy">
+        <span class="challenge-label">{copy.challengeLabel}</span>
+        <h2 id="challenges-title"><span>{copy.challengeHeading}</span> <span><em>{copy.challengeEmphasis}</em></span></h2>
       </div>
+      <ol class="challenge-track" role="list">
+        {challenges.map(({ title, detail, photo }) => (
+          <li>
+            <CmsPicture src={photo} alt="" widths={[480, 800, 1200, 1440]} sizes="(max-width: 700px) 88vw, (max-width: 1200px) 40vw, 480px"
+              formats={['avif']} fallbackFormat="webp" loading="lazy" />
+            <div class="challenge-copy">
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -184,105 +179,45 @@ const commercialSteps = [
 </Layout>
 
 <script>
-  const slider = document.querySelector<HTMLElement>('.challenge-slider')!;
-  const track = slider.querySelector('ol')!;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const count = track.children.length;
-  // Repeat the sequence once so the wrap always has identical content in view.
-  for (const item of Array.from(track.children)) {
-    const copy = item.cloneNode(true) as HTMLElement;
-    copy.setAttribute('aria-hidden', 'true');
-    track.append(copy);
-  }
-
-  let playing = !motion.matches;
-  let visible = false;
-  let dragging = false;
-  let lastX = 0;
-  let position = 0;
-  let target: number | null = null;
-  let frame = 0;
-  let previousTime = 0;
+  const section = document.querySelector<HTMLElement>('#challenges')!;
+  const stage = section.querySelector<HTMLElement>('.challenge-stage')!;
+  const items = Array.from(stage.querySelectorAll('li'));
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = -1;
+  let inset = 0;
   let step = 0;
 
-  function draw() {
-    const offset = ((position % count) + count) % count;
-    track.style.transform = 'translate3d(' + (-offset * step) + 'px,0,0)';
+  function updateChallenge() {
+    if (!step) return;
+    const progress = (inset - section.getBoundingClientRect().top) / step;
+    const index = Math.max(0, Math.min(items.length - 1, Math.round(progress)));
+    if (index === active) return;
+    items.forEach((item, i) => item.classList.toggle('current', i === index));
+    active = index;
   }
 
-  function tick(time: number) {
-    frame = 0;
-    const seconds = Math.min(time - previousTime, 50) / 1000;
-    previousTime = time;
-    if (target !== null) {
-      position += (target - position) * (1 - Math.exp(-10 * seconds));
-      if (motion.matches || Math.abs(target - position) < .001) {
-        position = target;
-        target = null;
-      }
-    } else {
-      position += seconds / (slider.clientWidth < 760 ? 20 : 23);
+  function measure() {
+    // Stack the items temporarily to measure the tallest one, including CMS copy.
+    section.classList.add('sequenced');
+    const header = parseFloat(getComputedStyle(stage).scrollMarginTop);
+    const space = window.innerHeight - header - stage.offsetHeight;
+    if (space < 24 || reducedMotion.matches) {
+      section.classList.remove('sequenced');
+      step = 0;
+      return;
     }
-    draw();
-    schedule(time);
+    inset = header + space / 2;
+    step = Math.min(480, window.innerHeight * .48);
+    section.style.setProperty('--pin-top', inset + 'px');
+    section.style.setProperty('--travel', step * (items.length - 1) + 'px');
+    updateChallenge();
   }
 
-  function schedule(start = performance.now()) {
-    if (!visible || dragging || (!playing && target === null)) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    } else if (!frame) {
-      previousTime = start;
-      frame = requestAnimationFrame(tick);
-    }
-  }
-
-  function setPlaying(value: boolean) {
-    playing = value;
-    schedule();
-  }
-
-  function move(direction: number) {
-    target = Math.round(target ?? position) + direction;
-    schedule();
-  }
-
-  slider.classList.add('running');
-  setPlaying(playing);
-  new ResizeObserver(() => {
-    step = track.children[1]!.getBoundingClientRect().left - track.children[0]!.getBoundingClientRect().left;
-    draw();
-  }).observe(slider);
-  new IntersectionObserver(entries => {
-    visible = entries.some(entry => entry.isIntersecting);
-    schedule();
-  }).observe(slider);
-  motion.addEventListener('change', () => setPlaying(!motion.matches));
-  slider.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') move(-1);
-    else if (event.key === 'ArrowRight') move(1);
-    else if (event.key === ' ') setPlaying(!playing);
-    else return;
-    event.preventDefault();
-  });
-  slider.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    slider.setPointerCapture(event.pointerId);
-    dragging = true;
-    target = null;
-    lastX = event.clientX;
-    schedule();
-  });
-  slider.addEventListener('pointermove', event => {
-    if (!dragging || !slider.hasPointerCapture(event.pointerId) || !step) return;
-    position += (lastX - event.clientX) / step;
-    lastX = event.clientX;
-    draw();
-  });
-  slider.addEventListener('lostpointercapture', () => {
-    dragging = false;
-    schedule();
-  });
+  measure();
+  document.fonts.ready.then(measure);
+  window.addEventListener('resize', measure);
+  reducedMotion.addEventListener('change', measure);
+  window.addEventListener('scroll', updateChallenge, { passive: true });
 </script>
 
 <style>
@@ -300,11 +235,17 @@ const commercialSteps = [
   .architects-hero-actions .button:hover { background: var(--color-ivory); border-color: transparent; }
   .architects-hero-actions .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .25rem 0 0; border: 0; font-size: 1rem; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .35em; }
   .challenges {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(2rem, 4vw, 5rem);
-    padding: clamp(3rem, 5vw, 6rem) var(--page-gutter);
+    margin-block: clamp(3rem, 5vw, 6rem);
+    padding-inline: var(--page-gutter);
   }
+  .challenge-stage {
+    max-width: 68rem;
+    margin-inline: auto;
+    scroll-margin-top: var(--header-height);
+  }
+  .sequenced { scroll-margin-top: calc(var(--pin-top) - var(--header-height)); }
+  .sequenced .challenge-stage { position: sticky; top: var(--pin-top); }
+  .sequenced::after { content: ''; display: block; height: var(--travel); }
   .challenges .section-copy { width: 100%; }
   .challenge-label {
     text-transform: uppercase;
@@ -321,30 +262,27 @@ const commercialSteps = [
   .challenge-label::before { content: ''; width: 2rem; height: 1px; background: currentColor; }
   .challenges h2 { font-size: clamp(2.4rem, 3.35vw, 4.2rem); line-height: 1.06; text-wrap: balance; }
   .challenges h2 span { display: inline; }
-  .challenge-stage { position: relative; min-width: 0; }
-  .challenge-slider { overflow-x: auto; margin-inline: calc(-1 * var(--page-gutter)); }
-  .challenge-slider.running { overflow: clip; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; }
-  .challenge-slider.running:active { cursor: grabbing; }
-  .challenge-slider :global(img) { pointer-events: none; }
-  .challenges ol {
-    display: flex;
-    margin: 0;
-    padding: 0 var(--page-gutter);
-    gap: max(3rem, var(--page-gutter));
+  .challenge-track {
+    display: grid;
+    margin: clamp(1.75rem, 3vw, 3rem) 0 0;
+    padding: 0;
+    gap: 3rem;
     list-style: none;
   }
-  .challenges li {
+  .challenge-track li {
     display: grid;
-    grid-template-columns: 50% 45%;
-    justify-content: space-between;
+    grid-template-columns: min(45%, 30rem) 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
     align-items: center;
-    flex: none;
-    width: min(82%, 76rem);
   }
-  .challenges li :global(picture) { width: 100%; height: 100%; min-height: 17rem; position: relative; overflow: hidden; }
-  .challenges li :global(picture)::before { content: ''; display: block; aspect-ratio: 1.52; }
-  .challenges li :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .challenge-copy { padding-block: 1rem; }
+  .sequenced li {
+    grid-area: 1 / 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease;
+  }
+  .sequenced li.current { opacity: 1; pointer-events: auto; }
+  .challenge-track :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
   .challenges h3 {
     font-size: clamp(1.8rem, 2.55vw, 3.25rem);
     font-weight: 400;
@@ -360,12 +298,12 @@ const commercialSteps = [
     color: var(--color-muted);
     text-wrap: pretty;
   }
-  @media (max-width: 1000px) {
-    .challenges ol { gap: max(1.5rem, var(--page-gutter)); }
-    .challenges li { width: min(84%, 27rem); grid-template-columns: 100%; grid-template-rows: auto 1fr; align-items: start; }
-    .challenges li :global(picture) { min-height: 0; height: auto; }
-    .challenge-copy { padding-block: 1.5rem 0; }
-    .challenges li p { margin-top: .85rem; }
+  @media (max-width: 700px) {
+    .challenge-stage { max-width: 25rem; }
+    .challenges h2 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+    .challenge-track li { grid-template-columns: 1fr; gap: 1.25rem; align-content: start; }
+    .challenge-track :global(img) { max-height: 27svh; }
+    .challenges li p { margin-top: .75rem; }
   }
   .partnership {
     display: grid;

@@ -1,6 +1,7 @@
 .brand-intro { display: none; }
-html[data-intro] { overflow: hidden; }
+
 html[data-intro] .brand-intro {
+  pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -10,7 +11,7 @@ html[data-intro] .brand-intro {
   background: #000;
   color: var(--color-ivory);
 }
-.brand-intro:focus { outline: none; }
+
 .intro-lockup {
   --brand-symbol-height: clamp(6rem, 15vw, 9.25rem);
   --brand-gap: clamp(1.1rem, 2.8vw, 1.5rem);
@@ -20,13 +21,13 @@ html[data-intro] .brand-intro {
 }
 .intro-lockup :is(.brand-symbol, .brand-type) { opacity: 0; }
 html[data-intro='revealing'] .intro-lockup .brand-symbol {
-  animation: intro-mark .78s cubic-bezier(.22, .65, .3, 1) .08s both;
+  animation: intro-mark .38s cubic-bezier(.22, .65, .3, 1) .02s both;
 }
 html[data-intro='revealing'] .intro-lockup .brand-type {
-  animation: intro-type .64s cubic-bezier(.22, .65, .3, 1) .49s both;
+  animation: intro-type .34s cubic-bezier(.22, .65, .3, 1) .12s both;
 }
 html[data-intro='leaving'] .intro-lockup :is(.brand-symbol, .brand-type) { opacity: 1; }
-html[data-intro='leaving'] .brand-intro { animation: intro-leave .45s cubic-bezier(.4, 0, .2, 1) forwards; }
+html[data-intro='leaving'] .brand-intro { animation: intro-leave .22s cubic-bezier(.4, 0, .2, 1) forwards; }
 @keyframes intro-mark {
   from { opacity: 0; clip-path: polygon(0 0, 100% 0, 100% 0, 0 26%); }
   to { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }

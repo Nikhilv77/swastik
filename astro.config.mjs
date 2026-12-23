@@ -1,3 +1,4 @@
+import editorialImages from './scripts/build-editorial-images.mjs';
 import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 import vercel from '@astrojs/vercel';
@@ -13,6 +14,7 @@ if (publicHostname && !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(publicHostname)) {
 export default defineConfig({
   site: publicHostname ? `https://${publicHostname}` : undefined,
   output: 'static',
+  integrations: [editorialImages],
   adapter: onVercel ? vercel() : node({ mode: 'standalone' }),
   security: {
     allowedDomains: [

@@ -5,12 +5,9 @@ import colonnade from '../../assets/site-images/about-colonnade.png';
 import drawingReview from '../../assets/site-images/about-drawing-review.png';
 import Layout from '../layouts/Layout.astro';
 import { getEditorialPage } from '../server/editorial';
-const { copy, images } = await getEditorialPage('about-page', Astro.locals);
+const { copy, images, settings } = await getEditorialPage('about-page', Astro.locals);
 import { routes } from '../data/routes';
-import { getSiteSettings } from '../server/site-content';
-const sharedSettings = await getSiteSettings();
-Astro.locals.siteSettings = sharedSettings;
-const serviceAreas = sharedSettings.serviceAreas.map(area => area.name);
+const serviceAreas = settings.serviceAreas.map(area => area.name);
 
 const areas = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(serviceAreas);
 ---

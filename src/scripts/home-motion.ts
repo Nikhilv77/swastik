@@ -2,9 +2,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import SplitType from 'split-type';
-import Swiper from 'swiper';
+import type Swiper from 'swiper';
 import { bindScrollLock } from './smooth-scroll-lock';
-import { EffectFade, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 
@@ -21,16 +20,17 @@ let heroEntrancePlayed = false;
 const swiperEl = document.querySelector<HTMLElement>('[data-projects-swiper]');
 
 const showcase = document.querySelector<HTMLElement>('.rd-showcase');
-const swiper = swiperEl ? new Swiper(swiperEl, {
-    modules: [EffectFade, Autoplay],
-    effect: 'fade',
-    fadeEffect: { crossFade: true },
-    speed: motionPreference.matches ? 0 : 1400,
-    loop: true,
-    allowTouchMove: true,
-    autoplay: { delay: 4600, disableOnInteraction: false },
-  }) : null;
-swiper?.autoplay.stop();
+let swiper: Swiper | undefined;
+if (swiperEl && showcase) {
+  const preload = new IntersectionObserver(async entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    preload.disconnect();
+    const { createShowcase } = await import('./home-showcase');
+    swiper = createShowcase(swiperEl);
+    syncSlideshow();
+  }, { rootMargin: '650px 0px' });
+  preload.observe(showcase);
+}
 
 /* --------------------------------------------------------------------------
    2. Natural Twilight Sky & Background Shooting Star Pathway (Behind Villa)
@@ -73,7 +73,7 @@ function initNaturalStarSky() {
   let nextMeteorIn = 1.4;
 
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     canvas.width = Math.max(1, Math.floor(width * dpr));
@@ -123,6 +123,10 @@ function initNaturalStarSky() {
 
   const render = (now: number) => {
     if (!visible) return;
+    if (now - lastTime < 1000 / 30 - 1) {
+      rafId = requestAnimationFrame(render);
+      return;
+    }
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
     elapsed += dt;
@@ -261,13 +265,15 @@ function initMultiLibraryMotion(context: gsap.Context) {
   const playHeroEntrance = () => {
     if (heroEntrancePlayed) return;
     heroEntrancePlayed = true;
+    // Never hide already visible hero content after a slow module download.
+    if (!document.documentElement.dataset.intro && performance.now() > 800) return;
     const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     const heroImg = document.querySelector('.rd-hero-stage img');
     if (heroImg) {
       heroTl.fromTo(
         heroImg,
         { scale: 1.07, yPercent: 2.5, opacity: 0.85 },
-        { scale: 1, yPercent: 0, opacity: 1, duration: 2.1, ease: 'power2.out' },
+        { scale: 1, yPercent: 0, opacity: 1, duration: 1.1, ease: 'power2.out' },
         0,
       );
     }
@@ -285,7 +291,7 @@ function initMultiLibraryMotion(context: gsap.Context) {
           y: 28,
           opacity: 0,
           duration: 0.9,
-          stagger: 0.075,
+          stagger: 0.04,
           ease: 'power4.out',
           clearProps: 'transform,opacity',
         },
@@ -547,12 +553,13 @@ function initMultiLibraryMotion(context: gsap.Context) {
 const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
 let paused = false;
 let stopMotion: (() => void) | undefined;
+let showcaseVisible = false;
 let hoveringShowcase = false;
 let focusingShowcase = false;
 
 function syncSlideshow() {
   if (!swiper) return;
-  const stopped = paused || motionPreference.matches || document.hidden || hoveringShowcase || focusingShowcase;
+  const stopped = paused || motionPreference.matches || document.hidden || !showcaseVisible || hoveringShowcase || focusingShowcase;
   if (stopped) {
     swiper.autoplay.stop();
     // Finish an in-flight fade immediately when motion is disabled.
@@ -588,6 +595,13 @@ function syncMotion() {
     toggle.textContent = motionPreference.matches ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion';
   }
   syncSlideshow();
+}
+
+if (showcase) {
+  new IntersectionObserver(entries => {
+    showcaseVisible = entries.some(entry => entry.isIntersecting);
+    syncSlideshow();
+  }).observe(showcase);
 }
 
 toggle?.addEventListener('click', () => {

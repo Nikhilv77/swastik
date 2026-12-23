@@ -59,11 +59,14 @@ for (const engine of [chromium, webkit])
         const toggle = p.locator("[data-motion-toggle]");
         await toggle.waitFor();
         assert.equal(await toggle.textContent(), "Pause motion");
-        await p.waitForFunction(
-          () =>
-            document.querySelector("[data-projects-swiper]").swiper.autoplay
-              .running,
-        );
+        const showcase = p.locator("[data-projects-swiper]");
+        assert.equal(await showcase.evaluate(e => !!e.swiper?.autoplay.running), false);
+        await p.locator(".rd-showcase").evaluate(section =>
+          section.scrollIntoView({ behavior: "instant", block: "start" }));
+        await p.waitForFunction(() =>
+          document.querySelector("[data-projects-swiper]").swiper?.autoplay.running);
+        await p.waitForFunction(() =>
+          document.querySelector(".rd-projects-slide img").naturalWidth > 1);
         await toggle.click();
         assert.equal(await toggle.textContent(), "Resume motion");
         assert.equal(

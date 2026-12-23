@@ -110,7 +110,7 @@ const showcaseSlides = [
           width={whyPic.width}
           height={whyPic.height}
           alt=""
-          loading="lazy"
+          loading="lazy" fetchpriority="low"
           decoding="async"
         />
       </picture>
@@ -177,6 +177,7 @@ const showcaseSlides = [
   <section class="rd-band rd-services" id="services" aria-labelledby="services-title" data-motion-section>
     <div class="rd-backdrop rd-services-backdrop" aria-hidden="true">
       <picture>
+        <source data-defer-photo media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" />
         {servicesPic.avif && <source type="image/avif" srcset={servicesPic.avif} sizes="100vw" />}
         <img
           src={servicesPic.src}
@@ -185,7 +186,7 @@ const showcaseSlides = [
           width={servicesPic.width}
           height={servicesPic.height}
           alt="Circular sunlit courtyard oculus framing a leafy tree surrounded by timber slats."
-          loading="lazy"
+          loading="lazy" fetchpriority="low"
           decoding="async"
         />
       </picture>
@@ -216,7 +217,7 @@ const showcaseSlides = [
                 <span class="rd-service-thumb">
                   <picture>
                     {!image && <source type="image/avif" srcset={thumbAvif} sizes="96px" />}
-                    <img src={image?.src ?? service.image} srcset={image?.srcset} sizes={image ? "96px" : undefined} width={image?.width ?? 720} height={image?.height ?? 720} alt="" loading="lazy" decoding="async" />
+                    <img src={image?.src ?? service.image} srcset={image?.srcset} sizes={image ? "96px" : undefined} width={image?.width ?? 720} height={image?.height ?? 720} alt="" loading="lazy" fetchpriority="low" decoding="async" />
                   </picture>
                 </span>
                 <span class="rd-service-row-label">
@@ -234,6 +235,7 @@ const showcaseSlides = [
   <section class="rd-band rd-process" id="process" aria-labelledby="process-title" data-motion-section>
     <div class="rd-backdrop rd-process-backdrop" aria-hidden="true">
       <picture>
+        <source data-defer-photo media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" />
         {processPic.avif && <source type="image/avif" srcset={processPic.avif} sizes="100vw" />}
         <img
           src={processPic.src}
@@ -242,7 +244,7 @@ const showcaseSlides = [
           width={processPic.width}
           height={processPic.height}
           alt="Curved architectural limestone spiral staircase illuminated by warm recessed LED lines."
-          loading="lazy"
+          loading="lazy" fetchpriority="low"
           decoding="async"
         />
       </picture>
@@ -282,9 +284,10 @@ const showcaseSlides = [
   <section class="rd-band rd-showcase" id="projects" aria-labelledby="projects-title" data-motion-section>
     <div class="swiper rd-projects-swiper" data-projects-swiper aria-hidden="true">
       <div class="swiper-wrapper">
-        {showcaseSlides.map((slide, index) => (
+        {showcaseSlides.map((slide) => (
           <div class="swiper-slide rd-projects-slide" data-slide-title={slide.title}>
             <picture>
+              <source data-defer-photo media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" />
               {slide.avif && <source type="image/avif" srcset={slide.avif} sizes="100vw" />}
               <img
                 src={slide.src}
@@ -293,7 +296,7 @@ const showcaseSlides = [
                 width={slide.width}
                 height={slide.height}
                 alt={slide.alt}
-                loading={index === 0 ? 'eager' : 'lazy'}
+                loading="lazy" fetchpriority="low"
                 decoding="async"
               />
             </picture>
@@ -337,6 +340,25 @@ const showcaseSlides = [
   </section>
 </div>
 
+<!-- Keep distant backgrounds out of the initial download, including on fast
+     connections where native lazy loading can fetch several screens ahead. -->
+<script is:inline>
+  (() => {
+    const placeholders = document.querySelectorAll('[data-defer-photo]');
+    if (!('IntersectionObserver' in window)) {
+      placeholders.forEach(source => source.remove());
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.querySelectorAll('[data-defer-photo]').forEach(source => source.remove());
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: '350px 0px' });
+    placeholders.forEach(source => observer.observe(source.closest('.rd-band')));
+  })();
+</script>
 <script>
   import '../scripts/home-motion';
 </script>

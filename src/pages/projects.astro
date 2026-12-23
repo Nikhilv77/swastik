@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getEditorialPage } from '../server/editorial';
-const { copy, images } = await getEditorialPage('projects-page', Astro.locals);
 import ProjectViews from '../components/ProjectViews.astro';
 import { routes } from '../data/routes';
 import sceneImages from '../data/scene-images.json';
@@ -9,10 +8,13 @@ import { listPublishedProjects, projectCoverSrcset, projectStageLabels } from '.
 
 export const prerender = false;
 
-const projects = await listPublishedProjects().catch(error => {
-  console.error('Could not load the portfolio', error instanceof Error ? error.message : error);
-  return [];
-});
+const [{ copy, images }, projects] = await Promise.all([
+  getEditorialPage('projects-page', Astro.locals),
+  listPublishedProjects().catch(error => {
+    console.error('Could not load the portfolio', error instanceof Error ? error.message : error);
+    return [];
+  }),
+]);
 const hasProjects = projects.length > 0;
 const heroImages = sceneImages.projects;
 const hero = heroImages.at(-1)!;
