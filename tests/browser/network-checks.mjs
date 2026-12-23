@@ -36,7 +36,7 @@ try {
     uploadThroughput: 750 * 1024 / 8,
   });
   const response = await page.goto(origin, { waitUntil: 'load', timeout: 60_000 });
-  await page.waitForSelector('[data-motion-toggle]:not([hidden])', { timeout: 15_000 });
+  await page.waitForFunction(() => Boolean(document.querySelector('[data-projects-swiper]')?.swiper), null, { timeout: 15_000 });
   assert.equal(response.status(), 200);
   assert.equal(await page.locator('[data-open-brief]').first().isVisible(), true);
   await page.locator('[data-open-brief]').first().click();

@@ -54,11 +54,9 @@ for (const engine of [chromium, webkit])
       assert.equal(await p.locator("main").evaluate((e) => e.inert), false),
     );
     await check(
-      "home motion starts, pauses, resumes and obeys live reduced-motion changes",
+      "home motion obeys live reduced-motion changes",
       async () => {
-        const toggle = p.locator("[data-motion-toggle]");
-        await toggle.waitFor();
-        assert.equal(await toggle.textContent(), "Pause motion");
+        assert.equal(await p.locator("[data-motion-toggle]").count(), 0);
         const showcase = p.locator("[data-projects-swiper]");
         assert.equal(await showcase.evaluate(e => !!e.swiper?.autoplay.running), false);
         await p.locator(".rd-showcase").evaluate(section =>
@@ -67,22 +65,10 @@ for (const engine of [chromium, webkit])
           document.querySelector("[data-projects-swiper]").swiper?.autoplay.running);
         await p.waitForFunction(() =>
           document.querySelector(".rd-projects-slide img").naturalWidth > 1);
-        await toggle.click();
-        assert.equal(await toggle.textContent(), "Resume motion");
-        assert.equal(
-          await p
-            .locator("[data-projects-swiper]")
-            .evaluate((e) => e.swiper.autoplay.running),
-          false,
-        );
-        assert.equal(await p.locator(".lenis").count(), 0);
-        assert.equal(await p.locator("#hero-title .word").count(), 0);
-        await toggle.click();
-        assert.equal(await toggle.textContent(), "Pause motion");
         assert.ok((await p.locator("#hero-title .word").count()) > 0);
         await p.emulateMedia({ reducedMotion: "reduce" });
         await p.waitForFunction(
-          () => document.querySelector("[data-motion-toggle]").disabled,
+          () => !document.querySelector("#hero-title .word"),
         );
         assert.equal(
           await p
@@ -94,9 +80,8 @@ for (const engine of [chromium, webkit])
         assert.equal(await p.locator("#hero-title .word").count(), 0);
         await p.emulateMedia({ reducedMotion: "no-preference" });
         await p.waitForFunction(
-          () => !document.querySelector("[data-motion-toggle]").disabled,
+          () => document.querySelector("#hero-title .word"),
         );
-        assert.equal(await toggle.textContent(), "Pause motion");
       },
     );
     await check(
@@ -110,7 +95,7 @@ for (const engine of [chromium, webkit])
             .evaluate((e) => e.swiper.autoplay.running),
           false,
         );
-        await p.locator("[data-motion-toggle]").focus();
+        await a.blur();
       },
     );
     await check(

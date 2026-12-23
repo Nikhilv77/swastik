@@ -550,8 +550,6 @@ function initMultiLibraryMotion(context: gsap.Context) {
   };
 }
 
-const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
-let paused = false;
 let stopMotion: (() => void) | undefined;
 let showcaseVisible = false;
 let hoveringShowcase = false;
@@ -559,7 +557,7 @@ let focusingShowcase = false;
 
 function syncSlideshow() {
   if (!swiper) return;
-  const stopped = paused || motionPreference.matches || document.hidden || !showcaseVisible || hoveringShowcase || focusingShowcase;
+  const stopped = motionPreference.matches || document.hidden || !showcaseVisible || hoveringShowcase || focusingShowcase;
   if (stopped) {
     swiper.autoplay.stop();
     // Finish an in-flight fade immediately when motion is disabled.
@@ -575,8 +573,7 @@ function syncSlideshow() {
 function syncMotion() {
   stopMotion?.();
   stopMotion = undefined;
-  const stopped = paused || motionPreference.matches || document.hidden;
-  document.documentElement.toggleAttribute('data-motion-paused', paused);
+  const stopped = motionPreference.matches || document.hidden;
   if (!stopped) {
     const stopSky = initNaturalStarSky();
     const context = gsap.context(() => {});
@@ -588,12 +585,6 @@ function syncMotion() {
       stopSky?.();
     };
   }
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.disabled = motionPreference.matches;
-    toggle.setAttribute('aria-pressed', String(paused || motionPreference.matches));
-    toggle.textContent = motionPreference.matches ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion';
-  }
   syncSlideshow();
 }
 
@@ -604,10 +595,6 @@ if (showcase) {
   }).observe(showcase);
 }
 
-toggle?.addEventListener('click', () => {
-  paused = !paused;
-  syncMotion();
-});
 motionPreference.addEventListener('change', syncMotion);
 // Pause in background tabs, and on pointer/keyboard engagement with the showcase.
 // The decorative Swiper itself deliberately does not intercept pointer events.
